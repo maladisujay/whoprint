@@ -162,7 +162,7 @@ function Line({ box, picked, stamp }) {
 }
 
 // ---------- one clue and what to do about it ----------
-function Fix({ w, text, onChange, busy }) {
+function Fix({ w, text, onChange, busy, second }) {
   const [own, setOwn] = useState(null),
     s = w.softer;
   const write = (e) => {
@@ -177,7 +177,7 @@ function Fix({ w, text, onChange, busy }) {
       {own === null ? (
         <div className="row">
           {s && (
-            <button type="button" className="btn small main" disabled={busy} onClick={() => onChange(s)}>
+            <button type="button" className={`btn small${second ? '' : ' main'}`} disabled={busy} onClick={() => onChange(s)}>
               {s.put.trim() ? <>Say “{s.put.trim()}” instead</> : 'Take these words out'}
             </button>
           )}
@@ -218,7 +218,7 @@ const WHY = {
   words: 'They share rare words.',
 };
 
-function Clue({ c, first, text, change, busy, openIssue, sample }) {
+function Clue({ c, first, second, text, change, busy, openIssue, sample }) {
   return (
     <div className="cluebox">
       <blockquote>
@@ -242,7 +242,7 @@ function Clue({ c, first, text, change, busy, openIssue, sample }) {
       </p>
       {first && <h4>Change the words, and the bar can close</h4>}
       {c.words.map((w) => (
-        <Fix key={w.start + w.text} w={w} text={text} onChange={change} busy={busy} />
+        <Fix key={w.start + w.text} w={w} text={text} onChange={change} busy={busy} second={second} />
       ))}
     </div>
   );
@@ -261,12 +261,12 @@ function Person({ p, text, on, pick, change, busy, openIssue, sample }) {
       {on && (
         <>
           {[p, ...p.more].map((c, i) => (
-            <Clue key={i} c={c} first={i === 0} text={text} change={change} busy={busy} openIssue={openIssue} sample={sample} />
+            <Clue key={i} c={c} first={i === 0} second={all.length > 1} text={text} change={change} busy={busy} openIssue={openIssue} sample={sample} />
           ))}
           {all.length > 1 && (
             <div className="all">
               <button type="button" className="btn main" disabled={busy} onClick={() => change(all)}>
-                Use all {all.length} suggestions
+                {all.length === 2 ? 'Use both suggestions' : `Use all ${all.length} suggestions`}
               </button>
             </div>
           )}
