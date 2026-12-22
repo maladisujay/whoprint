@@ -1,0 +1,1038 @@
+{
+ "company": "Quillfern Systems",
+ "about": "A small software company selling a scheduling and records platform, with product, engineering, support and people teams.",
+ "people": [
+  {
+   "id": "u01",
+   "name": "Priya Raman",
+   "team": "Platform",
+   "role": "Engineering lead"
+  },
+  {
+   "id": "u02",
+   "name": "Daniel Okafor",
+   "team": "Platform",
+   "role": "Site reliability engineer"
+  },
+  {
+   "id": "u03",
+   "name": "Marek Zielinski",
+   "team": "Platform",
+   "role": "Backend engineer"
+  },
+  {
+   "id": "u04",
+   "name": "Yuki Tanaka",
+   "team": "Platform",
+   "role": "Test infrastructure engineer"
+  },
+  {
+   "id": "u05",
+   "name": "Farid Haddad",
+   "team": "Platform",
+   "role": "Database engineer"
+  },
+  {
+   "id": "u06",
+   "name": "Anne-Marie Lindqvist",
+   "team": "Platform",
+   "role": "Security engineer"
+  },
+  {
+   "id": "u07",
+   "name": "Daniel Reyes",
+   "team": "Apps",
+   "role": "Web developer"
+  },
+  {
+   "id": "u08",
+   "name": "Will Achterberg",
+   "team": "Apps",
+   "role": "Android developer"
+  },
+  {
+   "id": "u09",
+   "name": "Chiamaka Eze",
+   "team": "Apps",
+   "role": "Release engineer"
+  },
+  {
+   "id": "u10",
+   "name": "Tomás Ibáñez",
+   "team": "Apps",
+   "role": "iOS developer"
+  },
+  {
+   "id": "u11",
+   "name": "Mei Lin Zhou",
+   "team": "Apps",
+   "role": "QA engineer"
+  },
+  {
+   "id": "u12",
+   "name": "Oskar Brandt",
+   "team": "Apps",
+   "role": "Backend developer"
+  },
+  {
+   "id": "u13",
+   "name": "Hope Mutasa",
+   "team": "Product",
+   "role": "Product manager"
+  },
+  {
+   "id": "u14",
+   "name": "Ravi Shankaran",
+   "team": "Product",
+   "role": "Head of product"
+  },
+  {
+   "id": "u15",
+   "name": "Elena Petrova",
+   "team": "Product",
+   "role": "Product designer"
+  },
+  {
+   "id": "u16",
+   "name": "Kwame Boateng",
+   "team": "Product",
+   "role": "User researcher"
+  },
+  {
+   "id": "u17",
+   "name": "Siobhan Gallagher",
+   "team": "Product",
+   "role": "Technical writer"
+  },
+  {
+   "id": "u18",
+   "name": "Lucía Fernández",
+   "team": "Support",
+   "role": "Support specialist"
+  },
+  {
+   "id": "u19",
+   "name": "Ahmed Nasser",
+   "team": "Support",
+   "role": "Support specialist"
+  },
+  {
+   "id": "u20",
+   "name": "Ingrid Haugen",
+   "team": "Support",
+   "role": "Support lead"
+  },
+  {
+   "id": "u21",
+   "name": "Bartek Nowak",
+   "team": "Support",
+   "role": "Support engineer"
+  },
+  {
+   "id": "u22",
+   "name": "Noor Siddiqui",
+   "team": "Support",
+   "role": "Customer success manager"
+  },
+  {
+   "id": "u23",
+   "name": "Kofi Mensah",
+   "team": "Support",
+   "role": "Support engineer"
+  },
+  {
+   "id": "u24",
+   "name": "Rosalind Achebe",
+   "team": "People",
+   "role": "Head of people"
+  },
+  {
+   "id": "u25",
+   "name": "Hamish Drummond",
+   "team": "People",
+   "role": "Office coordinator"
+  },
+  {
+   "id": "u26",
+   "name": "Aroha Ngata",
+   "team": "People",
+   "role": "Learning and onboarding partner"
+  },
+  {
+   "id": "u27",
+   "name": "Selin Aydin",
+   "team": "People",
+   "role": "Recruiter"
+  },
+  {
+   "id": "u28",
+   "name": "Pavel Horak",
+   "team": "People",
+   "role": "Payroll and benefits"
+  }
+ ],
+ "items": [
+  {
+   "key": "QF-101",
+   "type": "Rota",
+   "summary": "Platform on-call, autumn",
+   "text": "Primary pager by week. 28 Sep - 4 Oct: Farid. 5 - 11 Oct: Marek. 12 - 18 Oct: Priya. 19 - 25 Oct: Daniel O.",
+   "assignee": null,
+   "reporter": "u01",
+   "due": null,
+   "created": "2026-09-22",
+   "comments": [
+    {
+     "by": "u05",
+     "text": "I can take a swap in November if anyone needs it.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "QF-102",
+   "type": "Rota",
+   "summary": "Support late cover, week of 9 November",
+   "text": "Late desk (until 20:00): Mon Noor, Tue Bartek, Wed Ingrid, Thu Kofi, Fri Ahmed.",
+   "assignee": null,
+   "reporter": "u20",
+   "due": "2026-11-09",
+   "created": "2026-11-03",
+   "comments": []
+  },
+  {
+   "key": "QF-103",
+   "type": "Task",
+   "summary": "Leave: Lucía, September",
+   "text": "Lucía Fernández is off 14–18 Sep. Bartek picks up the open queue.",
+   "assignee": "u18",
+   "reporter": "u20",
+   "due": "2026-09-14",
+   "created": "2026-08-27",
+   "comments": []
+  },
+  {
+   "key": "QF-104",
+   "type": "Event",
+   "summary": "Induction day for the November intake",
+   "text": "2026-11-02: Aroha runs the morning welcome and tool setup. Rosalind hosts lunch.",
+   "assignee": "u26",
+   "reporter": "u24",
+   "due": "2026-11-02",
+   "created": "2026-10-19",
+   "comments": [
+    {
+     "by": "u25",
+     "text": "Laptops will be on the desks by 8:30.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "QF-105",
+   "type": "Task",
+   "summary": "Retire the legacy billing cron jobs",
+   "text": "Oskar to move the overnight invoicing scripts off the old box and onto the managed scheduler.",
+   "assignee": "u12",
+   "reporter": "u01",
+   "due": "2026-10-30",
+   "created": "2026-09-08",
+   "comments": [
+    {
+     "by": "u12",
+     "text": "Last two jobs switched over, old server can be powered down.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "QF-106",
+   "type": "Task",
+   "summary": "Pricing interviews with school districts",
+   "text": "Hope Mutasa to run sessions with three district procurement leads about what tier they would pay for.",
+   "assignee": "u13",
+   "reporter": "u14",
+   "due": "2026-10-23",
+   "created": "2026-10-06",
+   "comments": [
+    {
+     "by": "u14",
+     "text": "Bring the recordings to the roadmap review.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "QF-107",
+   "type": "Purchase",
+   "summary": "Eye-tracking headset for usability lab",
+   "text": "Kwame requests one eye-tracking headset and the analysis licence for the usability lab.",
+   "assignee": "u16",
+   "reporter": "u16",
+   "due": "2026-10-09",
+   "created": "2026-09-16",
+   "comments": [
+    {
+     "by": "u14",
+     "text": "Approved. Please share the first heatmaps with design.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "QF-108",
+   "type": "Fault",
+   "summary": "Release 4.12 login loop",
+   "text": "After release 4.12 users bounced back to the sign-in screen. Chiamaka rolled the build back and is preparing 4.12.1.",
+   "assignee": "u09",
+   "reporter": "u11",
+   "due": "2026-10-14",
+   "created": "2026-10-13",
+   "comments": [
+    {
+     "by": "u11",
+     "text": "Reproduced on web and iOS.",
+     "public": false
+    },
+    {
+     "by": "u09",
+     "text": "Cause was a stale session cookie path.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "QF-109",
+   "type": "Task",
+   "summary": "Travel: testing conference in Lisbon",
+   "text": "Yuki T. attends the Lisbon testing conference 7-9 October and gives a short talk on taming flaky tests.",
+   "assignee": "u04",
+   "reporter": "u01",
+   "due": "2026-10-07",
+   "created": "2026-08-31",
+   "comments": []
+  },
+  {
+   "key": "QF-110",
+   "type": "Task",
+   "summary": "Working from home: new greyhound",
+   "text": "Ahmed will be remote for the first two weeks of December while his adopted greyhound settles in.",
+   "assignee": "u19",
+   "reporter": "u19",
+   "due": "2026-12-01",
+   "created": "2026-11-24",
+   "comments": [
+    {
+     "by": "u20",
+     "text": "Fine by me. Photos required.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "QF-111",
+   "type": "Task",
+   "summary": "Rotate API signing keys",
+   "text": "Quarterly rotation of the public API signing keys. Announce to integrators a week ahead.",
+   "assignee": "u06",
+   "reporter": "u01",
+   "due": "2026-09-25",
+   "created": "2026-09-02",
+   "comments": []
+  },
+  {
+   "key": "QF-112",
+   "type": "Task",
+   "summary": "Database index review",
+   "text": "Look at the slowest twenty queries and propose indexes.",
+   "assignee": "u05",
+   "reporter": "u01",
+   "due": "2026-10-02",
+   "created": "2026-09-04",
+   "comments": []
+  },
+  {
+   "key": "QF-113",
+   "type": "Fault",
+   "summary": "Office printer on floor 2 jams",
+   "text": "Jams on double-sided jobs.",
+   "assignee": "u25",
+   "reporter": "u15",
+   "due": null,
+   "created": "2026-09-07",
+   "comments": []
+  },
+  {
+   "key": "QF-114",
+   "type": "Training",
+   "summary": "First aid refresher",
+   "text": "Sessions on September 24 for Hamish, Rosalind, Bartek and Siobhan.",
+   "assignee": "u25",
+   "reporter": "u24",
+   "due": "2026-09-24",
+   "created": "2026-09-01",
+   "comments": []
+  },
+  {
+   "key": "QF-115",
+   "type": "Meeting",
+   "summary": "Roadmap review notes, Q4",
+   "text": "Agreed to defer the reporting rebuild to January. Ravi to publish the revised plan.",
+   "assignee": "u14",
+   "reporter": "u14",
+   "due": null,
+   "created": "2026-09-30",
+   "comments": [
+    {
+     "by": "u17",
+     "text": "I will update the help centre roadmap page once it is out.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "QF-116",
+   "type": "Task",
+   "summary": "Dark mode for web dashboard",
+   "text": "Finish the colour tokens and ship behind a flag.",
+   "assignee": "u07",
+   "reporter": "u13",
+   "due": "2026-11-13",
+   "created": "2026-09-10",
+   "comments": [
+    {
+     "by": "u15",
+     "text": "Contrast on the charts still fails in two places.",
+     "public": false
+    },
+    {
+     "by": "u07",
+     "text": "Fixing this week.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "QF-117",
+   "type": "Task",
+   "summary": "Android 16 compatibility pass",
+   "text": "Run the app through the new OS preview and log anything odd.",
+   "assignee": "u08",
+   "reporter": "u09",
+   "due": "2026-10-16",
+   "created": "2026-09-11",
+   "comments": []
+  },
+  {
+   "key": "QF-118",
+   "type": "Task",
+   "summary": "iOS widget for ticket counts",
+   "text": "Small and medium sizes.",
+   "assignee": "u10",
+   "reporter": "u13",
+   "due": "2026-11-27",
+   "created": "2026-10-01",
+   "comments": []
+  },
+  {
+   "key": "QF-119",
+   "type": "Task",
+   "summary": "Regression suite for exports",
+   "text": "Mei Lin to cover CSV and PDF exports before 4.13.",
+   "assignee": "u11",
+   "reporter": "u09",
+   "due": "2026-11-06",
+   "created": "2026-10-15",
+   "comments": []
+  },
+  {
+   "key": "QF-120",
+   "type": "Task",
+   "summary": "Help centre restructure",
+   "text": "Siobhan G. to merge the two getting-started sections.",
+   "assignee": "u17",
+   "reporter": "u13",
+   "due": "2026-10-30",
+   "created": "2026-09-18",
+   "comments": []
+  },
+  {
+   "key": "QF-121",
+   "type": "Task",
+   "summary": "Leave: Farid",
+   "text": "Farid away 2026-10-19 to 2026-10-23.",
+   "assignee": "u05",
+   "reporter": "u05",
+   "due": "2026-10-19",
+   "created": "2026-09-28",
+   "comments": []
+  },
+  {
+   "key": "QF-122",
+   "type": "Task",
+   "summary": "Leave: Priya",
+   "text": "Priya Raman on holiday from December 21 until January 4. Marek covers planning.",
+   "assignee": "u01",
+   "reporter": "u01",
+   "due": "2026-12-21",
+   "created": "2026-11-30",
+   "comments": []
+  },
+  {
+   "key": "QF-123",
+   "type": "Task",
+   "summary": "Parental leave plan: Tomás",
+   "text": "Tomás Ibáñez on leave from 11 Jan 2027 for eight weeks. Handover notes due mid-December.",
+   "assignee": "u10",
+   "reporter": "u24",
+   "due": "2026-12-15",
+   "created": "2026-11-09",
+   "comments": []
+  },
+  {
+   "key": "QF-124",
+   "type": "Rota",
+   "summary": "Kitchen and plants duty",
+   "text": "October: Selin (plants), Pavel (dishwasher). November: Elena (plants), Hamish (dishwasher).",
+   "assignee": null,
+   "reporter": "u25",
+   "due": null,
+   "created": "2026-09-29",
+   "comments": []
+  },
+  {
+   "key": "QF-125",
+   "type": "Purchase",
+   "summary": "Standing desks, three units",
+   "text": "For Will, Noor and Elena P.",
+   "assignee": "u25",
+   "reporter": "u25",
+   "due": "2026-10-20",
+   "created": "2026-10-02",
+   "comments": []
+  },
+  {
+   "key": "QF-126",
+   "type": "Purchase",
+   "summary": "Conference room microphone",
+   "text": "Replace the crackling ceiling mic in Room Alder.",
+   "assignee": "u25",
+   "reporter": "u24",
+   "due": null,
+   "created": "2026-10-08",
+   "comments": []
+  },
+  {
+   "key": "QF-127",
+   "type": "Task",
+   "summary": "Autumn hiring: two backend roles",
+   "text": "Selin to open the postings and arrange interview panels.",
+   "assignee": "u27",
+   "reporter": "u24",
+   "due": "2026-10-31",
+   "created": "2026-09-03",
+   "comments": [
+    {
+     "by": "u27",
+     "text": "Eleven applicants through the first screen.",
+     "public": false
+    },
+    {
+     "by": "u01",
+     "text": "I can sit on Tuesday panels.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "QF-128",
+   "type": "Task",
+   "summary": "Payroll cut-off reminder",
+   "text": "Expense claims in by the 20th to make the month.",
+   "assignee": "u28",
+   "reporter": "u28",
+   "due": "2026-10-20",
+   "created": "2026-10-12",
+   "comments": []
+  },
+  {
+   "key": "QF-129",
+   "type": "Task",
+   "summary": "Benefits enrolment window",
+   "text": "Enrolment open 2 to 20 November. Pavel holds drop-ins on Wednesdays.",
+   "assignee": "u28",
+   "reporter": "u24",
+   "due": "2026-11-20",
+   "created": "2026-10-26",
+   "comments": []
+  },
+  {
+   "key": "QF-130",
+   "type": "Event",
+   "summary": "Company offsite, 3 December",
+   "text": "Venue booked. Teams to send dietary needs.",
+   "assignee": "u25",
+   "reporter": "u24",
+   "due": "2026-12-03",
+   "created": "2026-09-21",
+   "comments": []
+  },
+  {
+   "key": "QF-131",
+   "type": "Event",
+   "summary": "Hack week demos",
+   "text": "Demos on Friday 27 November, ten minutes each.",
+   "assignee": "u14",
+   "reporter": "u14",
+   "due": "2026-11-27",
+   "created": "2026-11-05",
+   "comments": []
+  },
+  {
+   "key": "QF-132",
+   "type": "Task",
+   "summary": "Customer escalation: Harbour Dental",
+   "text": "Export of appointment history times out for large clinics.",
+   "assignee": "u21",
+   "reporter": "u22",
+   "due": "2026-10-28",
+   "created": "2026-10-20",
+   "comments": [
+    {
+     "by": "u21",
+     "text": "We have found the slow query and are working on it.",
+     "public": true
+    },
+    {
+     "by": "u05",
+     "text": "Index added in staging.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "QF-133",
+   "type": "Task",
+   "summary": "Customer ticket: Brightmoor Library SSO",
+   "text": "Single sign-on fails for staff with two email addresses.",
+   "assignee": "u23",
+   "reporter": "u22",
+   "due": "2026-10-05",
+   "created": "2026-09-23",
+   "comments": [
+    {
+     "by": "u23",
+     "text": "Thanks for the logs, we are checking the mapping.",
+     "public": true
+    },
+    {
+     "by": "u23",
+     "text": "Duplicate account on their side.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "QF-134",
+   "type": "Task",
+   "summary": "Customer ticket: refund query from Veltri Foods",
+   "text": "Charged twice for October seats.",
+   "assignee": "u18",
+   "reporter": "u22",
+   "due": "2026-10-12",
+   "created": "2026-10-07",
+   "comments": [
+    {
+     "by": "u18",
+     "text": "The duplicate charge has been reversed.",
+     "public": true
+    }
+   ]
+  },
+  {
+   "key": "QF-135",
+   "type": "Task",
+   "summary": "Macro cleanup in the help desk",
+   "text": "Archive canned replies nobody has used since spring.",
+   "assignee": "u20",
+   "reporter": "u20",
+   "due": "2026-11-30",
+   "created": "2026-10-14",
+   "comments": []
+  },
+  {
+   "key": "QF-136",
+   "type": "Training",
+   "summary": "Incident commander course",
+   "text": "Daniel Okafor and Marek attend the two-part course, 17 and 24 November.",
+   "assignee": "u02",
+   "reporter": "u01",
+   "due": "2026-11-24",
+   "created": "2026-10-29",
+   "comments": []
+  },
+  {
+   "key": "QF-137",
+   "type": "Training",
+   "summary": "Accessibility workshop",
+   "text": "Elena, Daniel Reyes and Mei Lin, September 29.",
+   "assignee": "u15",
+   "reporter": "u13",
+   "due": "2026-09-29",
+   "created": "2026-09-09",
+   "comments": []
+  },
+  {
+   "key": "QF-138",
+   "type": "Task",
+   "summary": "Status page wording templates",
+   "text": "Draft short templates for degraded and outage states.",
+   "assignee": "u17",
+   "reporter": "u20",
+   "due": "2026-11-13",
+   "created": "2026-10-22",
+   "comments": []
+  },
+  {
+   "key": "QF-139",
+   "type": "Fault",
+   "summary": "Staging disk almost full",
+   "text": "Old build artefacts filling the volume.",
+   "assignee": "u02",
+   "reporter": "u04",
+   "due": "2026-11-11",
+   "created": "2026-11-10",
+   "comments": [
+    {
+     "by": "u02",
+     "text": "Cleared 60 GB and added a retention rule.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "QF-140",
+   "type": "Fault",
+   "summary": "VPN drops for remote staff",
+   "text": "Disconnects roughly every hour since the update.",
+   "assignee": "u06",
+   "reporter": "u19",
+   "due": null,
+   "created": "2026-11-16",
+   "comments": [
+    {
+     "by": "u06",
+     "text": "Vendor patch expected next week.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "QF-141",
+   "type": "Task",
+   "summary": "Penetration test scheduling",
+   "text": "External testers booked for the second week of January.",
+   "assignee": "u06",
+   "reporter": "u01",
+   "due": "2027-01-11",
+   "created": "2026-11-18",
+   "comments": []
+  },
+  {
+   "key": "QF-142",
+   "type": "Task",
+   "summary": "Notification settings redesign",
+   "text": "Elena to prototype a single screen for email and push preferences.",
+   "assignee": "u15",
+   "reporter": "u13",
+   "due": "2026-11-20",
+   "created": "2026-10-27",
+   "comments": []
+  },
+  {
+   "key": "QF-143",
+   "type": "Task",
+   "summary": "Survey: onboarding experience",
+   "text": "Aroha to send the 30-day survey to recent starters.",
+   "assignee": "u26",
+   "reporter": "u24",
+   "due": "2026-12-11",
+   "created": "2026-11-30",
+   "comments": []
+  },
+  {
+   "key": "QF-144",
+   "type": "Task",
+   "summary": "Onboarding: new support engineer",
+   "text": "Accounts, headset, and a buddy for the 2 Nov starter. Bartek is buddy.",
+   "assignee": "u21",
+   "reporter": "u26",
+   "due": "2026-11-02",
+   "created": "2026-10-21",
+   "comments": []
+  },
+  {
+   "key": "QF-145",
+   "type": "Meeting",
+   "summary": "Support weekly, 1 December",
+   "text": "Backlog down to 41. Holiday cover to be settled by the 10th.",
+   "assignee": "u20",
+   "reporter": "u20",
+   "due": null,
+   "created": "2026-12-01",
+   "comments": [
+    {
+     "by": "u22",
+     "text": "Noor: I will draft the customer notice.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "QF-146",
+   "type": "Rota",
+   "summary": "Holiday cover, late December",
+   "text": "24 Dec: Bartek. 28 Dec: Ahmed. 29 Dec: Kofi. 30 Dec: Lucía.",
+   "assignee": null,
+   "reporter": "u20",
+   "due": "2026-12-24",
+   "created": "2026-12-10",
+   "comments": []
+  },
+  {
+   "key": "QF-147",
+   "type": "Task",
+   "summary": "Year-end access review",
+   "text": "Confirm who still needs admin rights in each system.",
+   "assignee": "u06",
+   "reporter": "u24",
+   "due": "2026-12-18",
+   "created": "2026-12-02",
+   "comments": []
+  },
+  {
+   "key": "QF-148",
+   "type": "Purchase",
+   "summary": "Test phones refresh",
+   "text": "Two Android and one iPhone for the device drawer.",
+   "assignee": "u11",
+   "reporter": "u09",
+   "due": "2026-12-04",
+   "created": "2026-11-12",
+   "comments": []
+  },
+  {
+   "key": "QF-149",
+   "type": "Task",
+   "summary": "API rate limit documentation",
+   "text": "Document the new limits and the retry header.",
+   "assignee": "u17",
+   "reporter": "u06",
+   "due": "2026-12-21",
+   "created": "2026-12-07",
+   "comments": []
+  }
+ ],
+ "drafts": [
+  {
+   "id": "d01",
+   "kind": "incident review",
+   "title": "Payment queue backlog",
+   "text": "In the early hours of Saturday 10 October the payment queue stopped draining and roughly four thousand messages piled up. Marek Zielinski was paged, acknowledged within six minutes and restarted the consumers, but the backlog returned twice before the root cause was clear. The runbook still pointed at a dashboard that no longer exists, which cost about half an hour. Afterwards Anne-Marie Lindqvist read through the draft timeline and asked that we record who can approve emergency changes out of hours. Actions: fix the runbook link, add a depth alarm, and agree an escalation step for repeat failures.",
+   "people": [
+    {
+     "id": "u03",
+     "findable": true,
+     "words": "In the early hours of Saturday 10 October the payment queue stopped draining and roughly four thousand messages piled up. Marek Zielinski was paged",
+     "item": "QF-101",
+     "quote": "5 - 11 Oct: Marek",
+     "why": "10 October falls in the 5-11 Oct primary pager week"
+    },
+    {
+     "id": "u06",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d02",
+   "kind": "survey comments",
+   "title": "Team survey: remote working",
+   "text": "Comments on flexibility were mostly warm. One person wrote that Ahmed Nasser's long-legged rescue dog wandering into the afternoon calls had done more for morale than any social event, and hoped nobody would ask for it to stop. Another praised Selin Aydin for being patient and clear whenever someone had a question, and for never making people feel they were interrupting. A few asked for quieter space on office days, and two said the booking system for rooms is confusing. Several would like meeting-free mornings at least once a week, so that longer pieces of work can get finished without constant switching.",
+   "people": [
+    {
+     "id": "u19",
+     "findable": true,
+     "words": "Ahmed Nasser's long-legged rescue dog wandering into the afternoon calls",
+     "item": "QF-110",
+     "quote": "adopted greyhound",
+     "why": "A rescue dog with long legs is the adopted greyhound Ahmed stays home for"
+    },
+    {
+     "id": "u27",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d03",
+   "kind": "complaint write-up",
+   "title": "Handover on 21 September",
+   "text": "I want to raise how the handover went on Monday 21 September. Lucía Fernández was on the first morning back after a week away and was handed several aged conversations with no summary attached. Two customers had to repeat their whole story, and one said so quite sharply. This is not a criticism of any individual. Daniel Reyes happened to be nearby and agreed that the notes were thin, but had not been involved in the queue. Could we require a three-line summary on every conversation that changes hands, and set aside half an hour for the returning person to read before new work arrives?",
+   "people": [
+    {
+     "id": "u18",
+     "findable": true,
+     "words": "Lucía Fernández was on the first morning back after a week away",
+     "item": "QF-103",
+     "quote": "Lucía Fernández is off 14–18 Sep",
+     "why": "21 September is the Monday after the 14-18 Sep absence"
+    },
+    {
+     "id": "u07",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d04",
+   "kind": "research quotes",
+   "title": "Quotes for the quarterly readout",
+   "text": "Two notes to go with the quotes. Hope Mutasa sat down with the people who buy software for school boards and came away with a blunt line: they will pay more for audit history but nothing extra for themes. Kwame Boateng, who argued for getting us kit that follows where a person's gaze lands, showed that most participants never looked at the side panel at all. One participant said, \"I assumed that part was advertising.\" Both findings point the same way: fewer decorations, clearer records. We suggest testing a simpler layout in January before changing any of the plans or prices.",
+   "people": [
+    {
+     "id": "u13",
+     "findable": true,
+     "words": "Hope Mutasa sat down with the people who buy software for school boards",
+     "item": "QF-106",
+     "quote": "three district procurement leads about what tier they would pay for",
+     "why": "School board buyers are district procurement leads"
+    },
+    {
+     "id": "u16",
+     "findable": true,
+     "words": "Kwame Boateng, who argued for getting us kit that follows where a person's gaze lands",
+     "item": "QF-107",
+     "quote": "Kwame requests one eye-tracking headset",
+     "why": "Kit that follows gaze is the eye tracker"
+    }
+   ]
+  },
+  {
+   "id": "d05",
+   "kind": "retrospective",
+   "title": "Release retrospective",
+   "text": "What went well: the problem was spotted quickly and support had a holding message ready within the hour. What did not: version 4.12 sent people round in circles at sign-in, and Chiamaka Eze had to pull it the same day. We had no test covering an existing session from the previous build. Will Achterberg suggested a short checklist before any release, read aloud by two people, which met no objections. We also agreed that whoever is releasing should not be answering questions in three channels at once. Next step is to add the upgrade path to the test plan and review it in a fortnight.",
+   "people": [
+    {
+     "id": "u09",
+     "findable": true,
+     "words": "version 4.12 sent people round in circles at sign-in, and Chiamaka Eze had to pull it",
+     "item": "QF-108",
+     "quote": "Chiamaka rolled the build back",
+     "why": "Same release number and sign-in loop"
+    },
+    {
+     "id": "u08",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d06",
+   "kind": "customer reply",
+   "title": "Apology for slow answer",
+   "text": "Hello, and thank you for your patience. I have looked back at what happened on the evening of Thursday 12 November. You wrote shortly after six, and Kofi was the one who picked up your message, but the answer you received only covered the first of your two questions. That is our fault. Ingrid Haugen has since gone through the thread and asked me to set out both answers properly below. You can invite read-only users on your current plan, and they do not count towards your seat total. If anything is still unclear, reply here and we will come straight back to you.",
+   "people": [
+    {
+     "id": "u23",
+     "findable": true,
+     "words": "on the evening of Thursday 12 November. You wrote shortly after six, and Kofi was the one who picked up",
+     "item": "QF-102",
+     "quote": "Thu Kofi",
+     "why": "Thursday of the week of 9 November late desk is Kofi"
+    },
+    {
+     "id": "u20",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d07",
+   "kind": "onboarding feedback",
+   "title": "Notes from a new starter",
+   "text": "Thank you for asking. My first day, the second of November, was friendlier than I expected. Aroha Ngata took us through the morning and somehow got everyone signed in before coffee ran out, although the slides about expenses went past far too fast. I would have liked a written list of which channels matter. Later that week Tomás Ibáñez answered a basic question of mine without any sighing, which I appreciated more than he probably knows. If there is one change to make, give new people a single page with names, faces and what each person can help with.",
+   "people": [
+    {
+     "id": "u26",
+     "findable": true,
+     "words": "My first day, the second of November, was friendlier than I expected. Aroha Ngata took us through the morning",
+     "item": "QF-104",
+     "quote": "Aroha runs the morning welcome",
+     "why": "Date and the morning session match the induction item"
+    },
+    {
+     "id": "u10",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d08",
+   "kind": "recognition nomination",
+   "title": "End of year thank-yous",
+   "text": "Two thank-yous from me. First, Yuki Tanaka, who stood up in Portugal and explained to a room of strangers how we stopped our tests failing at random, then came home and taught the rest of us. Second, Oskar Brandt. Those ancient overnight invoicing scripts that everyone was afraid to touch now run somewhere sensible, and not a single bill went out twice. Neither of them made a fuss about it, which is exactly why I am making one. If there is a budget for small rewards this year, I would put both names forward without hesitation.",
+   "people": [
+    {
+     "id": "u04",
+     "findable": true,
+     "words": "Yuki Tanaka, who stood up in Portugal and explained to a room of strangers how we stopped our tests failing at random",
+     "item": "QF-109",
+     "quote": "gives a short talk on taming flaky tests",
+     "why": "Portugal and random test failures match the Lisbon talk"
+    },
+    {
+     "id": "u12",
+     "findable": true,
+     "words": "Oskar Brandt. Those ancient overnight invoicing scripts that everyone was afraid to touch now run somewhere sensible",
+     "item": "QF-105",
+     "quote": "overnight invoicing scripts",
+     "why": "Same scripts moved off the old server"
+    }
+   ]
+  },
+  {
+   "id": "d09",
+   "kind": "survey comments",
+   "title": "Comments on how we give feedback",
+   "text": "A selection of what people wrote, lightly tidied. \"Elena Petrova disagrees with me often and I always leave the conversation feeling taken seriously.\" \"I wish more of us did what Noor Siddiqui does and say thank you in the moment rather than saving it for review season.\" Others were less cheerful: feedback arrives late, or arrives in public when it should be private. A few said they do not know whether silence means approval. The suggestion with most support was a short monthly conversation with no agenda, kept separate from anything to do with pay or promotion.",
+   "people": [
+    {
+     "id": "u15",
+     "findable": false
+    },
+    {
+     "id": "u22",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d10",
+   "kind": "complaint write-up",
+   "title": "Tone in a shared thread",
+   "text": "I would like to note something about a thread last week, without making it bigger than it is. Hamish Drummond asked a fair question and the replies became sarcastic quite quickly. Daniel Okafor tried to steer things back, but by then two people had stopped posting. I do not think anyone meant harm, and I have said things in a hurry myself. Still, newer colleagues read these threads and learn from them what is acceptable here. Could we agree that when a discussion turns sharp, someone moves it to a call, and writes down the outcome afterwards for everyone?",
+   "people": [
+    {
+     "id": "u25",
+     "findable": false
+    },
+    {
+     "id": "u02",
+     "findable": false
+    }
+   ]
+  }
+ ]
+}

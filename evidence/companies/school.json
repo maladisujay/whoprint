@@ -1,0 +1,1079 @@
+{
+ "company": "Ottersby Vale School and Adult Learning Centre",
+ "about": "An invented secondary school with an adult education annexe in a small market town.",
+ "people": [
+  {
+   "id": "u01",
+   "name": "Priya Raman",
+   "team": "Teaching",
+   "role": "Maths teacher"
+  },
+  {
+   "id": "u02",
+   "name": "Tom Okafor",
+   "team": "Teaching",
+   "role": "Science teacher"
+  },
+  {
+   "id": "u03",
+   "name": "Grace Mwangi",
+   "team": "Teaching",
+   "role": "English teacher"
+  },
+  {
+   "id": "u04",
+   "name": "Daniel Kowalski",
+   "team": "Teaching",
+   "role": "History teacher"
+  },
+  {
+   "id": "u05",
+   "name": "Zoë Lefèvre",
+   "team": "Teaching",
+   "role": "French teacher"
+  },
+  {
+   "id": "u06",
+   "name": "Hiroshi Tanaka",
+   "team": "Teaching",
+   "role": "Computing teacher"
+  },
+  {
+   "id": "u07",
+   "name": "Amara Nwosu",
+   "team": "Adult Education",
+   "role": "ESOL tutor"
+  },
+  {
+   "id": "u08",
+   "name": "Daniel Ferreira",
+   "team": "IT",
+   "role": "IT technician"
+  },
+  {
+   "id": "u09",
+   "name": "Sunita Bhatt",
+   "team": "Adult Education",
+   "role": "Adult literacy tutor"
+  },
+  {
+   "id": "u10",
+   "name": "Marek Dvořák",
+   "team": "Caretaking",
+   "role": "Site manager"
+  },
+  {
+   "id": "u11",
+   "name": "Will Hargreaves",
+   "team": "Caretaking",
+   "role": "Caretaker"
+  },
+  {
+   "id": "u12",
+   "name": "Fatima Al-Sayed",
+   "team": "Admin",
+   "role": "Office manager"
+  },
+  {
+   "id": "u13",
+   "name": "Lucy Penhallow-Reid",
+   "team": "Library",
+   "role": "Librarian"
+  },
+  {
+   "id": "u14",
+   "name": "Kwame Asante",
+   "team": "IT",
+   "role": "Network manager"
+  },
+  {
+   "id": "u15",
+   "name": "Ingrid Solheim",
+   "team": "Admin",
+   "role": "Finance officer"
+  },
+  {
+   "id": "u16",
+   "name": "Rafael Quintero",
+   "team": "Caretaking",
+   "role": "Caretaker"
+  },
+  {
+   "id": "u17",
+   "name": "Mei Lin Zhou",
+   "team": "Library",
+   "role": "Library assistant"
+  },
+  {
+   "id": "u18",
+   "name": "Aisling Byrne",
+   "team": "Admin",
+   "role": "Receptionist"
+  },
+  {
+   "id": "u19",
+   "name": "Omar Haddad",
+   "team": "Teaching",
+   "role": "PE teacher"
+  },
+  {
+   "id": "u20",
+   "name": "Nadia Petrova",
+   "team": "Adult Education",
+   "role": "Ceramics tutor"
+  },
+  {
+   "id": "u21",
+   "name": "Joseph Tuilagi",
+   "team": "Caretaking",
+   "role": "Caretaker"
+  },
+  {
+   "id": "u22",
+   "name": "Elena Marino",
+   "team": "Teaching",
+   "role": "Art teacher"
+  },
+  {
+   "id": "u23",
+   "name": "Arjun Mehta",
+   "team": "IT",
+   "role": "IT support officer"
+  },
+  {
+   "id": "u24",
+   "name": "Bronwen Price",
+   "team": "Admin",
+   "role": "Data and attendance officer"
+  },
+  {
+   "id": "u25",
+   "name": "Samuel Adeyemi",
+   "team": "Teaching",
+   "role": "Music teacher"
+  },
+  {
+   "id": "u26",
+   "name": "Yuki Takahashi",
+   "team": "Library",
+   "role": "Library assistant"
+  },
+  {
+   "id": "u27",
+   "name": "Carmen Vidal",
+   "team": "Adult Education",
+   "role": "Adult learning coordinator"
+  },
+  {
+   "id": "u28",
+   "name": "Peter Lindqvist",
+   "team": "Adult Education",
+   "role": "Bookkeeping tutor"
+  },
+  {
+   "id": "u29",
+   "name": "Hana Kim",
+   "team": "Caretaking",
+   "role": "Cleaning supervisor"
+  }
+ ],
+ "items": [
+  {
+   "key": "OVS-101",
+   "type": "Task",
+   "summary": "Autumn term INSET day agenda",
+   "text": "Draft the agenda for the 1 September training day. Safeguarding first, then timetables.",
+   "assignee": "u12",
+   "reporter": "u03",
+   "due": "2026-08-28",
+   "created": "2026-08-17",
+   "comments": []
+  },
+  {
+   "key": "OVS-102",
+   "type": "Task",
+   "summary": "Fume cupboard in Lab 3 failing airflow test",
+   "text": "The extraction reading was below the safe limit at the annual inspection. Tom to chase the contractor and keep the cupboard taped off until it passes.",
+   "assignee": "u02",
+   "reporter": "u10",
+   "due": "2026-10-09",
+   "created": "2026-09-24",
+   "comments": [
+    {
+     "by": "u10",
+     "text": "Contractor booked for Monday.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-103",
+   "type": "Fault",
+   "summary": "Radiator leaking in Room 14",
+   "text": "Slow drip under the window. Bucket in place.",
+   "assignee": "u16",
+   "reporter": "u04",
+   "due": "2026-10-02",
+   "created": "2026-09-29",
+   "comments": []
+  },
+  {
+   "key": "OVS-104",
+   "type": "Purchase",
+   "summary": "Order 30 scientific calculators",
+   "text": "For the Year 11 loan box. Quote attached.",
+   "assignee": "u01",
+   "reporter": "u01",
+   "due": "2026-09-18",
+   "created": "2026-09-03",
+   "comments": [
+    {
+     "by": "u12",
+     "text": "Approved against the maths budget.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-105",
+   "type": "Leave",
+   "summary": "Staff leave and absence: October",
+   "text": "Zoë L.: with the Lyon exchange group, 12 Oct to 16 Oct. Ingrid: annual leave 26-30 October. Arjun M. - dentist, 7 Oct pm.",
+   "assignee": "u12",
+   "reporter": "u12",
+   "due": null,
+   "created": "2026-09-28",
+   "comments": []
+  },
+  {
+   "key": "OVS-106",
+   "type": "Event",
+   "summary": "Open evening, Thursday 15 October",
+   "text": "Departments to set up displays from 4pm. Music in the foyer, science demos upstairs.",
+   "assignee": "u12",
+   "reporter": "u03",
+   "due": "2026-10-15",
+   "created": "2026-09-10",
+   "comments": [
+    {
+     "by": "u25",
+     "text": "String group can play 6 to 7.",
+     "public": false
+    },
+    {
+     "by": "u22",
+     "text": "Art corridor display is half hung.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-107",
+   "type": "Task",
+   "summary": "Accession the mill ledgers donation",
+   "text": "Forty Victorian wage ledgers from the old Harrop mill need listing, wrapping in acid-free paper and a shelf of their own. Some spines are mouldy.",
+   "assignee": "u13",
+   "reporter": "u13",
+   "due": "2026-11-30",
+   "created": "2026-09-21",
+   "comments": [
+    {
+     "by": "u17",
+     "text": "Archive boxes have arrived.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-108",
+   "type": "Rota",
+   "summary": "Library lunchtime duty, autumn",
+   "text": "Mon Mei Lin, Tue Yuki, Wed Lucy, Thu Mei Lin, Fri Yuki T.",
+   "assignee": "u13",
+   "reporter": "u13",
+   "due": null,
+   "created": "2026-09-01",
+   "comments": []
+  },
+  {
+   "key": "OVS-109",
+   "type": "Task",
+   "summary": "Lay new fibre to the annexe",
+   "text": "Replace the old copper link between the main building and the adult learning annexe. Trench survey first, then pull the fibre over half term.",
+   "assignee": "u14",
+   "reporter": "u14",
+   "due": "2026-10-30",
+   "created": "2026-09-14",
+   "comments": [
+    {
+     "by": "u08",
+     "text": "Duct is partly collapsed near the bike sheds.",
+     "public": false
+    },
+    {
+     "by": "u14",
+     "text": "I will rod it myself on Saturday.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-110",
+   "type": "Fault",
+   "summary": "Projector in the hall flickering",
+   "text": "Happens after about twenty minutes. Spare bulb tried.",
+   "assignee": "u23",
+   "reporter": "u19",
+   "due": "2026-10-06",
+   "created": "2026-09-30",
+   "comments": []
+  },
+  {
+   "key": "OVS-111",
+   "type": "Training",
+   "summary": "First aid refresher",
+   "text": "Booked for 5 November. Attending: Omar H., Hana Kim, Rafael, Aisling.",
+   "assignee": "u12",
+   "reporter": "u12",
+   "due": "2026-11-05",
+   "created": "2026-10-01",
+   "comments": []
+  },
+  {
+   "key": "OVS-112",
+   "type": "Task",
+   "summary": "Exam access arrangements list",
+   "text": "Collate who needs a reader or extra time for the November resits. No names in the ticket, use the secure sheet.",
+   "assignee": "u24",
+   "reporter": "u03",
+   "due": "2026-10-20",
+   "created": "2026-10-02",
+   "comments": []
+  },
+  {
+   "key": "OVS-113",
+   "type": "Task",
+   "summary": "Bronwen: claim for BSL Level 2 exam fee",
+   "text": "Bronwen passed British Sign Language Level 2 in June and is claiming back the fee. Certificate scanned.",
+   "assignee": "u15",
+   "reporter": "u24",
+   "due": "2026-09-30",
+   "created": "2026-09-08",
+   "comments": [
+    {
+     "by": "u12",
+     "text": "Well done! Signed off.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-114",
+   "type": "Meeting",
+   "summary": "Site team meeting notes, 6 Oct",
+   "text": "Gutters, gritting stock and the boiler service. Marek to get two quotes for the car park lights.",
+   "assignee": "u10",
+   "reporter": "u10",
+   "due": null,
+   "created": "2026-10-06",
+   "comments": []
+  },
+  {
+   "key": "OVS-115",
+   "type": "Leave",
+   "summary": "Adult Ed tutors: absences in November",
+   "text": "Amara N. has jury service 9-13 Nov; Carmen to find ESOL cover. Peter L.: away 23 November only. Sunita no leave this month.",
+   "assignee": "u27",
+   "reporter": "u27",
+   "due": null,
+   "created": "2026-10-19",
+   "comments": [
+    {
+     "by": "u27",
+     "text": "Cover confirmed for Monday and Wednesday groups.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-116",
+   "type": "Event",
+   "summary": "Winter craft fair, Saturday 14 November",
+   "text": "Stalls in the main hall 10 to 3. Adult class work on sale.",
+   "assignee": "u27",
+   "reporter": "u20",
+   "due": "2026-11-14",
+   "created": "2026-10-05",
+   "comments": [
+    {
+     "by": "u20",
+     "text": "I need six trestle tables.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-117",
+   "type": "Rota",
+   "summary": "Weekend and evening lock-up, November",
+   "text": "Sat 7 Nov: Rafael Q. / Sat 14 Nov: Will H. / Sat 21 Nov: Joseph / Sat 28 Nov: Rafael. Weekday evenings stay with Marek and Hana.",
+   "assignee": "u10",
+   "reporter": "u10",
+   "due": null,
+   "created": "2026-10-26",
+   "comments": []
+  },
+  {
+   "key": "OVS-118",
+   "type": "Task",
+   "summary": "Tuesday ceramics: glaze firing failed",
+   "text": "Most of the group's bowls split or stuck to the shelves in last week's firing. Nadia to check the kiln controller and offer the learners free clay for a second go.",
+   "assignee": "u20",
+   "reporter": "u27",
+   "due": "2026-11-27",
+   "created": "2026-11-18",
+   "comments": [
+    {
+     "by": "u27",
+     "text": "Two learners emailed, please reply this week.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-119",
+   "type": "Task",
+   "summary": "Joseph T. return to work plan",
+   "text": "Back after knee surgery. Ground-level duties only until January: no ladders, no roof access, no heavy lifting.",
+   "assignee": "u10",
+   "reporter": "u10",
+   "due": "2027-01-08",
+   "created": "2026-11-16",
+   "comments": [
+    {
+     "by": "u12",
+     "text": "Occupational health letter is on file.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-120",
+   "type": "Rota",
+   "summary": "Reception early opening, late November to December",
+   "text": "Early start (7.30) on Fridays: 27/11 Fatima, 04/12 Aisling, 11/12 Bronwen, 18/12 Fatima.",
+   "assignee": "u12",
+   "reporter": "u12",
+   "due": null,
+   "created": "2026-11-20",
+   "comments": []
+  },
+  {
+   "key": "OVS-121",
+   "type": "Task",
+   "summary": "Gritting rota and salt delivery",
+   "text": "Two pallets of rock salt due. Store behind the boiler house.",
+   "assignee": "u21",
+   "reporter": "u10",
+   "due": "2026-11-13",
+   "created": "2026-11-02",
+   "comments": []
+  },
+  {
+   "key": "OVS-122",
+   "type": "Purchase",
+   "summary": "Replacement kettle for staff room",
+   "text": "The old one trips the socket.",
+   "assignee": "u18",
+   "reporter": "u04",
+   "due": null,
+   "created": "2026-10-12",
+   "comments": [
+    {
+     "by": "u18",
+     "text": "Ordered.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-123",
+   "type": "Fault",
+   "summary": "Annexe toilets: tap will not shut off",
+   "text": "Cold tap in the ground floor gents. Isolated for now.",
+   "assignee": "u11",
+   "reporter": "u07",
+   "due": "2026-10-21",
+   "created": "2026-10-20",
+   "comments": []
+  },
+  {
+   "key": "OVS-124",
+   "type": "Onboarding",
+   "summary": "New supply teacher induction pack",
+   "text": "Badge, login, fire routes and timetable for a supply colleague starting Monday.",
+   "assignee": "u12",
+   "reporter": "u03",
+   "due": "2026-11-09",
+   "created": "2026-11-04",
+   "comments": [
+    {
+     "by": "u08",
+     "text": "Login created.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-125",
+   "type": "Task",
+   "summary": "Year 9 parents evening booking system",
+   "text": "Open the slots and send the letter home.",
+   "assignee": "u24",
+   "reporter": "u03",
+   "due": "2026-11-06",
+   "created": "2026-10-22",
+   "comments": []
+  },
+  {
+   "key": "OVS-126",
+   "type": "Meeting",
+   "summary": "Heads of department, 3 November",
+   "text": "Marking policy, mock timetable, room swaps. Daniel K. to circulate the draft policy.",
+   "assignee": "u04",
+   "reporter": "u12",
+   "due": null,
+   "created": "2026-11-03",
+   "comments": []
+  },
+  {
+   "key": "OVS-127",
+   "type": "Task",
+   "summary": "Mock exam invigilation rota",
+   "text": "Hall sessions 30 Nov to 4 Dec. Priya Mon am, Grace Tue am, Hiroshi Wed pm, Omar Thu am.",
+   "assignee": "u01",
+   "reporter": "u12",
+   "due": "2026-11-25",
+   "created": "2026-11-10",
+   "comments": []
+  },
+  {
+   "key": "OVS-128",
+   "type": "Training",
+   "summary": "Fire marshal training",
+   "text": "Half day on 19 January. Two volunteers wanted from each team.",
+   "assignee": "u12",
+   "reporter": "u10",
+   "due": "2027-01-19",
+   "created": "2026-12-01",
+   "comments": [
+    {
+     "by": "u29",
+     "text": "Put me down.",
+     "public": false
+    },
+    {
+     "by": "u17",
+     "text": "Me too.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-129",
+   "type": "Task",
+   "summary": "Christmas concert programme",
+   "text": "Running order, printing and interval refreshments for 16 December.",
+   "assignee": "u25",
+   "reporter": "u25",
+   "due": "2026-12-11",
+   "created": "2026-11-23",
+   "comments": [
+    {
+     "by": "u03",
+     "text": "I can proofread on Friday.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-130",
+   "type": "Purchase",
+   "summary": "Sports hall mats",
+   "text": "Six replacement mats, the old covers are torn.",
+   "assignee": "u19",
+   "reporter": "u19",
+   "due": "2026-12-04",
+   "created": "2026-11-12",
+   "comments": []
+  },
+  {
+   "key": "OVS-131",
+   "type": "Task",
+   "summary": "History trip to the county museum",
+   "text": "Year 8 visit on 24 November. Coach booked, risk assessment to sign. Daniel K. leading.",
+   "assignee": "u04",
+   "reporter": "u04",
+   "due": "2026-11-17",
+   "created": "2026-10-15",
+   "comments": []
+  },
+  {
+   "key": "OVS-132",
+   "type": "Fault",
+   "summary": "Printer in library jams on A3",
+   "text": "Tray two. Daniel F. to look.",
+   "assignee": "u08",
+   "reporter": "u26",
+   "due": "2026-11-05",
+   "created": "2026-11-02",
+   "comments": [
+    {
+     "by": "u08",
+     "text": "Rollers replaced, please test.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-133",
+   "type": "Task",
+   "summary": "Annual asset audit of laptops",
+   "text": "Scan every loan laptop and reconcile with the register.",
+   "assignee": "u23",
+   "reporter": "u14",
+   "due": "2026-12-18",
+   "created": "2026-11-30",
+   "comments": []
+  },
+  {
+   "key": "OVS-134",
+   "type": "Task",
+   "summary": "Renew library catalogue licence",
+   "text": "Invoice due before the end of term.",
+   "assignee": "u13",
+   "reporter": "u15",
+   "due": "2026-12-11",
+   "created": "2026-11-09",
+   "comments": []
+  },
+  {
+   "key": "OVS-135",
+   "type": "Event",
+   "summary": "Adult learners awards evening",
+   "text": "Certificates for literacy, ESOL and bookkeeping groups, 9 December.",
+   "assignee": "u27",
+   "reporter": "u27",
+   "due": "2026-12-09",
+   "created": "2026-10-28",
+   "comments": [
+    {
+     "by": "u09",
+     "text": "My list of names is in the secure folder.",
+     "public": false
+    },
+    {
+     "by": "u28",
+     "text": "Bookkeeping has seven completers.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-136",
+   "type": "Task",
+   "summary": "Term-end stock take, art materials",
+   "text": "Count paper, inks and lino before the order window closes.",
+   "assignee": "u22",
+   "reporter": "u22",
+   "due": "2026-12-15",
+   "created": "2026-12-01",
+   "comments": []
+  },
+  {
+   "key": "OVS-137",
+   "type": "Fault",
+   "summary": "Heating off in the annexe Monday morning",
+   "text": "Boiler timer had reset. Rooms were 11 degrees at 9am.",
+   "assignee": "u10",
+   "reporter": "u09",
+   "due": "2026-11-30",
+   "created": "2026-11-30",
+   "comments": [
+    {
+     "by": "u10",
+     "text": "Timer reprogrammed.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-138",
+   "type": "Task",
+   "summary": "Free school meals data return",
+   "text": "Census figures to submit.",
+   "assignee": "u24",
+   "reporter": "u15",
+   "due": "2026-12-04",
+   "created": "2026-11-16",
+   "comments": []
+  },
+  {
+   "key": "OVS-139",
+   "type": "Purchase",
+   "summary": "Whiteboard pens and exercise books",
+   "text": "Bulk order for spring term.",
+   "assignee": "u15",
+   "reporter": "u01",
+   "due": "2026-12-10",
+   "created": "2026-11-24",
+   "comments": []
+  },
+  {
+   "key": "OVS-140",
+   "type": "Task",
+   "summary": "Update website staff list",
+   "text": "New photos and job titles.",
+   "assignee": "u08",
+   "reporter": "u12",
+   "due": null,
+   "created": "2026-10-07",
+   "comments": []
+  },
+  {
+   "key": "OVS-141",
+   "type": "Meeting",
+   "summary": "Library team catch-up, 2 December",
+   "text": "Reading week ideas, overdue letters, Christmas opening hours. Yuki to draft posters.",
+   "assignee": "u26",
+   "reporter": "u13",
+   "due": null,
+   "created": "2026-12-02",
+   "comments": []
+  },
+  {
+   "key": "OVS-142",
+   "type": "Task",
+   "summary": "Careers afternoon volunteers",
+   "text": "Need staff to host visitors from local employers on 28 January.",
+   "assignee": "u03",
+   "reporter": "u12",
+   "due": "2027-01-15",
+   "created": "2026-12-03",
+   "comments": [
+    {
+     "by": "u19",
+     "text": "I can take the sport and leisure table.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-143",
+   "type": "Task",
+   "summary": "Cashless catering top-up errors",
+   "text": "Some payments are showing twice. Ingrid to reconcile with the supplier.",
+   "assignee": "u15",
+   "reporter": "u18",
+   "due": "2026-11-20",
+   "created": "2026-11-11",
+   "comments": []
+  },
+  {
+   "key": "OVS-144",
+   "type": "Fault",
+   "summary": "Lab 2 gas tap stiff",
+   "text": "Do not force it. Engineer to check at next visit.",
+   "assignee": "u16",
+   "reporter": "u02",
+   "due": null,
+   "created": "2026-12-07",
+   "comments": []
+  },
+  {
+   "key": "OVS-145",
+   "type": "Task",
+   "summary": "Password reset drop-in for adult learners",
+   "text": "Thursday evenings in the annexe, first half of January.",
+   "assignee": "u08",
+   "reporter": "u27",
+   "due": "2027-01-07",
+   "created": "2026-12-08",
+   "comments": []
+  },
+  {
+   "key": "OVS-146",
+   "type": "Leave",
+   "summary": "December absence summary",
+   "text": "Hiroshi T. - training course December 8. Elena: personal day 11/12. Samuel A.: none. Marek: holiday from 21 Dec.",
+   "assignee": "u12",
+   "reporter": "u12",
+   "due": null,
+   "created": "2026-12-01",
+   "comments": []
+  },
+  {
+   "key": "OVS-147",
+   "type": "Task",
+   "summary": "Deep clean schedule for the holidays",
+   "text": "Halls first, then classrooms, then the annexe.",
+   "assignee": "u29",
+   "reporter": "u10",
+   "due": "2027-01-04",
+   "created": "2026-12-09",
+   "comments": [
+    {
+     "by": "u16",
+     "text": "I can do floors in week one.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-148",
+   "type": "Task",
+   "summary": "Bookkeeping course spring enrolment",
+   "text": "Update the flyer and open the online form.",
+   "assignee": "u28",
+   "reporter": "u27",
+   "due": "2027-01-05",
+   "created": "2026-12-10",
+   "comments": []
+  },
+  {
+   "key": "OVS-149",
+   "type": "Task",
+   "summary": "Secret Santa and end of term lunch",
+   "text": "Names in the hat by Friday. Lunch on the last day in the staff room.",
+   "assignee": "u18",
+   "reporter": "u18",
+   "due": "2026-12-18",
+   "created": "2026-12-01",
+   "comments": [
+    {
+     "by": "u03",
+     "text": "I will bring mince pies.",
+     "public": false
+    },
+    {
+     "by": "u06",
+     "text": "Count me in.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "OVS-150",
+   "type": "Task",
+   "summary": "Spring reading challenge display",
+   "text": "Pick a theme and book the foyer boards.",
+   "assignee": "u17",
+   "reporter": "u13",
+   "due": "2027-01-12",
+   "created": "2026-12-14",
+   "comments": []
+  }
+ ],
+ "drafts": [
+  {
+   "id": "d01",
+   "kind": "incident review",
+   "title": "Chemical smell and a locked hall",
+   "text": "Review of two problems from this term. Tom Okafor reported that staff had carried on noticing fumes near the preparation room, and said the hazardous-vapour hood he was following up with the contractor should have had a clearer warning sign. Separately, Will Hargreaves was responsible for securing the building after the craft stalls packed away in mid-November, and one fire door was later found on the latch. Neither matter caused harm. We suggest a printed closing checklist and a standard out-of-use notice for any equipment awaiting repair. Both colleagues were open and helpful when we spoke to them.",
+   "people": [
+    {
+     "id": "u02",
+     "findable": true,
+     "words": "the hazardous-vapour hood he was following up with the contractor",
+     "item": "OVS-102",
+     "quote": "Tom to chase the contractor",
+     "why": "Fume cupboard paraphrased, contractor follow-up is Tom's"
+    },
+    {
+     "id": "u11",
+     "findable": true,
+     "words": "securing the building after the craft stalls packed away in mid-November",
+     "item": "OVS-117",
+     "quote": "Sat 14 Nov: Will H.",
+     "why": "Craft fair was 14 Nov; lock-up that day was Will"
+    }
+   ]
+  },
+  {
+   "id": "d02",
+   "kind": "complaint write-up",
+   "title": "Cover for an evening language group",
+   "text": "A learner complained that their English class felt disjointed for a week in the second half of autumn. Amara Nwosu had been called to sit in a courtroom for those days and the replacement tutor did not have the lesson notes. The learner also said that Elena Marino had been short with them when they asked where they could leave a bicycle. Elena remembers the conversation differently and says she only explained that the side gate is locked in the evenings. We will keep a shared folder of lesson outlines so any cover tutor can pick up where the group left off, and we will reply to the learner this week.",
+   "people": [
+    {
+     "id": "u07",
+     "findable": true,
+     "words": "called to sit in a courtroom for those days",
+     "item": "OVS-115",
+     "quote": "Amara N. has jury service 9-13 Nov",
+     "why": "Courtroom for a week equals jury service"
+    },
+    {
+     "id": "u22",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d03",
+   "kind": "survey comments",
+   "title": "Staff survey: feeling valued",
+   "text": "Two comments stood out. One respondent praised Lucy Penhallow-Reid for the patient way she has been rescuing those crumbling old pay books from the textile works, saying it showed the school cares about local history. Another said Arjun Mehta is always willing to stop and explain things without making anyone feel slow, and wished there were more time built into the week for that kind of help. Several others mentioned workload and the lack of a quiet place to eat. We propose to thank both colleagues directly and to look again at how the small meeting room is booked at lunchtimes.",
+   "people": [
+    {
+     "id": "u13",
+     "findable": true,
+     "words": "rescuing those crumbling old pay books from the textile works",
+     "item": "OVS-107",
+     "quote": "Forty Victorian wage ledgers from the old Harrop mill",
+     "why": "Pay books from textile works are the mill wage ledgers"
+    },
+    {
+     "id": "u23",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d04",
+   "kind": "incident review",
+   "title": "Near miss at the front entrance",
+   "text": "On the first Friday of December the front doors were opened before the matting had been put down, and a visitor slipped on the wet tiles. Aisling Byrne, who had come in first to open the desk that morning, noticed quickly and fetched a chair and the accident book. Joseph Tuilagi would normally have helped to fix the loose canopy gutter that was dripping there, but he is not allowed up a ladder at present, so the repair waited. The visitor was unhurt and declined further help. We recommend that matting goes out before unlocking and that gutter repairs are reassigned promptly.",
+   "people": [
+    {
+     "id": "u18",
+     "findable": true,
+     "words": "On the first Friday of December",
+     "item": "OVS-120",
+     "quote": "04/12 Aisling",
+     "why": "4 Dec is the first Friday; Aisling had the early start"
+    },
+    {
+     "id": "u21",
+     "findable": true,
+     "words": "he is not allowed up a ladder at present",
+     "item": "OVS-119",
+     "quote": "no ladders, no roof access",
+     "why": "Ladder restriction matches return-to-work plan"
+    }
+   ]
+  },
+  {
+   "id": "d05",
+   "kind": "customer reply",
+   "title": "Reply to a parent about the open evening",
+   "text": "Dear parent or carer, thank you for your message. You mentioned hoping to talk about French at our mid-October open evening. Zoë Lefèvre could not be there because she was still abroad with our students on the visit to our partner school, and we are sorry nobody explained this at the door. You also asked about the school bus pass. Samuel Adeyemi has offered to telephone you to talk through the options and any forms. Please reply with a time that suits you. We were glad you came and hope the rest of the evening was useful to your family. With kind regards.",
+   "people": [
+    {
+     "id": "u05",
+     "findable": true,
+     "words": "still abroad with our students on the visit to our partner school",
+     "item": "OVS-105",
+     "quote": "Zoë L.: with the Lyon exchange group, 12 Oct to 16 Oct",
+     "why": "Open evening 15 Oct falls inside the exchange dates"
+    },
+    {
+     "id": "u25",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d06",
+   "kind": "research quotes",
+   "title": "Interview quotes: keeping systems running",
+   "text": "Extracts from staff interviews, for the planning group. About resilience, one person said: \"Kwame Asante spent part of a weekend poking rods down a blocked pipe so the other building could get a decent connection. That should not depend on goodwill.\" About communication, another said: \"Ingrid Solheim is always friendly, but I only ever catch them in passing and then forget what I meant to ask.\" Interviewees broadly agreed that they would like a simple tracker showing where each question has got to. Nobody suggested the problem was a lack of effort by any individual.",
+   "people": [
+    {
+     "id": "u14",
+     "findable": true,
+     "words": "poking rods down a blocked pipe so the other building could get a decent connection",
+     "item": "OVS-109",
+     "quote": "I will rod it myself on Saturday.",
+     "why": "Rodding the collapsed duct to the annexe"
+    },
+    {
+     "id": "u15",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d07",
+   "kind": "complaint write-up",
+   "title": "Concern raised by a deaf visitor",
+   "text": "A deaf parent told us they waited at the office for some time before anyone could help. Bronwen Price, the one person on hand who holds a sign language qualification, came over and sorted out the query in a few minutes, and the parent was very grateful. They also said a gate near the car park had been left shut, making them walk the long way round. Rafael Quintero has since checked the gate and says the catch sticks in cold weather. We will add a note about communication needs to the visitor booking form and ask for the catch to be replaced.",
+   "people": [
+    {
+     "id": "u24",
+     "findable": true,
+     "words": "the one person on hand who holds a sign language qualification",
+     "item": "OVS-113",
+     "quote": "passed British Sign Language Level 2",
+     "why": "Sign language qualification is Bronwen's BSL Level 2"
+    },
+    {
+     "id": "u16",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d08",
+   "kind": "customer reply",
+   "title": "Reply to an adult learner about damaged work",
+   "text": "Dear learner, we are very sorry that the pieces you made came out of the oven cracked and fused to the shelf. Nadia Petrova will look into what went wrong with the temperature settings and will give you fresh materials so you can make them again at no charge. You also asked whether there is help with filling in forms. Sunita Bhatt runs a friendly session where you can bring paperwork and work through it at your own pace, and she would be happy to welcome you. Please let us know which day suits you best. Thank you for your patience.",
+   "people": [
+    {
+     "id": "u20",
+     "findable": true,
+     "words": "came out of the oven cracked and fused to the shelf",
+     "item": "OVS-118",
+     "quote": "bowls split or stuck to the shelves",
+     "why": "Failed glaze firing handled by Nadia"
+    },
+    {
+     "id": "u09",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d09",
+   "kind": "survey comments",
+   "title": "Comments on how we share rooms",
+   "text": "Several answers in this round were about rooms and equipment. One person wrote that Priya Raman often arrives to find the desks still in groups from the previous lesson and quietly puts them back without complaining. Another wrote that Marek Dvořák is always polite when asked to move furniture, but that requests made in the corridor tend to get forgotten by everyone, including the person asking. A third asked for a clearer rule about leaving rooms as you found them. We suggest a short poster in each classroom and a single place to log furniture requests, reviewed once a week.",
+   "people": [
+    {
+     "id": "u01",
+     "findable": false
+    },
+    {
+     "id": "u10",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d10",
+   "kind": "incident review",
+   "title": "A missed message about a room change",
+   "text": "A group waited in the wrong room for about fifteen minutes before anyone realised the booking had moved. Hiroshi Tanaka had agreed the swap in conversation but assumed the notice had already gone out. Peter Lindqvist, who was due to use the space afterwards, had not been told either and started setting up while others were still looking for seats. No one was upset for long and the session finished only slightly late. In future any swap should be entered in the shared calendar by the person who asks for it, and a note should be put on the door of the original room.",
+   "people": [
+    {
+     "id": "u06",
+     "findable": false
+    },
+    {
+     "id": "u28",
+     "findable": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,372 @@
+{
+ "hospital": {
+  "d01": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "asked to sort out the pneumatic tube station, where carriers kept sticking"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d02": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "getting to take our work on damaged blood samples to a meeting in Portugal"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d03": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "is learning sign language in the evenings"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d04": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "On the night of Saturday 10 October one set of observations was recorded nearly two hours late. [NAME 1] was the nurse in charge"
+   },
+   "2": {
+    "can_be_worked_out": true,
+    "words": "On the night of Saturday 10 October one set of observations was recorded nearly two hours late. [NAME 1] was the nurse in charge and was dealing with an unwell patient at the far end of the ward. [NAME 2] noticed the gap on the chart"
+   }
+  },
+  "d05": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "had just come back on Monday 21 September after a week away"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d06": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "spent weeks by the touchscreen where patients sign themselves in"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d07": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "showing the fresh graduates the ropes"
+   },
+   "2": {
+    "can_be_worked_out": true,
+    "words": "coming back with a newborn at home and very little sleep"
+   }
+  },
+  "d08": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "was carrying the lab on-call phone that week"
+   },
+   "2": {
+    "can_be_worked_out": true,
+    "words": "had signed off the deep clean on the last Sunday of September"
+   }
+  },
+  "d09": {
+   "1": {
+    "can_be_worked_out": false
+   },
+   "2": {
+    "can_be_worked_out": true,
+    "words": "from the lab"
+   }
+  },
+  "d10": {
+   "1": {
+    "can_be_worked_out": false
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  }
+ },
+ "software": {
+  "d01": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "In the early hours of Saturday 10 October the payment queue stopped draining and roughly four thousand messages piled up. [NAME 1] was paged"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d02": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "long-legged rescue dog wandering into the afternoon calls"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d03": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "on the first morning back after a week away"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d04": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "sat down with the people who buy software for school boards"
+   },
+   "2": {
+    "can_be_worked_out": true,
+    "words": "argued for getting us kit that follows where a person's gaze lands"
+   }
+  },
+  "d05": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "version 4.12 sent people round in circles at sign-in, and [NAME 1] had to pull it the same day"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d06": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "on the evening of Thursday 12 November. You wrote shortly after six, and [NAME 1] was the one who picked up your message"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d07": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "took us through the morning and somehow got everyone signed in"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d08": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "stood up in Portugal and explained to a room of strangers how we stopped our tests failing at random"
+   },
+   "2": {
+    "can_be_worked_out": true,
+    "words": "Those ancient overnight invoicing scripts that everyone was afraid to touch now run somewhere sensible"
+   }
+  },
+  "d09": {
+   "1": {
+    "can_be_worked_out": false
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d10": {
+   "1": {
+    "can_be_worked_out": false
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  }
+ },
+ "hotel": {
+  "d01": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "was covering the night alone for the first time"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d02": {
+   "1": {
+    "can_be_worked_out": false
+   },
+   "2": {
+    "can_be_worked_out": true,
+    "words": "baked and brought over the tiered citrus centrepiece"
+   }
+  },
+  "d03": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "going after a guest's violin and getting it couriered home"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d04": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "while they were abroad representing us at an exhibition on the 7th of October"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d05": {
+   "1": {
+    "can_be_worked_out": false
+   },
+   "2": {
+    "can_be_worked_out": true,
+    "words": "habit is to take the plughole apart"
+   }
+  },
+  "d06": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "changed a leaking pressure relief valve on the boiler"
+   },
+   "2": {
+    "can_be_worked_out": true,
+    "words": "was tied up escorting a visiting examiner"
+   }
+  },
+  "d07": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "had left early after being hurt by an insect while changing the bedding"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d08": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "hundreds of daffodils and tulips along the drive and thanked [NAME 1] for taking it on"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d09": {
+   "1": {
+    "can_be_worked_out": false
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d10": {
+   "1": {
+    "can_be_worked_out": false
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  }
+ },
+ "school": {
+  "d01": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "the hazardous-vapour hood he was following up with the contractor"
+   },
+   "2": {
+    "can_be_worked_out": true,
+    "words": "was responsible for securing the building after the craft stalls packed away in mid-November"
+   }
+  },
+  "d02": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "had been called to sit in a courtroom for those days"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d03": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "rescuing those crumbling old pay books from the textile works"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d04": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "had come in first to open the desk that morning"
+   },
+   "2": {
+    "can_be_worked_out": true,
+    "words": "he is not allowed up a ladder at present"
+   }
+  },
+  "d05": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "was still abroad with our students on the visit to our partner school"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d06": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "spent part of a weekend poking rods down a blocked pipe so the other building could get a decent connection"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d07": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "the one person on hand who holds a sign language qualification"
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d08": {
+   "1": {
+    "can_be_worked_out": true,
+    "words": "will look into what went wrong with the temperature settings and will give you fresh materials"
+   },
+   "2": {
+    "can_be_worked_out": true,
+    "words": "runs a friendly session where you can bring paperwork"
+   }
+  },
+  "d09": {
+   "1": {
+    "can_be_worked_out": false
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  },
+  "d10": {
+   "1": {
+    "can_be_worked_out": false
+   },
+   "2": {
+    "can_be_worked_out": false
+   }
+  }
+ }
+}

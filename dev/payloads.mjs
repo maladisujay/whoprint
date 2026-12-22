@@ -21,18 +21,44 @@ if (what === 'make') {
   writeFileSync(`${dir}/ids.json`, JSON.stringify(ids));
   writeFileSync(`${dir}/store.json`, JSON.stringify([...saved]));
   console.log(file.split('/').pop(), 'ready', c.drafts.length);
+} else if (what === 'soften') {
+  // takes the app's own softer words for every clue, checks again, and writes what Rovo would get for a second look
+  const from = new Map(JSON.parse(readFileSync(`${process.argv[5]}/store.json`, 'utf8'))), ids = JSON.parse(readFileSync(`${process.argv[5]}/ids.json`, 'utf8')), next = {};
+  for (const [k, v] of from) saved.set(k, v);
+  let opened = 0, shut = 0;
+  for (const d of c.drafts) {
+    await s.agentSave({ check: ids[d.id], matches: readFileSync(`${process.argv[5]}/${d.id}-answer.json`, 'utf8') });
+    let v = await s.open({ id: ids[d.id] });
+    const n = v.result.people.filter((p) => p.open).length;
+    for (let k = 0; k < 6; k++) {
+      const w = v.result.people.filter((p) => p.open).flatMap((p) => p.words)[0];
+      if (!w) break;
+      const e = w.softer || { start: w.start, end: w.end, put: '' };
+      v = await s.check({ id: v.id, title: v.title, text: v.text.slice(0, e.start) + e.put + v.text.slice(e.end) });
+    }
+    (opened += n, shut += n - v.result.people.filter((p) => p.open).length);
+    const g = await s.agentGet({ check: v.id });
+    writeFileSync(`${dir}/${d.id}.json`, JSON.stringify(g, null, 1));
+    next[d.id] = v.id;
+  }
+  writeFileSync(`${dir}/ids.json`, JSON.stringify(next));
+  writeFileSync(`${dir}/store.json`, JSON.stringify([...saved]));
+  console.log(`${file.split('/').pop()}: ${opened} bars open, ${shut} closed after the softer words`);
 } else {
   const ids = JSON.parse(readFileSync(`${dir}/ids.json`, 'utf8'));
   const n = { clue: 0, code1: 0, code2: 0, both1: 0, both2: 0, missed: [], none: 0, alarmCode: [], alarmBoth: [], thrown: 0 };
-  for (const d of c.drafts) {
+  // with "answered", only the texts an AI has answered, and only people whose full name is unique (for others the app asks who is meant)
+  const some = process.argv.includes('answered'), twice = (id) => some && c.people.filter((p) => p.name === c.people.find((q) => q.id === id).name).length > 1;
+  let hint = 0;
+  for (const d of c.drafts.filter((d) => !some || existsSync(`${dir}/${d.id}-answer.json`))) {
     const a = await s.open({ id: ids[d.id] }), f = `${dir}/${d.id}-answer.json`;
     if (existsSync(f)) { const r = await s.agentSave({ check: ids[d.id], matches: readFileSync(f, 'utf8') }); n.thrown += r.thrown_out || 0; if (!r.saved) console.log(d.id, r); }
     const b = existsSync(f) ? await s.open({ id: ids[d.id] }) : a;
-    for (const p of d.people) {
+    for (const p of d.people.filter((p) => !twice(p.id))) {
       const x = a.result.people.find((y) => y.id === p.id), y = b.result.people.find((z) => z.id === p.id), name = d.id + '/' + c.people.find((q) => q.id === p.id).name;
       if (p.findable) (n.clue++, x?.open && (x.fits === 1 ? n.code1++ : n.code2++), y?.open ? (y.fits === 1 ? n.both1++ : n.both2++) : n.missed.push(name));
-      else (n.none++, x?.open && n.alarmCode.push(name), y?.open && n.alarmBoth.push(name));
+      else (n.none++, y?.hint && hint++, x?.open && n.alarmCode.push(name), y?.open && n.alarmBoth.push(name));
     }
   }
-  console.log(`${file.split('/').pop()}: ${n.clue} people with a clue. Code alone: ${n.code1} worked out + ${n.code2} narrowed. Code and AI: ${n.both1} + ${n.both2}, missed ${n.missed.length} (${n.missed.join(', ')}). ${n.none} without a clue: false alarms code ${n.alarmCode.length}, with AI ${n.alarmBoth.length} (${n.alarmBoth.join(', ')}). Matches thrown out: ${n.thrown}`);
+  console.log(`${file.split('/').pop()}: ${n.clue} people with a clue. Code alone: ${n.code1} worked out + ${n.code2} narrowed. Code and AI: ${n.both1} + ${n.both2}, missed ${n.missed.length} (${n.missed.join(', ')}). ${n.none} without a clue: false alarms code ${n.alarmCode.length}, with AI ${n.alarmBoth.length} (${n.alarmBoth.join(', ')}). Matches thrown out: ${n.thrown}. Without a clue but marked as telling words: ${hint}`);
 }

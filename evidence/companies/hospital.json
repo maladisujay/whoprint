@@ -1,0 +1,1033 @@
+{
+ "company": "Larkfield Vale Hospital",
+ "about": "A small hospital with wards, a lab, admissions and facilities teams.",
+ "people": [
+  {
+   "id": "u01",
+   "name": "Grace Okafor",
+   "team": "Wards",
+   "role": "Ward sister"
+  },
+  {
+   "id": "u02",
+   "name": "Daniel Reyes",
+   "team": "Wards",
+   "role": "Staff nurse"
+  },
+  {
+   "id": "u03",
+   "name": "Priya Raman",
+   "team": "Wards",
+   "role": "Staff nurse"
+  },
+  {
+   "id": "u04",
+   "name": "Mei-Ling Chow",
+   "team": "Wards",
+   "role": "Healthcare assistant"
+  },
+  {
+   "id": "u05",
+   "name": "Tomasz Wiśniewski",
+   "team": "Wards",
+   "role": "Staff nurse"
+  },
+  {
+   "id": "u06",
+   "name": "Aisha Bello",
+   "team": "Wards",
+   "role": "Staff nurse"
+  },
+  {
+   "id": "u07",
+   "name": "Daniel Kovač",
+   "team": "Facilities",
+   "role": "Porter"
+  },
+  {
+   "id": "u08",
+   "name": "Siobhan Gallagher",
+   "team": "Wards",
+   "role": "Charge nurse"
+  },
+  {
+   "id": "u09",
+   "name": "Kenji Watanabe",
+   "team": "Wards",
+   "role": "Healthcare assistant"
+  },
+  {
+   "id": "u10",
+   "name": "Fatima Al-Sayed",
+   "team": "Wards",
+   "role": "Staff nurse"
+  },
+  {
+   "id": "u11",
+   "name": "Lucas Ferreira",
+   "team": "Wards",
+   "role": "Staff nurse"
+  },
+  {
+   "id": "u12",
+   "name": "Ingrid Solberg",
+   "team": "Lab",
+   "role": "Lead biomedical scientist"
+  },
+  {
+   "id": "u13",
+   "name": "Arjun Mehta",
+   "team": "Lab",
+   "role": "Biomedical scientist"
+  },
+  {
+   "id": "u14",
+   "name": "Chloé Lefèvre",
+   "team": "Lab",
+   "role": "Lab technician"
+  },
+  {
+   "id": "u15",
+   "name": "Samuel Adeyemi",
+   "team": "Lab",
+   "role": "Biomedical scientist"
+  },
+  {
+   "id": "u16",
+   "name": "Yuki Tanaka",
+   "team": "Lab",
+   "role": "Biomedical scientist"
+  },
+  {
+   "id": "u17",
+   "name": "Rosa Delgado",
+   "team": "Lab",
+   "role": "Phlebotomist"
+  },
+  {
+   "id": "u18",
+   "name": "Owen Pritchard",
+   "team": "Lab",
+   "role": "Lab assistant"
+  },
+  {
+   "id": "u19",
+   "name": "Nadia Petrova",
+   "team": "Admissions",
+   "role": "Admissions team lead"
+  },
+  {
+   "id": "u20",
+   "name": "Kwame Mensah",
+   "team": "Admissions",
+   "role": "Admissions clerk"
+  },
+  {
+   "id": "u21",
+   "name": "Hannah Lindqvist",
+   "team": "Admissions",
+   "role": "Admissions clerk"
+  },
+  {
+   "id": "u22",
+   "name": "Diego Salazar",
+   "team": "Admissions",
+   "role": "Admissions clerk"
+  },
+  {
+   "id": "u23",
+   "name": "Leila Haddad",
+   "team": "Admissions",
+   "role": "Bed coordinator"
+  },
+  {
+   "id": "u24",
+   "name": "Marek Novak",
+   "team": "Facilities",
+   "role": "Maintenance technician"
+  },
+  {
+   "id": "u25",
+   "name": "Thabo Dlamini",
+   "team": "Facilities",
+   "role": "Facilities supervisor"
+  },
+  {
+   "id": "u26",
+   "name": "Bronagh Quinn",
+   "team": "Facilities",
+   "role": "Porter"
+  },
+  {
+   "id": "u27",
+   "name": "Ravi Pillai",
+   "team": "Facilities",
+   "role": "Electrician"
+  },
+  {
+   "id": "u28",
+   "name": "Elena Popescu",
+   "team": "Facilities",
+   "role": "Cleaning lead"
+  }
+ ],
+ "items": [
+  {
+   "key": "WARD-101",
+   "type": "Task",
+   "summary": "Night rota, 5–11 October",
+   "text": "Nurse in charge on nights: Mon 5 and Tue 6 Priya Raman; Wed 7 and Thu 8 Aisha Bello; Fri 9 Fatima Al-Sayed; Sat 10 Daniel Reyes; Sun 11 Lucas Ferreira.",
+   "assignee": "u08",
+   "reporter": "u01",
+   "due": "2026-10-05",
+   "created": "2026-09-18",
+   "comments": [
+    {
+     "by": "u10",
+     "text": "Happy with Friday, thanks.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "WARD-102",
+   "type": "Task",
+   "summary": "Mentoring for September starters",
+   "text": "Siobhan will be preceptor to the two newly qualified nurses joining on 7 September. Weekly check-ins until the end of October.",
+   "assignee": "u08",
+   "reporter": "u01",
+   "due": "2026-10-30",
+   "created": "2026-08-24",
+   "comments": [
+    {
+     "by": "u01",
+     "text": "Competency booklets are on the shelf in the office.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "WARD-103",
+   "type": "Training",
+   "summary": "British Sign Language Level 2",
+   "text": "Mei-Ling has a funded place on the BSL Level 2 evening course, Wednesdays from 16 September.",
+   "assignee": "u04",
+   "reporter": "u01",
+   "due": "2026-12-16",
+   "created": "2026-08-12",
+   "comments": []
+  },
+  {
+   "key": "WARD-104",
+   "type": "Task",
+   "summary": "Restock resus trolleys",
+   "text": "Weekly check of both trolleys. Replace anything out of date and sign the log.",
+   "assignee": "u11",
+   "reporter": "u08",
+   "due": null,
+   "created": "2026-09-01",
+   "comments": []
+  },
+  {
+   "key": "WARD-105",
+   "type": "Meeting",
+   "summary": "Ward meeting notes 3 Sep",
+   "text": "Discussed handover length, the noisy bins at night and the new falls chart. Grace to circulate the chart.",
+   "assignee": "u01",
+   "reporter": "u01",
+   "due": null,
+   "created": "2026-09-03",
+   "comments": [
+    {
+     "by": "u03",
+     "text": "Can handover start five minutes earlier?",
+     "public": false
+    },
+    {
+     "by": "u01",
+     "text": "Let us try it for two weeks.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "WARD-106",
+   "type": "Leave",
+   "summary": "Annual leave: Priya",
+   "text": "Priya R. is off from 19 October to 23 October.",
+   "assignee": "u03",
+   "reporter": "u03",
+   "due": "2026-10-19",
+   "created": "2026-09-02",
+   "comments": []
+  },
+  {
+   "key": "WARD-107",
+   "type": "Task",
+   "summary": "Falls chart audit",
+   "text": "Audit 20 sets of notes for completed falls assessments and report at the November meeting.",
+   "assignee": "u06",
+   "reporter": "u01",
+   "due": "2026-11-06",
+   "created": "2026-09-25",
+   "comments": []
+  },
+  {
+   "key": "WARD-108",
+   "type": "Fault",
+   "summary": "Bedside monitor bay 2 alarming for no reason",
+   "text": "Monitor in bay 2 keeps sounding with no patient attached. Tagged and moved to the store.",
+   "assignee": "u05",
+   "reporter": "u09",
+   "due": null,
+   "created": "2026-09-12",
+   "comments": [
+    {
+     "by": "u24",
+     "text": "Sent to medical engineering.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "WARD-109",
+   "type": "Task",
+   "summary": "Update diet and allergy board",
+   "text": "Board by the kitchen is out of date. Redo it and check against notes each morning.",
+   "assignee": "u09",
+   "reporter": "u08",
+   "due": null,
+   "created": "2026-10-02",
+   "comments": []
+  },
+  {
+   "key": "WARD-110",
+   "type": "Event",
+   "summary": "Harvest bake sale",
+   "text": "Stall in the main entrance on September 25 for the patient comfort fund. Sign up to bring something.",
+   "assignee": "u10",
+   "reporter": "u01",
+   "due": "2026-09-25",
+   "created": "2026-09-08",
+   "comments": [
+    {
+     "by": "u04",
+     "text": "I can do brownies.",
+     "public": false
+    },
+    {
+     "by": "u09",
+     "text": "Count me in for the afternoon.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "WARD-111",
+   "type": "Onboarding",
+   "summary": "Induction for agency nurses",
+   "text": "Keep the one-page welcome sheet current: door codes, fire exits, who to call.",
+   "assignee": "u03",
+   "reporter": "u01",
+   "due": null,
+   "created": "2026-09-04",
+   "comments": []
+  },
+  {
+   "key": "WARD-112",
+   "type": "Training",
+   "summary": "Manual handling refresher",
+   "text": "Whole ward team to complete the refresher before 30 November. Sessions on 6, 13 and 20 Oct.",
+   "assignee": "u01",
+   "reporter": "u01",
+   "due": "2026-11-30",
+   "created": "2026-09-15",
+   "comments": []
+  },
+  {
+   "key": "WARD-113",
+   "type": "Leave",
+   "summary": "Christmas leave requests",
+   "text": "Put requests for 21 December to 3 January on this ticket by Friday 2 October. Nobody is guaranteed anything.",
+   "assignee": "u01",
+   "reporter": "u01",
+   "due": "2026-10-02",
+   "created": "2026-09-14",
+   "comments": [
+    {
+     "by": "u05",
+     "text": "25th off if possible please.",
+     "public": false
+    },
+    {
+     "by": "u11",
+     "text": "Happy to work Christmas, would like New Year.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "WARD-114",
+   "type": "Purchase",
+   "summary": "Two new drip stands",
+   "text": "Order two drip stands, the wheels on the old ones stick.",
+   "assignee": "u08",
+   "reporter": "u02",
+   "due": null,
+   "created": "2026-09-22",
+   "comments": []
+  },
+  {
+   "key": "WARD-115",
+   "type": "Task",
+   "summary": "Controlled drugs register check",
+   "text": "Monthly reconciliation of the register with a second signature.",
+   "assignee": "u10",
+   "reporter": "u08",
+   "due": "2026-10-31",
+   "created": "2026-10-01",
+   "comments": []
+  },
+  {
+   "key": "LAB-201",
+   "type": "Event",
+   "summary": "Poster at Lisbon haematology congress",
+   "text": "Yuki will present our poster on haemolysed samples from the emergency route at the congress in Lisbon, 12–14 November.",
+   "assignee": "u16",
+   "reporter": "u12",
+   "due": "2026-11-12",
+   "created": "2026-09-10",
+   "comments": [
+    {
+     "by": "u12",
+     "text": "Travel is approved. Please send the draft poster by the 30th.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "LAB-202",
+   "type": "Task",
+   "summary": "Lab on-call, November",
+   "text": "On call by week, starting Monday: 2 Nov Samuel Adeyemi; 9 Nov Ingrid Solberg; 16 Nov Arjun Mehta; 23 Nov Chloé Lefèvre.",
+   "assignee": "u12",
+   "reporter": "u12",
+   "due": "2026-11-02",
+   "created": "2026-10-12",
+   "comments": []
+  },
+  {
+   "key": "LAB-203",
+   "type": "Leave",
+   "summary": "Paternity leave cover",
+   "text": "Arjun is on paternity leave from 14 September for two weeks. Owen to take over the morning QC.",
+   "assignee": "u18",
+   "reporter": "u12",
+   "due": "2026-09-28",
+   "created": "2026-09-07",
+   "comments": [
+    {
+     "by": "u13",
+     "text": "Baby arrived early, starting today. Sorry for the short notice!",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "LAB-204",
+   "type": "Fault",
+   "summary": "Centrifuge 2 vibrating",
+   "text": "Centrifuge 2 shakes above 3000 rpm. Do not use until serviced.",
+   "assignee": "u14",
+   "reporter": "u17",
+   "due": null,
+   "created": "2026-09-16",
+   "comments": [
+    {
+     "by": "u14",
+     "text": "Engineer booked.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "LAB-205",
+   "type": "Purchase",
+   "summary": "Reagent order, October",
+   "text": "Usual monthly order plus extra lavender tubes.",
+   "assignee": "u18",
+   "reporter": "u12",
+   "due": "2026-10-05",
+   "created": "2026-09-28",
+   "comments": []
+  },
+  {
+   "key": "LAB-206",
+   "type": "Task",
+   "summary": "Accreditation paperwork",
+   "text": "Gather training records and equipment logs for the assessor visit in January.",
+   "assignee": "u12",
+   "reporter": "u12",
+   "due": "2026-12-18",
+   "created": "2026-09-01",
+   "comments": []
+  },
+  {
+   "key": "LAB-207",
+   "type": "Task",
+   "summary": "Phlebotomy round times",
+   "text": "Trial starting the morning round at 6:45 and report whether results reach the wards sooner.",
+   "assignee": "u17",
+   "reporter": "u12",
+   "due": null,
+   "created": "2026-10-06",
+   "comments": [
+    {
+     "by": "u08",
+     "text": "Earlier is fine for us if patients are awake.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "LAB-208",
+   "type": "Training",
+   "summary": "New analyser training",
+   "text": "Supplier training for the chemistry analyser, September 30, two sessions. Chloé and Samuel in the morning, Yuki and Owen in the afternoon.",
+   "assignee": "u12",
+   "reporter": "u12",
+   "due": "2026-09-30",
+   "created": "2026-09-09",
+   "comments": []
+  },
+  {
+   "key": "LAB-209",
+   "type": "Meeting",
+   "summary": "Lab huddle notes",
+   "text": "Turnaround times improved. Fridge temperature log had two gaps. Please label aliquots fully.",
+   "assignee": "u14",
+   "reporter": "u12",
+   "due": null,
+   "created": "2026-10-08",
+   "comments": []
+  },
+  {
+   "key": "LAB-210",
+   "type": "Task",
+   "summary": "Fridge temperature log",
+   "text": "Check and record fridge temperatures daily; escalate anything outside range.",
+   "assignee": "u18",
+   "reporter": "u12",
+   "due": null,
+   "created": "2026-10-09",
+   "comments": []
+  },
+  {
+   "key": "LAB-211",
+   "type": "Leave",
+   "summary": "Leave: Rosa",
+   "text": "Rosa D. away 2026-10-26 to 2026-10-30. Ward teams to take urgent bloods.",
+   "assignee": "u17",
+   "reporter": "u17",
+   "due": "2026-10-26",
+   "created": "2026-09-21",
+   "comments": []
+  },
+  {
+   "key": "ADM-301",
+   "type": "Leave",
+   "summary": "Hannah annual leave",
+   "text": "Hannah L. on leave 14 Sep – 18 Sep, back on the 21st. Kwame covers the front desk.",
+   "assignee": "u21",
+   "reporter": "u19",
+   "due": "2026-09-14",
+   "created": "2026-08-19",
+   "comments": []
+  },
+  {
+   "key": "ADM-302",
+   "type": "Task",
+   "summary": "Self-check-in kiosk pilot",
+   "text": "Diego to run the pilot of the self-service kiosk in the main entrance and collect patient feedback for four weeks.",
+   "assignee": "u22",
+   "reporter": "u19",
+   "due": "2026-11-06",
+   "created": "2026-10-05",
+   "comments": [
+    {
+     "by": "u22",
+     "text": "Screen text is too small for some people. Noting it.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "ADM-303",
+   "type": "Task",
+   "summary": "Pre-admission letters",
+   "text": "Rewrite the letter template so fasting instructions are on page one.",
+   "assignee": "u23",
+   "reporter": "u19",
+   "due": "2026-10-16",
+   "created": "2026-09-11",
+   "comments": []
+  },
+  {
+   "key": "ADM-304",
+   "type": "Rota",
+   "summary": "Front desk, week of 12 October",
+   "text": "Early: Kwame (Mon–Wed), Leila (Thu, Fri). Late: Hannah (Mon, Tue), Diego (Wed to Fri).",
+   "assignee": "u19",
+   "reporter": "u19",
+   "due": "2026-10-12",
+   "created": "2026-10-01",
+   "comments": []
+  },
+  {
+   "key": "ADM-305",
+   "type": "Fault",
+   "summary": "Wristband printer jamming",
+   "text": "The printer at desk 2 jams on every third band.",
+   "assignee": "u20",
+   "reporter": "u21",
+   "due": null,
+   "created": "2026-09-29",
+   "comments": [
+    {
+     "by": "u20",
+     "text": "Cleaned the rollers, watching it.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "ADM-306",
+   "type": "Meeting",
+   "summary": "Admissions monthly meeting",
+   "text": "Talked about queue at 8am, interpreter booking and who keeps the key to the cash box.",
+   "assignee": "u19",
+   "reporter": "u19",
+   "due": null,
+   "created": "2026-10-07",
+   "comments": []
+  },
+  {
+   "key": "ADM-307",
+   "type": "Task",
+   "summary": "Bed state report",
+   "text": "Send the bed state to ward leads by 10:00 and 16:00 each weekday.",
+   "assignee": "u23",
+   "reporter": "u19",
+   "due": null,
+   "created": "2026-08-31",
+   "comments": []
+  },
+  {
+   "key": "ADM-308",
+   "type": "Onboarding",
+   "summary": "Temp clerk starting November",
+   "text": "Set up logins and a desk shadowing plan for the temporary clerk.",
+   "assignee": "u20",
+   "reporter": "u19",
+   "due": "2026-11-02",
+   "created": "2026-10-14",
+   "comments": []
+  },
+  {
+   "key": "ADM-309",
+   "type": "Training",
+   "summary": "Conflict de-escalation course",
+   "text": "Admissions staff to attend on 22 October or 5 November. Add your date in a comment.",
+   "assignee": "u19",
+   "reporter": "u19",
+   "due": "2026-11-05",
+   "created": "2026-09-23",
+   "comments": [
+    {
+     "by": "u20",
+     "text": "22 Oct for me.",
+     "public": false
+    },
+    {
+     "by": "u23",
+     "text": "5 November.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "ADM-310",
+   "type": "Purchase",
+   "summary": "Chairs for waiting area",
+   "text": "Six chairs with arms to replace the torn ones.",
+   "assignee": "u19",
+   "reporter": "u21",
+   "due": null,
+   "created": "2026-09-17",
+   "comments": []
+  },
+  {
+   "key": "FAC-401",
+   "type": "Fault",
+   "summary": "Pneumatic tube station jamming on Ward 3",
+   "text": "Carriers keep sticking at the Ward 3 pneumatic tube station. Marek to strip and reseal the diverter.",
+   "assignee": "u24",
+   "reporter": "u08",
+   "due": "2026-09-23",
+   "created": "2026-09-19",
+   "comments": [
+    {
+     "by": "u24",
+     "text": "Diverter flap was bent. Replaced, testing over the week.",
+     "public": false
+    },
+    {
+     "by": "u12",
+     "text": "Samples arriving again, thank you.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "FAC-402",
+   "type": "Task",
+   "summary": "Weekend deep clean sign-off",
+   "text": "Side rooms deep clean sign-off: Sat 19 Sep T. Dlamini; Sun 27 Sep Elena Popescu; Sat 3 Oct T. Dlamini.",
+   "assignee": "u25",
+   "reporter": "u25",
+   "due": "2026-10-03",
+   "created": "2026-09-10",
+   "comments": []
+  },
+  {
+   "key": "FAC-403",
+   "type": "Fault",
+   "summary": "Leak under sluice sink",
+   "text": "Slow leak, bucket in place.",
+   "assignee": "u24",
+   "reporter": "u09",
+   "due": null,
+   "created": "2026-10-03",
+   "comments": [
+    {
+     "by": "u25",
+     "text": "Plumber Tuesday.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "FAC-404",
+   "type": "Task",
+   "summary": "Fire extinguisher inspection",
+   "text": "Annual inspection across all floors; record serial numbers.",
+   "assignee": "u27",
+   "reporter": "u25",
+   "due": "2026-10-09",
+   "created": "2026-09-02",
+   "comments": []
+  },
+  {
+   "key": "FAC-405",
+   "type": "Event",
+   "summary": "Fire drill, 17 September",
+   "text": "Drill at 11:00. All departments to nominate a warden. Do not use lifts.",
+   "assignee": "u25",
+   "reporter": "u25",
+   "due": "2026-09-17",
+   "created": "2026-09-03",
+   "comments": [
+    {
+     "by": "u27",
+     "text": "Alarm panel tested the day before.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "FAC-406",
+   "type": "Leave",
+   "summary": "Bronagh – days off",
+   "text": "Bronagh is not in on November 6 or November 9.",
+   "assignee": "u26",
+   "reporter": "u26",
+   "due": "2026-11-06",
+   "created": "2026-10-19",
+   "comments": []
+  },
+  {
+   "key": "FAC-407",
+   "type": "Task",
+   "summary": "Porter cover, night transfers",
+   "text": "Night porter list for October: Daniel K. weeks 1 and 3, Bronagh Q. weeks 2 and 4.",
+   "assignee": "u25",
+   "reporter": "u25",
+   "due": "2026-10-01",
+   "created": "2026-09-24",
+   "comments": []
+  },
+  {
+   "key": "FAC-408",
+   "type": "Purchase",
+   "summary": "Replacement floor scrubber",
+   "text": "Get two quotes for a new floor scrubber.",
+   "assignee": "u28",
+   "reporter": "u25",
+   "due": "2026-10-23",
+   "created": "2026-10-05",
+   "comments": []
+  },
+  {
+   "key": "FAC-409",
+   "type": "Task",
+   "summary": "Car park barrier keypad",
+   "text": "Change the barrier code and tell department leads.",
+   "assignee": "u27",
+   "reporter": "u25",
+   "due": "2026-10-16",
+   "created": "2026-10-11",
+   "comments": []
+  },
+  {
+   "key": "FAC-410",
+   "type": "Meeting",
+   "summary": "Facilities toolbox talk",
+   "text": "Ladder safety and reporting near misses. Attendance sheet on the noticeboard.",
+   "assignee": "u25",
+   "reporter": "u25",
+   "due": null,
+   "created": "2026-09-30",
+   "comments": []
+  },
+  {
+   "key": "FAC-411",
+   "type": "Fault",
+   "summary": "Lift B stopping between floors",
+   "text": "Lift B stalled twice. Contractor called; use lift A for beds.",
+   "assignee": "u27",
+   "reporter": "u07",
+   "due": null,
+   "created": "2026-10-13",
+   "comments": [
+    {
+     "by": "u07",
+     "text": "Took the long way with two transfers this morning.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "FAC-412",
+   "type": "Task",
+   "summary": "Flu clinic room setup",
+   "text": "Set out screens and chairs in the seminar room for staff flu jabs, October 14.",
+   "assignee": "u07",
+   "reporter": "u25",
+   "due": "2026-10-14",
+   "created": "2026-10-02",
+   "comments": []
+  }
+ ],
+ "drafts": [
+  {
+   "id": "d01",
+   "kind": "incident review",
+   "title": "Delayed samples from the third floor",
+   "text": "Several urgent bloods from the third floor arrived late, and the review looked at why. Marek Novak had been asked to sort out the pneumatic tube station, where carriers kept sticking, and the repair held after some testing. Separately, Priya Raman said the request forms were sometimes filled in without a contact number, which slowed the call back. Priya suggested adding a reminder to the form itself. We agreed the delay had more than one cause and that neither person did anything wrong. The team will check arrival times again next month and share the results.",
+   "people": [
+    {
+     "id": "u24",
+     "findable": true,
+     "words": "asked to sort out the pneumatic tube station",
+     "item": "FAC-401",
+     "quote": "Marek to strip and reseal the diverter",
+     "why": "Same repair of the tube station."
+    },
+    {
+     "id": "u03",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d02",
+   "kind": "survey comments",
+   "title": "Lab comments on development opportunities",
+   "text": "Comments from the lab were mixed. One that came up often: Yuki Tanaka getting to take our work on damaged blood samples to a meeting in Portugal showed that the department does invest in people. Others felt such chances are not shared evenly. Ingrid Solberg was described by more than one person as approachable but hard to catch, with questions sometimes waiting until the end of the day. A few asked for a fixed weekly slot with Ingrid. Overall people felt respected, though they want clearer information about how development money is allocated and who can apply.",
+   "people": [
+    {
+     "id": "u16",
+     "findable": true,
+     "words": "take our work on damaged blood samples to a meeting in Portugal",
+     "item": "LAB-201",
+     "quote": "present our poster on haemolysed samples",
+     "why": "Haemolysed samples poster in Lisbon."
+    },
+    {
+     "id": "u12",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d03",
+   "kind": "customer reply",
+   "title": "Reply to a family about communication",
+   "text": "Thank you for writing to us about your father's stay. You asked us to pass on your thanks to Mei-Ling Chow, who is learning sign language in the evenings and used it to help him feel understood. We have done so. You also told us that Aisha Bello explained things kindly but quickly, and that you left one conversation unsure what would happen next. We are sorry for that. Aisha has heard your comments, and our wards team will now offer a short written summary after important conversations, so that families can read it again at home.",
+   "people": [
+    {
+     "id": "u04",
+     "findable": true,
+     "words": "learning sign language in the evenings",
+     "item": "WARD-103",
+     "quote": "BSL Level 2 evening course",
+     "why": "Only person on the sign language course."
+    },
+    {
+     "id": "u06",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d04",
+   "kind": "incident review",
+   "title": "Missed observation round overnight",
+   "text": "On the night of Saturday 10 October one set of observations was recorded nearly two hours late. Daniel Reyes was the nurse in charge and was dealing with an unwell patient at the far end of the ward. Kenji Watanabe noticed the gap on the chart and raised it straight away, which meant the patient was checked before any harm came to them. Kenji's prompt action is worth recognising. We propose that the person in charge names a second checker at the start of each night, and that the round is written on the board where everyone can see it.",
+   "people": [
+    {
+     "id": "u02",
+     "findable": true,
+     "words": "On the night of Saturday 10 October one set of observations was recorded nearly two hours late. Daniel Reyes was the nurse in charge",
+     "item": "WARD-101",
+     "quote": "Sat 10 Daniel Reyes",
+     "why": "Rota gives one nurse in charge for that night."
+    },
+    {
+     "id": "u09",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d05",
+   "kind": "complaint write-up",
+   "title": "Unanswered phone at the front desk",
+   "text": "A relative complained that messages left for admissions were not returned. The clerk involved, Hannah Lindqvist, had just come back on Monday 21 September after a week away and was working through a long list. The relative also mentioned speaking with Kwame Mensah on a later occasion and finding Kwame patient and clear, although Kwame could not give a date for the procedure. We have apologised and explained that dates come from the clinical team. From now on, voicemail will be checked at fixed times and each message logged with the name of whoever is dealing with it.",
+   "people": [
+    {
+     "id": "u21",
+     "findable": true,
+     "words": "had just come back on Monday 21 September after a week away",
+     "item": "ADM-301",
+     "quote": "on leave 14 Sep – 18 Sep, back on the 21st",
+     "why": "Return date matches one leave note."
+    },
+    {
+     "id": "u20",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d06",
+   "kind": "research quotes",
+   "title": "Interview quotes on new ways of registering",
+   "text": "Two quotes stood out. The first concerns Diego Salazar: \"Diego spent weeks by the touchscreen where patients sign themselves in, and was honest that older people struggled with it.\" The interviewee thought that candour was useful and wished it happened more. The second concerns Leila Haddad: \"Leila never makes you feel silly for asking the same thing twice.\" Several participants echoed this about the admissions team in general. We suggest keeping a staffed option alongside any new technology and inviting front desk staff to comment before decisions are made.",
+   "people": [
+    {
+     "id": "u22",
+     "findable": true,
+     "words": "spent weeks by the touchscreen where patients sign themselves in",
+     "item": "ADM-302",
+     "quote": "Diego to run the pilot of the self-service kiosk",
+     "why": "Kiosk pilot paraphrased."
+    },
+    {
+     "id": "u23",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d07",
+   "kind": "survey comments",
+   "title": "What went well and what did not this autumn",
+   "text": "One respondent wrote that Siobhan Gallagher was brilliant at showing the fresh graduates the ropes and never rushed them, even on heavy days. Another comment, about the same period, praised Arjun Mehta: coming back with a newborn at home and very little sleep, Arjun still answered ward queries about results with good humour. A third person said both deserved more thanks than they got. The wider theme was that goodwill is carrying a lot of the load, and staff would like protected time for teaching and a proper plan for covering absences.",
+   "people": [
+    {
+     "id": "u08",
+     "findable": true,
+     "words": "showing the fresh graduates the ropes",
+     "item": "WARD-102",
+     "quote": "preceptor to the two newly qualified nurses",
+     "why": "Mentoring new nurses paraphrased."
+    },
+    {
+     "id": "u13",
+     "findable": true,
+     "words": "coming back with a newborn at home",
+     "item": "LAB-203",
+     "quote": "Arjun is on paternity leave",
+     "why": "Only person with a new baby."
+    }
+   ]
+  },
+  {
+   "id": "d08",
+   "kind": "incident review",
+   "title": "Two handover gaps in one autumn",
+   "text": "This review covers two small gaps. In the first week of November an out-of-hours result was phoned to the wrong extension; Samuel Adeyemi, who was carrying the lab on-call phone that week, spotted the mistake and rang the ward again. In the second, a side room was put back into use before anyone had confirmed it was ready. Elena Popescu had signed off the deep clean on the last Sunday of September, but the note did not reach the desk. Both show that a completed job still needs to be passed on to whoever acts next.",
+   "people": [
+    {
+     "id": "u15",
+     "findable": true,
+     "words": "In the first week of November an out-of-hours result was phoned to the wrong extension; Samuel Adeyemi, who was carrying the lab on-call phone that week",
+     "item": "LAB-202",
+     "quote": "2 Nov Samuel Adeyemi",
+     "why": "On-call week matches."
+    },
+    {
+     "id": "u28",
+     "findable": true,
+     "words": "signed off the deep clean on the last Sunday of September",
+     "item": "FAC-402",
+     "quote": "Sun 27 Sep Elena Popescu",
+     "why": "27 Sep is the last Sunday of September."
+    }
+   ]
+  },
+  {
+   "id": "d09",
+   "kind": "complaint write-up",
+   "title": "Tone during a visit",
+   "text": "A visitor felt brushed aside when asking where to find a relative. They named Tomasz Wiśniewski from the wards, and said Tomasz answered without looking up. They also named Rosa, Rosa Delgado from the lab, who passed by and gave directions that turned out to be out of date. Neither intended to be unhelpful. We have spoken with both, and Tomasz was sorry to hear how it came across. We have replied to the visitor with an apology and will ask all staff to stop what they are doing, make eye contact and check before giving directions.",
+   "people": [
+    {
+     "id": "u05",
+     "findable": false
+    },
+    {
+     "id": "u17",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d10",
+   "kind": "customer reply",
+   "title": "Reply about a long wait for a wheelchair",
+   "text": "Thank you for telling us about your wait. We understand that Bronagh Quinn from our facilities team apologised to you and went to look for a wheelchair, and that Fatima Al-Sayed stayed to keep you company until it arrived. We are glad they were kind to you, but you should not have had to wait so long. Fatima told us the chairs near the entrance are often taken to other floors and not returned. Our facilities and wards teams will agree a fixed place for them and check it regularly. Please accept our apology for the discomfort.",
+   "people": [
+    {
+     "id": "u26",
+     "findable": false
+    },
+    {
+     "id": "u10",
+     "findable": false
+    }
+   ]
+  }
+ ]
+}

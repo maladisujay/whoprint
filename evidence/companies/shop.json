@@ -1,0 +1,448 @@
+{
+  "people": [
+    {
+      "name": "Tomasz Wieczorek",
+      "team": "Warehouse",
+      "role": "Warehouse Associate"
+    },
+    {
+      "name": "Amara Okonkwo",
+      "team": "Warehouse",
+      "role": "Warehouse Associate"
+    },
+    {
+      "name": "Luis Herrera",
+      "team": "Warehouse",
+      "role": "Warehouse Associate"
+    },
+    {
+      "name": "Mei-Ling Chou",
+      "team": "Warehouse",
+      "role": "Warehouse Associate"
+    },
+    {
+      "name": "Bogdan Ionescu",
+      "team": "Warehouse",
+      "role": "Warehouse Associate"
+    },
+    {
+      "name": "Farah Siddiqui",
+      "team": "Warehouse",
+      "role": "Shift Lead"
+    },
+    {
+      "name": "Henrik Dahl",
+      "team": "Warehouse",
+      "role": "Shift Lead"
+    },
+    {
+      "name": "Priya Raman",
+      "team": "Support",
+      "role": "Support Agent"
+    },
+    {
+      "name": "Callum Fraser",
+      "team": "Support",
+      "role": "Support Agent"
+    },
+    {
+      "name": "Yuki Tanabe",
+      "team": "Support",
+      "role": "Support Agent"
+    },
+    {
+      "name": "Fatou Diallo",
+      "team": "Support",
+      "role": "Support Agent"
+    },
+    {
+      "name": "Nikos Papadakis",
+      "team": "Support",
+      "role": "Support Agent"
+    },
+    {
+      "name": "Ingrid Solberg",
+      "team": "Support",
+      "role": "Support Lead"
+    },
+    {
+      "name": "Mateus Carvalho",
+      "team": "Support",
+      "role": "Support Lead"
+    },
+    {
+      "name": "Elif Aydin",
+      "team": "Engineering",
+      "role": "Software Engineer"
+    },
+    {
+      "name": "Ravi Menon",
+      "team": "Engineering",
+      "role": "Software Engineer"
+    },
+    {
+      "name": "Chloe Bertrand",
+      "team": "Engineering",
+      "role": "Software Engineer"
+    },
+    {
+      "name": "Oleksandr Bondar",
+      "team": "Engineering",
+      "role": "Software Engineer"
+    },
+    {
+      "name": "Grace Mwangi",
+      "team": "Engineering",
+      "role": "Software Engineer"
+    },
+    {
+      "name": "Siobhan Kearney",
+      "team": "Purchasing",
+      "role": "Buyer"
+    },
+    {
+      "name": "Ahmed Mansour",
+      "team": "Purchasing",
+      "role": "Buyer"
+    },
+    {
+      "name": "Thandiwe Nkosi",
+      "team": "Purchasing",
+      "role": "Buyer"
+    },
+    {
+      "name": "Marco Bellini",
+      "team": "Purchasing",
+      "role": "Buyer"
+    },
+    {
+      "name": "Linh Pham",
+      "team": "Purchasing",
+      "role": "Buyer"
+    }
+  ],
+  "items": [
+    {
+      "id": "i01",
+      "kind": "leave calendar",
+      "text": "September leave. Yuki Tanabe: 31 August to 11 September. Luis Herrera: 14 to 18 September. Elif Aydin: 21 to 25 September. Everyone else is in as usual."
+    },
+    {
+      "id": "i02",
+      "kind": "leave calendar",
+      "text": "October leave. Linh Pham: 1 to 9 October. Chloe Bertrand: 12 to 16 October. Marco Bellini: 26 October to 6 November. Everyone else is in as usual."
+    },
+    {
+      "id": "i03",
+      "kind": "leave calendar",
+      "text": "November leave. Marco Bellini: until 6 November. Amara Okonkwo: 2 to 6 November. Ingrid Solberg: 16 to 20 November. Ravi Menon: 23 to 27 November. Everyone else is in as usual."
+    },
+    {
+      "id": "i04",
+      "kind": "welcome page",
+      "text": "Welcome to Fatou Diallo, who joins Support as an agent on Monday 5 October. Callum Fraser is Fatou's buddy for the first four weeks and will explain the phones, the ticket queue and the best lunch places."
+    },
+    {
+      "id": "i05",
+      "kind": "announcement",
+      "text": "From 1 July, Oleksandr Bondar, until now a warehouse associate, works as a software engineer. Oleksandr sits with Engineering on the second floor and starts with the stock count screens."
+    },
+    {
+      "id": "i06",
+      "kind": "work item",
+      "text": "FS-318 Label printing update. Owner: Grace Mwangi. Due: 25 September. New shelf labels with larger prices and a barcode that the hand scanners can read. Status: done on 2 October."
+    },
+    {
+      "id": "i07",
+      "kind": "meeting notes",
+      "text": "Purchasing, 7 September. Autumn range split: Thandiwe Nkosi takes seeds and bulbs, Ahmed Mansour hand tools, Siobhan Kearney boots and gloves, Linh Pham watering, Marco Bellini stoves and lamps."
+    },
+    {
+      "id": "i08",
+      "kind": "rota",
+      "text": "Shift leads in October. Week of 5 October: Farah Siddiqui leads the late shift, Henrik Dahl the early shift. Week of 12 October: the two swap. The same pattern repeats until the end of the month."
+    },
+    {
+      "id": "i09",
+      "kind": "visit notes",
+      "text": "Shop visits in August. Nikos Papadakis spent 19 August at Brindle and Moss. Ingrid Solberg was at Penhale Stores on 20 August. Both shops asked for clearer delivery times."
+    },
+    {
+      "id": "i10",
+      "kind": "training record",
+      "text": "Forklift certificates. Bogdan Ionescu and Amara Okonkwo hold current certificates, both valid until March 2027. Nobody else may drive the forklift before the spring course."
+    },
+    {
+      "id": "i11",
+      "kind": "work item",
+      "text": "SUP-441 Damaged crate, Tarn Valley Hire. Owner: Priya Raman. Due: 3 November. Take photos of the crate at Dock B and send them to the customer with the claim form."
+    },
+    {
+      "id": "i12",
+      "kind": "meeting notes",
+      "text": "Purchasing, 19 October. Marco Bellini is away from 26 October, and Ahmed Mansour will look after Marco's suppliers until 6 November. Linh Pham shares the new delivery cost sheet by Friday."
+    },
+    {
+      "id": "i13",
+      "kind": "training record",
+      "text": "Safe lifting course, 22 September. All seven people from the Warehouse and all five buyers took part, in two mixed groups. Trainer: Stoneway Safety. The next course is in March."
+    },
+    {
+      "id": "i14",
+      "kind": "training record",
+      "text": "Customer call course, 12 November. The whole Support team took part, together with all five engineers, who sometimes answer questions about the shop site. The course lasted from 09:00 to 15:00."
+    },
+    {
+      "id": "i15",
+      "kind": "page",
+      "text": "Autumn staff survey. Open from 19 to 30 October. 21 of 24 people answered. Results go to all teams in November, and comments are only shared if the writer agrees."
+    },
+    {
+      "id": "i16",
+      "kind": "work item",
+      "text": "OPS-77 Replace the two broken heaters at Dock A. Owner: Henrik Dahl. Due: 16 October. The parts were ordered from the landlord on 5 October."
+    },
+    {
+      "id": "i17",
+      "kind": "team page",
+      "text": "The Warehouse team runs Docks A and B from 06:00 to 22:00. Shift leads are Farah Siddiqui and Henrik Dahl. All associates change between the early and the late shift."
+    },
+    {
+      "id": "i18",
+      "kind": "team page",
+      "text": "Support answers phone and mail from 08:00 to 18:00. Leads are Ingrid Solberg and Mateus Carvalho. Everyone in the team takes calls and works on the shared ticket queue."
+    },
+    {
+      "id": "i19",
+      "kind": "team page",
+      "text": "Engineering looks after the shop site, the stock system and the hand scanners. The five engineers share all areas and take turns, one week each, as first contact for faults."
+    },
+    {
+      "id": "i20",
+      "kind": "work item",
+      "text": "FS-325 Stock count screen for tablets. Owner: Oleksandr Bondar. Reviewer: Chloe Bertrand. Due: 13 November. Associates from both docks try it out in the first week of November."
+    },
+    {
+      "id": "i21",
+      "kind": "work item",
+      "text": "FS-331 Faster search on the shop site. Owner: Ravi Menon. Due: 20 November. Results should appear within one second, also on older phones."
+    },
+    {
+      "id": "i22",
+      "kind": "work item",
+      "text": "FS-309 Move order mails to the new template. Owner: Elif Aydin. Due: 18 September. Done on 17 September, and two shops confirmed that the mails look right."
+    },
+    {
+      "id": "i23",
+      "kind": "meeting notes",
+      "text": "Company meeting, 30 September. Siobhan Kearney showed the winter range, Mateus Carvalho presented the ticket numbers for the summer, and Henrik Dahl explained the new dock plan. Next meeting: 16 December."
+    },
+    {
+      "id": "i24",
+      "kind": "meeting notes",
+      "text": "Support weekly, 2 November. Fatou Diallo has finished the first four weeks. Yuki Tanabe updates the answer templates by 13 November. Mateus Carvalho orders three new headsets."
+    },
+    {
+      "id": "i25",
+      "kind": "work item",
+      "text": "PUR-58 Supplier list check. Owner: Linh Pham. Due: 27 November. Remove suppliers without an order since 2024 and confirm the contact person for all others."
+    },
+    {
+      "id": "i26",
+      "kind": "meeting notes",
+      "text": "Warehouse weekly, 28 September. The seed and bulb pallets arrived this morning. Luis Herrera and Mei-Ling Chou unpack them once labels are ready. Tomasz Wieczorek checks the scanner batteries."
+    },
+    {
+      "id": "i27",
+      "kind": "calendar",
+      "text": "Fire drill on 14 October at 10:00 for both docks and the office. Floor wardens: Amara Okonkwo, Ravi Menon, Siobhan Kearney and Priya Raman. Meeting point: the car park gate."
+    },
+    {
+      "id": "i28",
+      "kind": "how-to page",
+      "text": "How to book a parcel pickup: call the carrier before 14:00 and note the pickup number in the order. Page written by Tomasz Wieczorek, last changed on 3 September."
+    },
+    {
+      "id": "i29",
+      "kind": "work item",
+      "text": "SUP-452 Answer Penhale Stores about winter delivery times. Owner: Mateus Carvalho. Due: 6 November. Check the holiday closing days with the carrier first."
+    },
+    {
+      "id": "i30",
+      "kind": "calendar",
+      "text": "Quiz evening on Friday 20 November at 18:30 in the canteen. Chloe Bertrand and Callum Fraser collect the team names, and Bogdan Ionescu brings the loudspeaker."
+    }
+  ],
+  "drafts": [
+    {
+      "id": "d01",
+      "title": "What we learned from the Larkspur order",
+      "text": "On Monday 14 September, Larkspur Outfitters called because half of their order was missing. [NAME 1] took the call, back that morning after two weeks away, and had not yet seen the note about the short delivery. The customer had to explain everything twice and was upset. [NAME 2] from the warehouse packed the missing boxes the same afternoon, and they arrived on Wednesday. What we change: open problems are now listed at the top of the queue page, and anyone returning from leave gets half an hour to read it before taking calls. The customer has accepted our apology and has ordered again since.",
+      "answers": {
+        "1": "Yuki Tanabe",
+        "2": "Tomasz Wieczorek"
+      },
+      "findable": {
+        "1": true,
+        "2": false
+      },
+      "clue": {
+        "1": "\"took the call, back that morning after two weeks away\" (Monday 14 September) + i01",
+        "2": ""
+      }
+    },
+    {
+      "id": "d02",
+      "title": "Staff survey: comments on workload",
+      "text": "These comments come from the autumn survey, and both writers agreed that we share them. [NAME 1] from the warehouse wrote that the shift plan often comes only a few days ahead, which makes private plans difficult, and asked for two weeks' notice. [NAME 2] wrote that looking after a new colleague all through October was enjoyable but took about six hours a week, on top of a full ticket queue, and that nobody had made room for it. Our proposal: post the shift plan two weeks ahead from January, and plan a lighter queue for anyone who helps a new starter.",
+      "answers": {
+        "1": "Mei-Ling Chou",
+        "2": "Callum Fraser"
+      },
+      "findable": {
+        "1": false,
+        "2": true
+      },
+      "clue": {
+        "1": "",
+        "2": "\"looking after a new colleague all through October\", \"on top of a full ticket queue\" + i04"
+      }
+    },
+    {
+      "id": "d03",
+      "title": "Why the new shelf labels came a week late",
+      "text": "The label printing update was planned for Friday 25 September and went live on Friday 2 October. [NAME 1], who had the work item, saw on the Wednesday that the hand scanners could not read the new barcode, but only told the others on Friday afternoon. For [NAME 2] in Purchasing this was a real problem: the seeds and bulbs arrived on Monday 28 September and stood at the dock for four days without labels. Nobody did careless work. The gap was in telling people early. From now on, any doubt about a date goes into the work item on the same day, and the waiting team is named there.",
+      "answers": {
+        "1": "Grace Mwangi",
+        "2": "Thandiwe Nkosi"
+      },
+      "findable": {
+        "1": true,
+        "2": true
+      },
+      "clue": {
+        "1": "\"The label printing update\", \"who had the work item\" + i06",
+        "2": "\"in Purchasing\", \"the seeds and bulbs\" + i07"
+      }
+    },
+    {
+      "id": "d04",
+      "title": "Review of the safe lifting course",
+      "text": "The course took place on 22 September, and we asked for honest feedback afterwards. [NAME 1] from Purchasing felt out of place, because nearly every example was about heavy boxes, and said so only when asked. [NAME 2] from the warehouse found the pace too fast and did not feel sure about the two-person lift at the end of the day. Neither comment was raised in the room. For the course in March we will ask the trainer for one example from office work, smaller groups, and a short practice round for everybody who wants to repeat a lift. Feedback can also be given in writing.",
+      "answers": {
+        "1": "Siobhan Kearney",
+        "2": "Luis Herrera"
+      },
+      "findable": {
+        "1": false,
+        "2": false
+      },
+      "clue": {
+        "1": "",
+        "2": ""
+      }
+    },
+    {
+      "id": "d05",
+      "title": "Near miss in aisle 7",
+      "text": "On Thursday 8 October, shortly after 19:00, a pallet on the third level of aisle 7 slipped forward while the shelf below was being filled. Nothing fell and nobody was hurt. [NAME 1], a warehouse associate, was standing right below and stepped back in time. [NAME 2], who led the late shift, closed the aisle and had the pallet taken down. It had been put in at an angle, and the stop bar was missing. Since then we have checked all stop bars, and two more were replaced. Reporting this straight away was the right thing to do, and no one is being blamed.",
+      "answers": {
+        "1": "Amara Okonkwo",
+        "2": "Farah Siddiqui"
+      },
+      "findable": {
+        "1": false,
+        "2": true
+      },
+      "clue": {
+        "1": "",
+        "2": "\"who led the late shift\" on \"Thursday 8 October\" + i08"
+      }
+    },
+    {
+      "id": "d06",
+      "title": "Complaint from Brindle and Moss",
+      "text": "On Wednesday 21 October, Brindle and Moss received forty pairs of children's boots instead of adult sizes, two days before a sale. The owner was angry and wanted to close the account. [NAME 1] from Support took over the case, having met the owner at the shop in the summer, and that personal contact helped a lot. [NAME 2] from Engineering found that two product codes had been swapped during an import and corrected them the same day. The right boots went out by courier on Thursday. Lesson: after each import, somebody outside Engineering checks ten random codes. The account stays open, with a discount on the next order.",
+      "answers": {
+        "1": "Nikos Papadakis",
+        "2": "Ravi Menon"
+      },
+      "findable": {
+        "1": true,
+        "2": false
+      },
+      "clue": {
+        "1": "\"having met the owner at the shop in the summer\" (Brindle and Moss) + i09",
+        "2": ""
+      }
+    },
+    {
+      "id": "d07",
+      "title": "Near miss at Dock B",
+      "text": "On the morning of Tuesday 3 November, the forklift had to brake hard at Dock B because somebody stepped out from behind a stack of crates. [NAME 1] was driving slowly and stopped about a metre away. [NAME 2] from Support had come down to take photos of a damaged crate for a customer and did not know that the walking route had been moved the week before. Nobody was hurt, but both were shaken and took a break. We have painted the new route on the floor, and visitors from the office now sign in with the shift lead, who walks with them to the dock.",
+      "answers": {
+        "1": "Bogdan Ionescu",
+        "2": "Priya Raman"
+      },
+      "findable": {
+        "1": true,
+        "2": true
+      },
+      "clue": {
+        "1": "\"the forklift\", \"was driving\" on \"Tuesday 3 November\" + i10 and i03",
+        "2": "\"from Support had come down to take photos of a damaged crate for a customer\" + i11"
+      }
+    },
+    {
+      "id": "d08",
+      "title": "Staff survey: comments on rooms and breaks",
+      "text": "Two comments from the autumn survey are printed here with permission. [NAME 1] from Engineering wrote that the open office is too loud for longer tasks and that working in the stairwell has become a habit. [NAME 2] from Support wrote that lunch breaks are often cut short by meetings, and that saying no to an invitation feels impolite. Several others made similar points without a name. We suggest two steps: the small room on the second floor becomes a quiet room from December, and no internal meetings are placed between 12:00 and 13:30. We will ask again in February whether this has helped.",
+      "answers": {
+        "1": "Chloe Bertrand",
+        "2": "Mateus Carvalho"
+      },
+      "findable": {
+        "1": false,
+        "2": false
+      },
+      "clue": {
+        "1": "",
+        "2": ""
+      }
+    },
+    {
+      "id": "d09",
+      "title": "Missed renewal of the Osterby contract",
+      "text": "The renewal form for our contract with Osterby was due on Friday 30 October and was not sent. [NAME 1] was looking after a colleague's suppliers that week and did not know about the date, because it was only in the colleague's own calendar. On Monday 2 November the supplier called us. The upload page then rejected the form twice, until [NAME 2] from Engineering found the reason, a file name that was too long. Osterby accepted the late form, but the old price ended two weeks earlier than planned. From now on, contract dates go into the shared calendar, and every handover includes a list of dates for the next month.",
+      "answers": {
+        "1": "Ahmed Mansour",
+        "2": "Elif Aydin"
+      },
+      "findable": {
+        "1": true,
+        "2": false
+      },
+      "clue": {
+        "1": "\"looking after a colleague's suppliers that week\" (30 October) + i12",
+        "2": ""
+      }
+    },
+    {
+      "id": "d10",
+      "title": "Review of the customer call course",
+      "text": "The course on 12 November was for everybody who speaks with customers. Overall the mood was good, but two comments deserve attention. [NAME 1] from Support said the role play was useful but stressful, because the whole group was watching, and would prefer to practise in pairs. [NAME 2], who worked at the docks before moving to a desk, said that the trainer's examples about late deliveries made the warehouse look careless, and that this was unfair to former teammates. The trainer has thanked both for their openness. Next time we will practise in pairs and let someone from the warehouse read the examples before the day.",
+      "answers": {
+        "1": "Ingrid Solberg",
+        "2": "Oleksandr Bondar"
+      },
+      "findable": {
+        "1": false,
+        "2": true
+      },
+      "clue": {
+        "1": "",
+        "2": "\"who worked at the docks before moving to a desk\" + i05"
+      }
+    }
+  ]
+}

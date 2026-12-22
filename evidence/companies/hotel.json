@@ -1,0 +1,1030 @@
+{
+ "company": "Larkspur Harbour Hotels",
+ "about": "An invented hotel group with front desk, kitchen, housekeeping, events and maintenance teams.",
+ "people": [
+  {
+   "id": "u01",
+   "name": "Priya Raman",
+   "team": "Front Desk",
+   "role": "Front office manager"
+  },
+  {
+   "id": "u02",
+   "name": "Daniel Okafor",
+   "team": "Front Desk",
+   "role": "Night receptionist"
+  },
+  {
+   "id": "u03",
+   "name": "Hope Mwangi",
+   "team": "Front Desk",
+   "role": "Receptionist"
+  },
+  {
+   "id": "u04",
+   "name": "Lukas Brandt",
+   "team": "Front Desk",
+   "role": "Receptionist"
+  },
+  {
+   "id": "u05",
+   "name": "Inés Córdoba",
+   "team": "Front Desk",
+   "role": "Guest relations lead"
+  },
+  {
+   "id": "u06",
+   "name": "Yuki Tanaka",
+   "team": "Front Desk",
+   "role": "Concierge"
+  },
+  {
+   "id": "u07",
+   "name": "Matteo Ricci",
+   "team": "Kitchen",
+   "role": "Head chef"
+  },
+  {
+   "id": "u08",
+   "name": "Aisha Bello",
+   "team": "Kitchen",
+   "role": "Sous chef"
+  },
+  {
+   "id": "u09",
+   "name": "Daniel Reyes",
+   "team": "Kitchen",
+   "role": "Pastry chef"
+  },
+  {
+   "id": "u10",
+   "name": "Nguyen Thi Lan",
+   "team": "Kitchen",
+   "role": "Line cook"
+  },
+  {
+   "id": "u11",
+   "name": "Oskar Lindqvist",
+   "team": "Kitchen",
+   "role": "Line cook"
+  },
+  {
+   "id": "u12",
+   "name": "Farid Haddad",
+   "team": "Kitchen",
+   "role": "Kitchen porter"
+  },
+  {
+   "id": "u13",
+   "name": "Marie-Claire Dubois",
+   "team": "Housekeeping",
+   "role": "Executive housekeeper"
+  },
+  {
+   "id": "u14",
+   "name": "Rosa Quispe",
+   "team": "Housekeeping",
+   "role": "Floor supervisor"
+  },
+  {
+   "id": "u15",
+   "name": "Amara Diallo",
+   "team": "Housekeeping",
+   "role": "Room attendant"
+  },
+  {
+   "id": "u16",
+   "name": "Katarzyna Wójcik",
+   "team": "Housekeeping",
+   "role": "Room attendant"
+  },
+  {
+   "id": "u17",
+   "name": "Mei Lin Chow",
+   "team": "Housekeeping",
+   "role": "Laundry attendant"
+  },
+  {
+   "id": "u18",
+   "name": "Sipho Dlamini",
+   "team": "Housekeeping",
+   "role": "Room attendant"
+  },
+  {
+   "id": "u19",
+   "name": "Siobhan Gallagher",
+   "team": "Events",
+   "role": "Events manager"
+  },
+  {
+   "id": "u20",
+   "name": "Arjun Mehta",
+   "team": "Events",
+   "role": "Events coordinator"
+  },
+  {
+   "id": "u21",
+   "name": "Leila Karimi",
+   "team": "Events",
+   "role": "Wedding planner"
+  },
+  {
+   "id": "u22",
+   "name": "Tobias Nkemelu",
+   "team": "Events",
+   "role": "AV technician"
+  },
+  {
+   "id": "u23",
+   "name": "Camila Souza",
+   "team": "Events",
+   "role": "Banqueting supervisor"
+  },
+  {
+   "id": "u24",
+   "name": "Tomasz Zieliński",
+   "team": "Maintenance",
+   "role": "Maintenance lead"
+  },
+  {
+   "id": "u25",
+   "name": "Kwame Asante",
+   "team": "Maintenance",
+   "role": "Electrician"
+  },
+  {
+   "id": "u26",
+   "name": "Henrik Aas",
+   "team": "Maintenance",
+   "role": "Plumber"
+  },
+  {
+   "id": "u27",
+   "name": "Ravi Pillai",
+   "team": "Maintenance",
+   "role": "General technician"
+  },
+  {
+   "id": "u28",
+   "name": "Zainab Yusuf",
+   "team": "Maintenance",
+   "role": "Groundskeeper"
+  }
+ ],
+ "items": [
+  {
+   "key": "FD-101",
+   "type": "Task",
+   "summary": "October front desk rota",
+   "text": "Earlies: Lukas 5–9 Oct, Hope 12–16 Oct. Nights: Daniel Okafor Mon–Thu all month. Concierge desk covered by Yuki T. on weekends.",
+   "assignee": "u01",
+   "reporter": "u01",
+   "due": "2026-10-01",
+   "created": "2026-09-22",
+   "comments": [
+    {
+     "by": "u04",
+     "text": "Can I keep the first week as earlies? Works with my bus.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "FD-102",
+   "type": "Leave",
+   "summary": "Annual leave – Hope",
+   "text": "Hope Mwangi away 2026-10-19 to 2026-10-23. Lukas to take the group check-ins.",
+   "assignee": "u03",
+   "reporter": "u03",
+   "due": "2026-10-19",
+   "created": "2026-09-15",
+   "comments": []
+  },
+  {
+   "key": "FD-103",
+   "type": "Task",
+   "summary": "Night cover Saturday 7 November",
+   "text": "Daniel O. is off that night, so Lukas Brandt takes the 23:00–07:00 desk on his own.",
+   "assignee": "u04",
+   "reporter": "u04",
+   "due": "2026-11-07",
+   "created": "2026-10-28",
+   "comments": [
+    {
+     "by": "u04",
+     "text": "Fine by me. First solo night, can someone leave the fire panel notes out?",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "FD-104",
+   "type": "Task",
+   "summary": "Order new key card sleeves",
+   "text": "Stock is down to about 200. Use the plain cream design this time.",
+   "assignee": "u03",
+   "reporter": "u01",
+   "due": "2026-10-09",
+   "created": "2026-09-30",
+   "comments": [
+    {
+     "by": "u03",
+     "text": "Ordered, due Friday.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "FD-105",
+   "type": "Training",
+   "summary": "Property system refresher",
+   "text": "Short session on split folios and deposits. Priya, Hope and Lukas to attend on 14 Oct.",
+   "assignee": "u01",
+   "reporter": "u01",
+   "due": "2026-10-14",
+   "created": "2026-10-02",
+   "comments": []
+  },
+  {
+   "key": "FD-106",
+   "type": "Task",
+   "summary": "Return guest violin left in taxi rank",
+   "text": "Mrs Albescu in 214 left her instrument outside. Yuki tracked the cab firm and had the violin couriered to her home in Lisbon.",
+   "assignee": "u06",
+   "reporter": "u06",
+   "due": "2026-10-12",
+   "created": "2026-10-08",
+   "comments": [
+    {
+     "by": "u05",
+     "text": "She wrote back, very happy.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "FD-107",
+   "type": "Meeting",
+   "summary": "Front office weekly notes",
+   "text": "Discussed late checkout fees, the noisy ice machine on floor 2 and the new luggage tags. Inés to draft signage.",
+   "assignee": "u05",
+   "reporter": "u01",
+   "due": "2026-10-06",
+   "created": "2026-10-05",
+   "comments": []
+  },
+  {
+   "key": "FD-108",
+   "type": "Onboarding",
+   "summary": "Uniform and locker for seasonal receptionist",
+   "text": "Starter expected in December. Locker 18 is free.",
+   "assignee": null,
+   "reporter": "u01",
+   "due": "2026-11-30",
+   "created": "2026-11-02",
+   "comments": []
+  },
+  {
+   "key": "FD-109",
+   "type": "Task",
+   "summary": "Welcome cards for Japanese tour group",
+   "text": "Group of 22 arriving from Osaka. Translate the breakfast and bath times.",
+   "assignee": "u06",
+   "reporter": "u05",
+   "due": "2026-10-20",
+   "created": "2026-10-10",
+   "comments": []
+  },
+  {
+   "key": "FD-110",
+   "type": "Leave",
+   "summary": "Inés – study days",
+   "text": "I will be out September 28 and 29 for my tourism diploma exams.",
+   "assignee": "u05",
+   "reporter": "u05",
+   "due": "2026-09-28",
+   "created": "2026-09-08",
+   "comments": []
+  },
+  {
+   "key": "KIT-111",
+   "type": "Task",
+   "summary": "Autumn menu costing",
+   "text": "Cost the six new mains. Venison price has gone up again.",
+   "assignee": "u07",
+   "reporter": "u07",
+   "due": "2026-09-18",
+   "created": "2026-09-07",
+   "comments": [
+    {
+     "by": "u08",
+     "text": "Swap to pheasant for the set menu?",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "KIT-112",
+   "type": "Task",
+   "summary": "Kitchen rota week of 2 November",
+   "text": "Mon: Aisha, Oskar. Tue: Lan, Oskar. Wed: Aisha, Lan. Thu–Fri: Matteo, Oskar. Weekend: everyone.",
+   "assignee": "u08",
+   "reporter": "u07",
+   "due": "2026-11-02",
+   "created": "2026-10-26",
+   "comments": []
+  },
+  {
+   "key": "KIT-113",
+   "type": "Purchase",
+   "summary": "Replace two chopping board sets",
+   "text": "Green and yellow sets are badly scored.",
+   "assignee": "u12",
+   "reporter": "u08",
+   "due": "2026-10-15",
+   "created": "2026-10-01",
+   "comments": []
+  },
+  {
+   "key": "KIT-114",
+   "type": "Training",
+   "summary": "Allergen certificate – Oskar",
+   "text": "Oskar Lindqvist attends the county college course on Wednesday 21 October, full day.",
+   "assignee": "u11",
+   "reporter": "u07",
+   "due": "2026-10-21",
+   "created": "2026-09-29",
+   "comments": []
+  },
+  {
+   "key": "KIT-115",
+   "type": "Fault",
+   "summary": "Dishwasher not draining",
+   "text": "Water left in the bottom after the lunch cycle. Filter cleaned, still slow.",
+   "assignee": "u26",
+   "reporter": "u12",
+   "due": "2026-09-25",
+   "created": "2026-09-24",
+   "comments": [
+    {
+     "by": "u26",
+     "text": "Pump was clogged with a cork. Running fine now.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "KIT-116",
+   "type": "Leave",
+   "summary": "Lan holiday",
+   "text": "Nguyen Thi Lan: off 30 Nov – 11 Dec, family visit to Huế.",
+   "assignee": "u10",
+   "reporter": "u10",
+   "due": "2026-11-30",
+   "created": "2026-09-18",
+   "comments": []
+  },
+  {
+   "key": "KIT-117",
+   "type": "Task",
+   "summary": "Three-tier lemon and elderflower cake",
+   "text": "For the Whitcombe reception. Sugar peonies, no nuts. Daniel Reyes to deliver to the Orangery by 15:00.",
+   "assignee": "u09",
+   "reporter": "u21",
+   "due": "2026-10-17",
+   "created": "2026-09-21",
+   "comments": []
+  },
+  {
+   "key": "KIT-118",
+   "type": "Task",
+   "summary": "Fridge temperature log audit",
+   "text": "Check that every shift signs the sheet. Two gaps found last week.",
+   "assignee": "u08",
+   "reporter": "u07",
+   "due": "2026-10-30",
+   "created": "2026-10-20",
+   "comments": []
+  },
+  {
+   "key": "KIT-119",
+   "type": "Meeting",
+   "summary": "Kitchen briefing notes",
+   "text": "Matteo: waste down 8 percent. Reminder to label sauces with date. Farid asked for better mats by the pot wash.",
+   "assignee": "u07",
+   "reporter": "u07",
+   "due": null,
+   "created": "2026-10-13",
+   "comments": []
+  },
+  {
+   "key": "KIT-120",
+   "type": "Task",
+   "summary": "Staff meal suggestions",
+   "text": "Collect ideas for winter staff lunches. Lentil soup already requested twice.",
+   "assignee": "u10",
+   "reporter": "u08",
+   "due": null,
+   "created": "2026-11-09",
+   "comments": [
+    {
+     "by": "u12",
+     "text": "Jollof on Fridays please.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "KIT-121",
+   "type": "Task",
+   "summary": "Knife sharpening visit",
+   "text": "Contractor comes on the first Monday of the month.",
+   "assignee": "u12",
+   "reporter": "u07",
+   "due": "2026-11-02",
+   "created": "2026-10-19",
+   "comments": []
+  },
+  {
+   "key": "HK-122",
+   "type": "Task",
+   "summary": "Deep clean rota, floors 3 and 4",
+   "text": "Amara: rooms 301–312 on Sept 14. Sipho: 401–410 on Sept 15. Katarzyna floats.",
+   "assignee": "u14",
+   "reporter": "u13",
+   "due": "2026-09-15",
+   "created": "2026-09-04",
+   "comments": []
+  },
+  {
+   "key": "HK-123",
+   "type": "Fault",
+   "summary": "Wasp sting while stripping beds",
+   "text": "Amara Diallo was stung in room 118 and went home early. Window screen is torn.",
+   "assignee": null,
+   "reporter": "u13",
+   "due": "2026-09-17",
+   "created": "2026-09-16",
+   "comments": [
+    {
+     "by": "u13",
+     "text": "Please log it in the accident book too.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "HK-124",
+   "type": "Purchase",
+   "summary": "New microfibre cloths",
+   "text": "Order 300, colour coded as before.",
+   "assignee": "u17",
+   "reporter": "u13",
+   "due": "2026-10-05",
+   "created": "2026-09-23",
+   "comments": [
+    {
+     "by": "u14",
+     "text": "Blue ones ran out first last time.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "HK-125",
+   "type": "Leave",
+   "summary": "Sipho – leave",
+   "text": "Sipho Dlamini: December 21–31.",
+   "assignee": "u18",
+   "reporter": "u18",
+   "due": "2026-12-21",
+   "created": "2026-10-30",
+   "comments": []
+  },
+  {
+   "key": "HK-126",
+   "type": "Task",
+   "summary": "Linen count, October",
+   "text": "Count sheets and towels on all floors. We are short on bath mats.",
+   "assignee": "u17",
+   "reporter": "u13",
+   "due": "2026-10-31",
+   "created": "2026-10-26",
+   "comments": [
+    {
+     "by": "u17",
+     "text": "Short 41 mats. Laundry contractor says they have 12.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "HK-127",
+   "type": "Task",
+   "summary": "Lost property: ring found in room 327",
+   "text": "Katarzyna Wójcik found a ring in the shower drain trap and handed it to the front desk. Owner contacted.",
+   "assignee": "u16",
+   "reporter": "u14",
+   "due": "2026-10-04",
+   "created": "2026-10-03",
+   "comments": []
+  },
+  {
+   "key": "HK-128",
+   "type": "Task",
+   "summary": "Turndown service trial",
+   "text": "Two-week trial for suites only. Rosa to note how long each room takes.",
+   "assignee": "u14",
+   "reporter": "u13",
+   "due": "2026-11-20",
+   "created": "2026-11-03",
+   "comments": []
+  },
+  {
+   "key": "HK-129",
+   "type": "Training",
+   "summary": "Chemical handling refresher",
+   "text": "All room attendants, 3 November, staff room, 14:00.",
+   "assignee": "u13",
+   "reporter": "u13",
+   "due": "2026-11-03",
+   "created": "2026-10-14",
+   "comments": []
+  },
+  {
+   "key": "HK-130",
+   "type": "Task",
+   "summary": "Curtain repairs, east side",
+   "text": "Hems coming down in 205 and 209.",
+   "assignee": null,
+   "reporter": "u14",
+   "due": null,
+   "created": "2026-11-12",
+   "comments": []
+  },
+  {
+   "key": "HK-131",
+   "type": "Meeting",
+   "summary": "Housekeeping huddle",
+   "text": "Trolleys are being left in corridors. Mei Lin reports the second dryer is slow.",
+   "assignee": "u13",
+   "reporter": "u13",
+   "due": null,
+   "created": "2026-10-07",
+   "comments": []
+  },
+  {
+   "key": "EV-132",
+   "type": "Event",
+   "summary": "Trade fair stand, Rotterdam",
+   "text": "Arjun Mehta flies out 6 October and returns 8 October to run our stand at the meetings industry fair.",
+   "assignee": "u20",
+   "reporter": "u20",
+   "due": "2026-10-06",
+   "created": "2026-08-27",
+   "comments": []
+  },
+  {
+   "key": "EV-133",
+   "type": "Event",
+   "summary": "Whitcombe wedding – run sheet",
+   "text": "Ceremony 14:00, reception in the Orangery on 17 October. Camila leads service, Tobias on sound.",
+   "assignee": "u21",
+   "reporter": "u19",
+   "due": "2026-10-17",
+   "created": "2026-09-10",
+   "comments": [
+    {
+     "by": "u23",
+     "text": "Need four extra hands for the evening.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "EV-134",
+   "type": "Purchase",
+   "summary": "Replacement projector bulb",
+   "text": "Ballroom projector is dim.",
+   "assignee": "u22",
+   "reporter": "u22",
+   "due": "2026-09-30",
+   "created": "2026-09-17",
+   "comments": [
+    {
+     "by": "u23",
+     "text": "Check the spare in the store cupboard first.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "EV-135",
+   "type": "Task",
+   "summary": "Christmas party packages",
+   "text": "Draft three price levels and send to sales.",
+   "assignee": "u19",
+   "reporter": "u19",
+   "due": "2026-10-02",
+   "created": "2026-09-09",
+   "comments": []
+  },
+  {
+   "key": "EV-136",
+   "type": "Fault",
+   "summary": "Radio mic cut out during speeches",
+   "text": "At the Fenwright retirement dinner on 24 October the handheld died twice mid-toast. Tobias was running the desk.",
+   "assignee": "u22",
+   "reporter": "u23",
+   "due": "2026-10-27",
+   "created": "2026-10-25",
+   "comments": [
+    {
+     "by": "u22",
+     "text": "Old batteries. My fault for not swapping them.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "EV-137",
+   "type": "Task",
+   "summary": "Chair cover hire for November",
+   "text": "Ivory, 120 units.",
+   "assignee": "u23",
+   "reporter": "u21",
+   "due": "2026-11-06",
+   "created": "2026-10-16",
+   "comments": [
+    {
+     "by": "u21",
+     "text": "Supplier confirmed ivory is in stock.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "EV-138",
+   "type": "Leave",
+   "summary": "Leila – leave",
+   "text": "Out the week of November 16. Arjun picks up enquiries.",
+   "assignee": "u21",
+   "reporter": "u21",
+   "due": "2026-11-16",
+   "created": "2026-10-01",
+   "comments": []
+  },
+  {
+   "key": "EV-139",
+   "type": "Meeting",
+   "summary": "Events pipeline review",
+   "text": "Seven enquiries for spring weddings. Siobhan wants deposits chased within ten days.",
+   "assignee": "u19",
+   "reporter": "u19",
+   "due": null,
+   "created": "2026-10-12",
+   "comments": []
+  },
+  {
+   "key": "EV-140",
+   "type": "Task",
+   "summary": "Table plan template",
+   "text": "Make a reusable layout for rounds of ten.",
+   "assignee": "u20",
+   "reporter": "u21",
+   "due": null,
+   "created": "2026-09-02",
+   "comments": []
+  },
+  {
+   "key": "MNT-141",
+   "type": "Fault",
+   "summary": "East wing boiler pressure relief valve weeping",
+   "text": "Tomasz Zieliński to isolate and replace the valve.",
+   "assignee": "u24",
+   "reporter": "u01",
+   "due": "2026-10-13",
+   "created": "2026-10-11",
+   "comments": [
+    {
+     "by": "u24",
+     "text": "Valve swapped, pressure holding at 1.5 bar.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "MNT-142",
+   "type": "Task",
+   "summary": "Attend lift insurer inspection",
+   "text": "Kwame to walk the inspector round both lifts on the morning of 2026-11-18.",
+   "assignee": "u25",
+   "reporter": "u24",
+   "due": "2026-11-18",
+   "created": "2026-11-04",
+   "comments": []
+  },
+  {
+   "key": "MNT-143",
+   "type": "Fault",
+   "summary": "Leaking tap, room 209",
+   "text": "Drips all night according to the guest.",
+   "assignee": "u26",
+   "reporter": "u04",
+   "due": "2026-09-21",
+   "created": "2026-09-20",
+   "comments": []
+  },
+  {
+   "key": "MNT-144",
+   "type": "Task",
+   "summary": "Gutter clearing before winter",
+   "text": "Front and courtyard gutters. Ladder work, two people.",
+   "assignee": "u28",
+   "reporter": "u24",
+   "due": "2026-11-13",
+   "created": "2026-10-29",
+   "comments": [
+    {
+     "by": "u27",
+     "text": "I can hold the ladder Thursday.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "MNT-145",
+   "type": "Purchase",
+   "summary": "LED tubes for the car park",
+   "text": "Box of 40.",
+   "assignee": "u25",
+   "reporter": "u24",
+   "due": "2026-10-08",
+   "created": "2026-09-28",
+   "comments": []
+  },
+  {
+   "key": "MNT-146",
+   "type": "Task",
+   "summary": "Plant spring bulbs along the drive",
+   "text": "About 600 daffodils and tulips.",
+   "assignee": "u28",
+   "reporter": "u24",
+   "due": "2026-11-06",
+   "created": "2026-10-22",
+   "comments": []
+  },
+  {
+   "key": "MNT-147",
+   "type": "Task",
+   "summary": "PAT testing of room kettles",
+   "text": "Work through floors 1 to 4.",
+   "assignee": "u27",
+   "reporter": "u24",
+   "due": "2026-12-04",
+   "created": "2026-11-10",
+   "comments": [
+    {
+     "by": "u24",
+     "text": "Start with the oldest ones.",
+     "public": false
+    }
+   ]
+  },
+  {
+   "key": "MNT-148",
+   "type": "Leave",
+   "summary": "Henrik leave",
+   "text": "Henrik Aas off Sept 7–11.",
+   "assignee": "u26",
+   "reporter": "u26",
+   "due": "2026-09-07",
+   "created": "2026-08-20",
+   "comments": []
+  },
+  {
+   "key": "MNT-149",
+   "type": "Task",
+   "summary": "Service the courtyard fountain",
+   "text": "Drain, scrub and shut off for the season.",
+   "assignee": "u27",
+   "reporter": "u28",
+   "due": "2026-10-30",
+   "created": "2026-10-15",
+   "comments": []
+  },
+  {
+   "key": "MNT-150",
+   "type": "Meeting",
+   "summary": "Maintenance Monday notes",
+   "text": "Backlog is 14 jobs. Parts for the sauna heater still not here.",
+   "assignee": "u24",
+   "reporter": "u24",
+   "due": null,
+   "created": "2026-11-16",
+   "comments": []
+  }
+ ],
+ "drafts": [
+  {
+   "id": "d01",
+   "kind": "incident review",
+   "title": "Guest left waiting at the desk overnight",
+   "text": "A guest arriving after midnight said they waited almost twenty minutes before anyone came to the desk. Lukas Brandt was covering the night alone for the first time and had stepped into the back office to check an alarm indicator. No sign was left to say where to ring. Later in the week Priya Raman phoned the guest, apologised and offered breakfast. Going forward, anyone working the desk single-handed should carry the cordless phone and put out the bell card before leaving the counter, even for a minute. We do not see this as a disciplinary matter.",
+   "people": [
+    {
+     "id": "u04",
+     "findable": true,
+     "words": "covering the night alone for the first time",
+     "item": "FD-103",
+     "quote": "First solo night",
+     "why": "first solo night shift matches one cover task"
+    },
+    {
+     "id": "u01",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d02",
+   "kind": "complaint write-up",
+   "title": "Reception dinner complaints",
+   "text": "Two complaints came out of recent functions. At the retirement party in late October, guests say the toasts were hard to follow because the sound kept dropping, and Tobias Nkemelu has been asked to go through what happened. Separately, a family at the mid-October wedding felt the dessert arrived later than promised; the person who baked and brought over the tiered citrus centrepiece, Daniel Reyes, says the room was not ready to receive it. Neither family has asked for money back. We suggest a short written apology to each and a shared timing sheet for the next big booking.",
+   "people": [
+    {
+     "id": "u22",
+     "findable": true,
+     "words": "the toasts were hard to follow because the sound kept dropping",
+     "item": "EV-136",
+     "quote": "the handheld died twice mid-toast",
+     "why": "late October retirement dinner mic failure names the desk operator"
+    },
+    {
+     "id": "u09",
+     "findable": true,
+     "words": "baked and brought over the tiered citrus centrepiece",
+     "item": "KIT-117",
+     "quote": "Three-tier lemon and elderflower cake",
+     "why": "paraphrase of the lemon wedding cake task"
+    }
+   ]
+  },
+  {
+   "id": "d03",
+   "kind": "survey comments",
+   "title": "Staff survey: recognition",
+   "text": "Comments on recognition were mixed. One person wrote that Yuki Tanaka going after a guest's violin and getting it couriered home was the best service they had seen all year, and that it deserved more than a line in a meeting. Another said praise tends to go to whoever is loudest. A third felt that Hope is always the one asked to smooth things over with difficult guests and rarely hears thank you for it. Several people asked for a monthly slot where managers name specific good work, and for that to include people on late and weekend shifts.",
+   "people": [
+    {
+     "id": "u06",
+     "findable": true,
+     "words": "a guest's violin and getting it couriered home",
+     "item": "FD-106",
+     "quote": "had the violin couriered to her home",
+     "why": "same rare object and courier"
+    },
+    {
+     "id": "u03",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d04",
+   "kind": "customer reply",
+   "title": "Reply about the meeting enquiry delay",
+   "text": "Dear Mr Oduya, thank you for your patience, and I am sorry your enquiry about the spring conference sat unanswered. It reached Arjun Mehta while they were abroad representing us at an exhibition on the 7th of October, and the handover was not picked up. I have asked Siobhan Gallagher to look at how we pass on messages so this does not repeat. We would be glad to hold two dates in April for you without a deposit until the end of the month, and to show you the rooms whenever suits. With kind regards, the events team.",
+   "people": [
+    {
+     "id": "u20",
+     "findable": true,
+     "words": "abroad representing us at an exhibition on the 7th of October",
+     "item": "EV-132",
+     "quote": "flies out 6 October and returns 8 October",
+     "why": "away at a fair on 7 October"
+    },
+    {
+     "id": "u19",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d05",
+   "kind": "research quotes",
+   "title": "Interview quotes: working across teams",
+   "text": "\"When something breaks you learn who is patient. Ravi is the one I hope picks up, because they explain what they are doing.\" \"Sometimes a guest's lost jewellery turns up somewhere you would never look, and it is only because Katarzyna's habit is to take the plughole apart that we got it back.\" \"Handover between day and night still depends on memory.\" \"I would like fewer messages and more five-minute chats.\" Participants agreed that the teams get on well in person, but that requests made in passing are easily lost and nobody is sure who has taken them on.",
+   "people": [
+    {
+     "id": "u16",
+     "findable": true,
+     "words": "take the plughole apart",
+     "item": "HK-127",
+     "quote": "found a ring in the shower drain trap",
+     "why": "ring retrieved from a drain, paraphrased"
+    },
+    {
+     "id": "u27",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d06",
+   "kind": "incident review",
+   "title": "Two service interruptions",
+   "text": "Hot water in the east side of the building was unreliable for a weekend in October until Tomasz Zieliński changed a leaking pressure relief valve on the boiler. In a separate matter, one lift was briefly unavailable to guests with luggage on the morning of 18 November, when Kwame Asante was tied up escorting a visiting examiner and could not be reached about a trolley stuck in the doors. Both were resolved the same day. We recommend a second contact for urgent calls and a printed notice at reception whenever a lift or the hot water is likely to be affected.",
+   "people": [
+    {
+     "id": "u24",
+     "findable": true,
+     "words": "changed a leaking pressure relief valve on the boiler",
+     "item": "MNT-141",
+     "quote": "boiler pressure relief valve weeping",
+     "why": "same rare part"
+    },
+    {
+     "id": "u25",
+     "findable": true,
+     "words": "on the morning of 18 November, when Kwame Asante was tied up escorting a visiting examiner",
+     "item": "MNT-142",
+     "quote": "walk the inspector round both lifts on the morning of 2026-11-18",
+     "why": "date plus inspector visit"
+    }
+   ]
+  },
+  {
+   "id": "d07",
+   "kind": "complaint write-up",
+   "title": "Complaint about an unfinished room",
+   "text": "A guest on a mid-September stay reported that their room was only half made up when they returned in the afternoon. The attendant, Amara Diallo, had left early after being hurt by an insect while changing the bedding, and nobody was sent to finish. Rosa Quispe's note to the desk did not reach the afternoon shift. The guest was moved and given a drink voucher. We propose that any room left part done is flagged on the board straight away, and that the floor lead confirms who will take it over before the end of the morning.",
+   "people": [
+    {
+     "id": "u15",
+     "findable": true,
+     "words": "hurt by an insect while changing the bedding",
+     "item": "HK-123",
+     "quote": "stung in room 118 and went home early",
+     "why": "wasp sting paraphrased"
+    },
+    {
+     "id": "u14",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d08",
+   "kind": "survey comments",
+   "title": "Staff survey: grounds and facilities",
+   "text": "Most comments about the outside areas were warm. People liked the idea of hundreds of daffodils and tulips along the drive and thanked Zainab Yusuf for taking it on. A few said the smoking shelter is too close to the staff door. One comment asked why Henrik's replies to small jobs can take several days, while another said they are quick if you catch them in person. There were requests for better lighting on the path to the bins and for somewhere dry to leave bicycles. We will share the list with the maintenance team and report back in January.",
+   "people": [
+    {
+     "id": "u28",
+     "findable": true,
+     "words": "hundreds of daffodils and tulips along the drive",
+     "item": "MNT-146",
+     "quote": "About 600 daffodils and tulips",
+     "why": "same flowers and place"
+    },
+    {
+     "id": "u26",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d09",
+   "kind": "survey comments",
+   "title": "Staff survey: rotas and breaks",
+   "text": "Comments on rotas were the longest section. One person said Oskar Lindqvist is generous about swapping and that others lean on it too much. Another said breaks in the kitchen are the first thing to go when the restaurant is full. Someone wrote that Mei Lin always seems to know where things are and should not be the only one who does. Several asked for schedules to be posted earlier, ideally three weeks ahead, and for a clear way to say which evenings they cannot do without having to explain why each time.",
+   "people": [
+    {
+     "id": "u11",
+     "findable": false
+    },
+    {
+     "id": "u17",
+     "findable": false
+    }
+   ]
+  },
+  {
+   "id": "d10",
+   "kind": "research quotes",
+   "title": "Interview quotes: joining the hotel",
+   "text": "\"My first days were a blur. Camila told me to watch first and carry later, which I still think about.\" \"Nobody explained where to eat.\" \"I asked Farid the same question three times and they never sighed once.\" \"The paperwork was fine, the unwritten rules were harder, like which door you use when guests are about.\" Those interviewed had joined at different times and in different departments. They suggested a named buddy for the first two weeks, a one-page map of staff areas, and a check-in after a month that is not run by their own manager.",
+   "people": [
+    {
+     "id": "u23",
+     "findable": false
+    },
+    {
+     "id": "u12",
+     "findable": false
+    }
+   ]
+  }
+ ]
+}
