@@ -327,19 +327,18 @@ function Readers({ r, doc, setPlace, busy, change }) {
   );
 }
 
-function Covered({ res, doc, change, busy }) {
+function Covered({ res, doc, change, busy, now }) {
   const [name, setName] = useState('');
   const s = res.spans,
     asks = [...new Map(s.spans.filter((x) => x.asks).map((x) => [x.asks, x])).values()];
   return (
-    <details className="card covered" open={asks.length > 0 || undefined}>
+    <details className={`card covered${now ? ' now' : ''}`} open={now || undefined}>
       <summary>
-        {s.covered.length ? `${many(s.covered.length, 'name', 'names')} covered` : 'No names found'}
-        {asks.length > 0 && ', one isn’t clear'}
+        {now ? (asks.length ? `First: who is “${doc.text.slice(asks[0].start, asks[0].end)}”?` : 'Is another name in it?') : s.covered.length ? `${many(s.covered.length, 'name', 'names')} covered` : 'No names found'}
       </summary>
       {asks.map((a) => (
         <label key={a.asks} className="ask">
-          Who is “{doc.text.slice(a.start, a.end)}”?
+          Several people are called “{doc.text.slice(a.start, a.end)}”
           <select defaultValue="" disabled={busy} onChange={(e) => change({ pick: { ...doc.pick, [a.asks]: e.target.value } })}>
             <option value="" disabled>
               Choose
@@ -374,7 +373,7 @@ function Covered({ res, doc, change, busy }) {
       </ul>
       {s.maybe.length > 0 && (
         <p>
-          Also a name?{' '}
+          These look like names of people Jira doesn’t know:{' '}
           {s.maybe.map((m) => (
             <button key={m} type="button" className="link" disabled={busy} onClick={() => change({ extra: [...(doc.extra || []), m] })}>
               Cover {m}
@@ -567,6 +566,7 @@ export function App({ call, rovo, issue, openIssue }) {
     }
   };
   const [gone, setGone] = useState(null);
+  const unclear = !!res && !doc.writers && (res.spans.spans.some((x) => x.asks) || res.spans.maybe.length > 0);
   const units = res ? res.people || res.comments : [],
     opened = units.filter((p) => p.open || p.fits),
     head = useMemo(() => {
@@ -574,7 +574,7 @@ export function App({ call, rovo, issue, openIssue }) {
       const w = !!res.comments,
         n = opened.length,
         all = units.length;
-      if (!all) return { big: 'No names to cover.', sub: 'Add a name below if one is missing.' };
+      if (!all) return { big: res.spans.spans.length ? 'One name isn’t clear yet.' : 'No names found.', sub: res.spans.spans.length ? 'Choose who it is, then it can be checked.' : 'Add the name of the person it’s about below. Without a name, choose “anonymous comments” when you edit the text.' };
       if (!n) return { big: w ? 'No writer was worked out.' : all === 1 ? 'The name was not worked out.' : 'Nobody was worked out.', sub: `Not worked out from the ${many(res.looked.count, 'item', 'items')} checked. That isn’t a guarantee: colleagues know things that aren’t written down.`, calm: true };
       return { big: w ? (n === 1 ? 'One comment gives its writer away.' : `${n} comments give their writers away.`) : `${n} of ${all} ${all === 1 ? 'person' : 'people'} can be worked out.`, sub: w ? 'The app doesn’t say who. Soften the words, and it stays that way.' : 'The names are covered. The words around them aren’t.' };
     }, [res]);
@@ -640,7 +640,8 @@ export function App({ call, rovo, issue, openIssue }) {
               <h2>Your last checks</h2>
               {home.mine.map((c) => (
                 <button key={c.id} type="button" className="link" onClick={() => call('open', { id: c.id }).then((v) => (setWriting(false), setDoc({ extra: [], open: [], pick: {}, mine: true }), take(v, false)), trouble)}>
-                  {c.title}
+                  {new Date(c.at).toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}
+                  {c.writers ? ', comments' : c.people !== null && `, ${many(c.people, 'person', 'people')}`}
                 </button>
               ))}
             </div>
@@ -650,7 +651,7 @@ export function App({ call, rovo, issue, openIssue }) {
       ) : (
         <div className="desk" ref={box} aria-busy={busy}>
           <section className="paper" aria-label="Your text">
-            <h2>{doc.title}</h2>
+            <h2>{doc.title || (doc.writers ? 'Your comments' : 'Your text')}</h2>
             <Paper doc={doc} spans={res?.spans || doc.spans} result={res} picked={picked} setPicked={(n) => setPicked((p) => (p === n ? null : n))} />
             <div className="row actions">
               {!res ? (
@@ -694,6 +695,7 @@ export function App({ call, rovo, issue, openIssue }) {
                   <h2>{head.big}</h2>
                   <p>{head.sub}</p>
                 </section>
+                {unclear && <Covered res={res} doc={doc} busy={busy} change={(m) => check(m)} now />}
                 {res.people?.filter((p) => p.open).map((p) => <Person key={p.id} p={p} text={doc.text} on={picked === p.n} pick={setPicked} change={change} busy={busy} openIssue={openIssue} sample={!!doc.sample} />)}
                 {res.comments?.filter((c) => c.fits).map((c) => (
                   <article key={c.n} className={`card person${picked === c.n ? ' on' : ''}`} data-source={c.n}>
@@ -732,7 +734,7 @@ export function App({ call, rovo, issue, openIssue }) {
                 ))}
                 <Readers r={res.readers} doc={doc} busy={busy} change={change} setPlace={(place, reply) => check({ place, ...(reply === undefined ? {} : { reply }) })} />
                 <Rovo doc={doc} res={res} busy={busy} waiting={waiting} ask={rovo ? askRovo : null} sees={() => call('rovoSees', { id: doc.id })} stop={() => (setWaiting(false), call('stopRovo', { id: doc.id }).catch(() => {}))} />
-                <Covered res={res} doc={doc} busy={busy} change={(m) => check(m)} />
+                {!unclear && <Covered res={res} doc={doc} busy={busy} change={(m) => check(m)} />}
                 <details className="card looked">
                   <summary>What was checked</summary>
                   <p>

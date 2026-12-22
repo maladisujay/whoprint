@@ -540,6 +540,9 @@ summary {
   gap: 10px;
   padding: 3px 0;
 }
+.now {
+  border-color: var(--link);
+}
 .ask {
   display: grid;
   gap: 4px;

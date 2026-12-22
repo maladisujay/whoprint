@@ -195,7 +195,7 @@ test('no staff, no work items, and a thousand people', async () => {
   v = await s.check({ text: YUKI });
   assert.deepEqual(open(v), ['Yuki Tanabe']);
   const g = await s.agentGet({ check: v.id });
-  assert.ok(g.notes.length === 60 && g.notes.some((n) => n.id === 'HR-14') && JSON.stringify(g).length < 200000);
+  assert.ok(g.notes.length === 100 && g.notes.some((n) => n.id === 'HR-14') && JSON.stringify(g).length < 200000);
   assert.deepEqual(leaks(g), []);
   assert.ok(Date.now() - t0 < 8000, `${Date.now() - t0} ms`);
 });

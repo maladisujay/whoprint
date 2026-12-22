@@ -111,7 +111,7 @@ try {
   await shot('7-own-text');
   await type('textarea', 'Sam was back on 18 May after two weeks off and dropped the vase. Dana Fox saw it.\nImogen Hartley cleaned up.');
   await click('Check before I share', 900);
-  ok('two people called Sam: asks which', (await text()).includes('Who is “Sam”?'), (await text()).slice(200, 900));
+  ok('two people called Sam: asks which', (await text()).includes('First: who is “Sam”?') && (await text()).includes('Several people are called “Sam”'), (await text()).slice(200, 900));
   ok('offers to cover a name it doesn’t know', (await text()).includes('Cover Dana Fox'));
   await shot('8-own-result');
   await ev(() => { const s = document.querySelector('.ask select'); s.value = 'a2'; s.dispatchEvent(new Event('change', { bubbles: true })); });
