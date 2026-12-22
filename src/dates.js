@@ -107,5 +107,6 @@ export function findDates(text, near) {
     const gap = (W.indexOf(m[0].toLowerCase()) - weekday(back.from) + 7) % 7;
     out.push({ start: m.index, end: m.index + m[0].length, from: back.from + gap, to: back.from + gap, kind: 'day', loose: true });
   }
+  for (const x of out) if (text[x.end - 1] === '.') x.end--;
   return out.sort((a, b) => a.start - b.start);
 }

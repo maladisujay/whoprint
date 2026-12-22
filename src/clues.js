@@ -158,7 +158,7 @@ export function factsOf(item, index, near) {
           mine = dates.filter((d) => d.start >= start && d.end <= stop),
           shared = dates.filter((d) => d.start >= sa && d.end <= pre[1]),
           scene = head ? dates.filter((d) => d.start >= head[0] && d.end <= head[1]) : [];
-        const from1 = groups.length === 1 || (q === 0 && start === g.start) ? sa : start;
+        const from1 = q === 0 ? sa : start;
         const awayHere = AWAY.test(clause) || (AWAY.test(text.slice(...pre)) && mine.length) || ((AWAY.test(title) || (head && AWAY.test(text.slice(...head)))) && mine.length && own.length < 4);
         push({
           who: [...new Set(g.names.flatMap((n) => n.ids))], groupSize: g.names.length, field: 'text', i: from1, j: stop, own, pre: [...preTokens, ...intro],
@@ -451,3 +451,14 @@ export function checkMatches(list, { draft, back, notes, codes, covered }) {
   return { kept, thrown };
 }
 export const debugRank = (text, spans, me, title, P) => rank(hoodOf(text, spans, me, title, P.near), P).list;
+
+// The words of a draft worth searching Jira for: long, uncommon and not a name.
+export function rareWords(text, spans = []) {
+  const seen = new Map();
+  for (const x of tokens(text, spans)) {
+    const w = text.slice(x.i, x.j).replace(/['’]s?$/, '');
+    if (w.length < 4 || DULL_STEMS.has(x.t) || seen.has(x.t)) continue;
+    seen.set(x.t, w);
+  }
+  return [...seen.values()].sort((a, b) => b.length + (/^\p{Lu}/u.test(b) ? 4 : 0) - a.length - (/^\p{Lu}/u.test(a) ? 4 : 0)).slice(0, 12);
+}
