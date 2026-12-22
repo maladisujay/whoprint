@@ -28,7 +28,7 @@ When nobody knows who wrote a comment, the app shows only that its words fit one
 
 ## What we measured
 
-With an AI that sees only codes, the app found all 40 clues in four invented workplaces it wasn't built on, with no false alarms among 40 people without one. On one bigger site, it found 16 of 17. Plain code alone found 10 of 40. The limits and all data are in [evidence](evidence/README.md).
+With an AI that sees only codes, the app found all 40 clues in four invented workplaces, with no false alarms among 40 people without one. On one bigger site, it found 16 of 17. Plain code alone found 10 of 40. The limits and all data are in [evidence](evidence/README.md).
 
 ## What it can't do
 

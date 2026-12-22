@@ -62,3 +62,4 @@ if (what === 'make') {
   }
   console.log(`${file.split('/').pop()}: ${n.clue} people with a clue. Code alone: ${n.code1} worked out + ${n.code2} narrowed. Code and AI: ${n.both1} + ${n.both2}, missed ${n.missed.length} (${n.missed.join(', ')}). ${n.none} without a clue: false alarms code ${n.alarmCode.length}, with AI ${n.alarmBoth.length} (${n.alarmBoth.join(', ')}). Matches thrown out: ${n.thrown}. Without a clue but marked as telling words: ${hint}`);
 }
+

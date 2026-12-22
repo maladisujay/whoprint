@@ -446,6 +446,14 @@ button.key {
   border-radius: 4px;
   vertical-align: -0.16em;
 }
+.cluebox + .cluebox {
+  margin-top: 18px;
+}
+.all {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
 .why {
   margin-top: 8px;
 }

@@ -46,7 +46,7 @@ function Paper({ doc, spans, result, picked, setPicked }) {
     people = result?.people || [];
   const marks = [
     ...(spans?.spans || []).map((s) => ({ ...s, bar: true, z: 0 })),
-    ...people.filter((p) => p.open).flatMap((p) => p.words.map((w, k) => ({ start: w.start, end: w.end, clue: p.n, k, z: p.n === picked ? 1 : 2 }))),
+    ...people.filter((p) => p.open).flatMap((p) => [p, ...p.more].flatMap((x) => x.words).map((w, k) => ({ start: w.start, end: w.end, clue: p.n, k, z: p.n === picked ? 1 : 2 }))),
     ...(result?.comments || []).flatMap((c) => c.words.map((w, k) => ({ start: w.start, end: w.end, clue: c.n, k, z: 1 }))),
     ...people.filter((p) => p.hint).map((p) => ({ start: p.hint.start, end: p.hint.end, hint: p.n, z: 2 })),
     ...(result?.readers?.repeats || []).map((r) => ({ ...r, warn: 'From an internal note', z: 3 })),
@@ -218,7 +218,38 @@ const WHY = {
   words: 'They share rare words.',
 };
 
+function Clue({ c, first, text, change, busy, openIssue, sample }) {
+  return (
+    <div className="cluebox">
+      <blockquote>
+        <p className="src">
+          {sample ? (
+            <span className="key">{c.item.key}</span>
+          ) : (
+            <button type="button" className="key" onClick={() => openIssue(c.item.key)}>
+              {c.item.key}
+            </button>
+          )}{' '}
+          <Quote parts={c.item.title} />
+        </p>
+        <p>
+          “<Quote parts={c.quote} />”
+        </p>
+      </blockquote>
+      <p className="why">
+        {c.by === 'code' ? WHY[c.kind] : 'The same thing, in other words.'} {c.crossed > 0 && `${c.crossed === 1 ? 'Somebody else' : `${c.crossed} others`} would fit too, but had leave that day. `}
+        <span className="by">{c.by === 'code' ? 'Found by plain code' : c.by === 'saved' ? 'Found by the AI, saved with this sample' : 'Found by Rovo, checked by code'}</span>
+      </p>
+      {first && <h4>Change the words, and the bar can close</h4>}
+      {c.words.map((w) => (
+        <Fix key={w.start + w.text} w={w} text={text} onChange={change} busy={busy} />
+      ))}
+    </div>
+  );
+}
+
 function Person({ p, text, on, pick, change, busy, openIssue, sample }) {
+  const all = [p, ...p.more].flatMap((c) => c.words).map((w) => w.softer).filter(Boolean);
   return (
     <article className={`card person${on ? ' on' : ''}`} data-source={p.n}>
       <h3>
@@ -229,29 +260,16 @@ function Person({ p, text, on, pick, change, busy, openIssue, sample }) {
       </h3>
       {on && (
         <>
-          <blockquote>
-            <p className="src">
-              {sample ? (
-                <span className="key">{p.item.key}</span>
-              ) : (
-                <button type="button" className="key" onClick={() => openIssue(p.item.key)}>
-                  {p.item.key}
-                </button>
-              )}{' '}
-              <Quote parts={p.item.title} />
-            </p>
-            <p>
-              “<Quote parts={p.quote} />”
-            </p>
-          </blockquote>
-          <p className="why">
-            {p.by === 'code' ? WHY[p.kind] : 'The same thing, in other words.'} {p.crossed > 0 && `${p.crossed === 1 ? 'Somebody else' : `${p.crossed} others`} would fit too, but had leave that day. `}
-            <span className="by">{p.by === 'code' ? 'Found by plain code' : p.by === 'saved' ? 'Found by the AI, saved with this sample' : 'Found by Rovo, checked by code'}</span>
-          </p>
-          <h4>Change the words, and the bar can close</h4>
-          {p.words.map((w) => (
-            <Fix key={w.start + w.text} w={w} text={text} onChange={change} busy={busy} />
+          {[p, ...p.more].map((c, i) => (
+            <Clue key={i} c={c} first={i === 0} text={text} change={change} busy={busy} openIssue={openIssue} sample={sample} />
           ))}
+          {all.length > 1 && (
+            <div className="all">
+              <button type="button" className="btn main" disabled={busy} onClick={() => change(all)}>
+                Use all {all.length} suggestions
+              </button>
+            </div>
+          )}
         </>
       )}
     </article>
@@ -399,7 +417,7 @@ function Covered({ res, doc, change, busy, now }) {
 function Rovo({ doc, res, ask, busy, waiting, stop, sees }) {
   const [shown, setShown] = useState(null);
   if (doc.writers) return <p className="note">Rovo isn’t used here. Its chat would show where the match is, and nobody should find out who wrote this.</p>;
-  const done = res.ai.state === 'done';
+  const done = res.ai.state === 'done' && !res.ai.stale;
   return (
     <section className="card rovo">
       <h2>Looser matches</h2>
@@ -415,12 +433,12 @@ function Rovo({ doc, res, ask, busy, waiting, stop, sees }) {
           <p>
             {done
               ? `Rovo compared your text with the work items. ${res.thrown.length ? `${many(res.thrown.length, 'match was', 'matches were')} thrown out: ${[...new Set(res.thrown)].join('. ').toLowerCase()}.` : 'Every match was checked against the source.'}`
-              : 'Plain code finds dates, shifts, owners and rare words. Rovo can also find the same thing said in other words. It never sees a name.'}
+              : res.ai.stale ? 'You changed the text after the AI looked at it. Another trace may be left, so let it look again. It never sees a name.' : 'Plain code finds dates, shifts, owners and rare words. Rovo can also find the same thing said in other words. It never sees a name.'}
           </p>
           <div className="row">
             {ask ? (
               <button type="button" className="btn small main" disabled={busy} onClick={ask}>
-                {done ? 'Ask Rovo again' : doc.sample ? 'Run it live with Rovo' : 'Ask Rovo'}
+                {done || (res.ai.stale && !doc.sample) ? 'Ask Rovo again' : doc.sample ? 'Run it live with Rovo' : 'Ask Rovo'}
               </button>
             ) : (
               <span className="quiet">Rovo isn’t available here. Everything else still works.</span>
@@ -511,11 +529,16 @@ export function App({ call, rovo, issue, openIssue }) {
       if (mine === turn.current) setBusy(false);
     }
   };
-  const change = (s) => {
-    const t = doc.text.slice(0, s.start) + s.put + doc.text.slice(s.end);
-    // a sentence that lost its first words starts with a capital letter again
-    check({ text: t.replace(/(^|[.!?]\s+|\n)([a-z])/g, (m, a, b, i) => (Math.abs(i - s.start) < 4 && /[A-Z]/.test(doc.text[s.start] || '') ? a + b.toUpperCase() : m)) });
+  const change = (list) => {
+    // from the end to the beginning, so that the places before stay right
+    let t = doc.text,
+      edge = Infinity;
+    const s = [].concat(list).sort((a, b) => b.start - a.start);
+    for (const x of s) if (x.end <= edge) ((t = t.slice(0, x.start) + x.put + t.slice(x.end)), (edge = x.start));
+    check({ text: s.length > 1 ? t.replace(/(^|[.!?]\s+|\n)([a-z])/g, (m, a, b) => a + b.toUpperCase()) : one(t, s[0]) });
   };
+  // a sentence that lost its first words starts with a capital letter again
+  const one = (t, s) => t.replace(/(^|[.!?]\s+|\n)([a-z])/g, (m, a, b, i) => (Math.abs(i - s.start) < 4 && /[A-Z]/.test(doc.text[s.start] || '') ? a + b.toUpperCase() : m));
   const askRovo = async () => {
     setOops('');
     try {
@@ -575,6 +598,7 @@ export function App({ call, rovo, issue, openIssue }) {
         n = opened.length,
         all = units.length;
       if (!all) return { big: res.spans.spans.length ? 'One name isn’t clear yet.' : 'No names found.', sub: res.spans.spans.length ? 'Choose who it is, then it can be checked.' : 'Add the name of the person it’s about below. Without a name, choose “anonymous comments” when you edit the text.' };
+      if (!n && res.ai.stale) return { big: 'Plain code finds nobody in the new words.', sub: 'The AI has only seen the words from before. Ask Rovo to look again: a story can give someone away in more than one place.', calm: true };
       if (!n) return { big: w ? 'No writer was worked out.' : all === 1 ? 'The name was not worked out.' : 'Nobody was worked out.', sub: `Not worked out from the ${many(res.looked.count, 'item', 'items')} checked. That isn’t a guarantee: colleagues know things that aren’t written down.`, calm: true };
       return { big: w ? (n === 1 ? 'One comment gives its writer away.' : `${n} comments give their writers away.`) : `${n} of ${all} ${all === 1 ? 'person' : 'people'} can be worked out.`, sub: w ? 'The app doesn’t say who. Soften the words, and it stays that way.' : 'The names are covered. The words around them aren’t.' };
     }, [res]);
