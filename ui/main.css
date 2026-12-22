@@ -105,7 +105,7 @@ header .mark {
   color: var(--glass-ink);
   border: 1.5px solid var(--glass-edge);
   border-radius: 7px;
-  padding: 0 4px 0 7px;
+  padding: 0 6px 0 7px;
   margin-right: 1.5px;
 }
 header p {
@@ -593,13 +593,16 @@ textarea {
 }
 .pickplace {
   display: grid;
-  gap: 8px;
+  gap: 10px;
   margin-top: 12px;
   color: var(--soft);
 }
-.pickplace label {
+.pickplace label:not(.tick) {
   display: grid;
-  gap: 4px;
+  gap: 6px;
+}
+.pickplace .tick {
+  margin: 0;
 }
 .pickplace select,
 .pickplace input {
