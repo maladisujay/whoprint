@@ -1,9 +1,12 @@
 // Plays the whole app in a real browser, checks every step and saves pictures: node dev/walk.mjs <folder> [light|dark|phone]
 import { spawn } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync, mkdirSync, statSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+const at = (p) => statSync(new URL(p, import.meta.url)).mtimeMs;
+// an old build would test yesterday's app
+for (const d of ['../ui/', '../src/']) for (const f of readdirSync(new URL(d, import.meta.url))) if (!/test/.test(f) && at(d + f) > at('./out/main.js')) throw new Error(`${f} is newer than the build. Run: npm run walk`);
 const [out, mode = 'light', only = ''] = process.argv.slice(2),
   dir = mkdtempSync(join(tmpdir(), 'ekw-')),
   port = 9300 + Math.floor(Math.random() * 600),
@@ -124,6 +127,27 @@ try {
   await click('Check before I share', 900);
   ok('all controls have a name', await ev(() => [...document.querySelectorAll('button,input,select,textarea')].every((b) => b.textContent?.trim() || b.getAttribute('aria-label') || b.labels?.length)));
   ok('bars say it in words', await ev(() => /can be worked out, fits 1 person/.test(document.querySelector('.bar.glass').getAttribute('aria-label')) && /not worked out/.test(document.querySelector('.bar:not(.glass)').getAttribute('aria-label'))));
+  // an answer that comes late never overwrites what the author is typing, and no button stays dead
+  await click('Research quotes', 400);
+  await click('Check before I share', 20);
+  await click('Incident review', 500);
+  ok('the button works after changing the text during a check', await ev(() => [...document.querySelectorAll('.paper button')].some((b) => b.innerText === 'Check before I share' && !b.disabled)));
+  await cdp('Page.navigate', { url: page + (mode === 'dark' ? '&' : '?') + 'rovo=1' });
+  await sleep(1500);
+  await click('Check my own text', 300);
+  await type('textarea', 'Sam Okoro dropped the vase.');
+  await click('Check before I share', 700);
+  await click('Ask Rovo', 500);
+  await click('Edit the text', 200);
+  await type('textarea', 'Something else entirely.');
+  await sleep(3500);
+  ok('typing isn’t overwritten by a late answer', (await ev(() => document.querySelector('textarea')?.value)) === 'Something else entirely.');
+  await type('textarea', 'Sam Okoro dropped the vase.');
+  await click('Check before I share', 700);
+  await sleep(3600);
+  ok('the answer appears by itself', (await text()).includes('Telling words about person 1') && (await text()).includes('Say “had an accident” instead'), (await text()).slice(300, 900));
+  await click('See what Rovo gets', 500);
+  ok('shows what Rovo got', (await ev(() => document.querySelector('.sees')?.innerText || '')).includes('[NAME 1] dropped the vase'));
   ok('no errors in the browser', !errs.length, errs.join('\n'));
 } finally {
   chrome.kill();

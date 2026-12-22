@@ -7,7 +7,8 @@
     "build": "esbuild ui/main.jsx --bundle --minify --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --outfile=static/main/main.js",
     "try": "esbuild dev/main.jsx --bundle --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --outfile=dev/out/main.js --servedir=dev --serve=8795",
     "test": "node --test src/*.test.js",
-    "walk": "node dev/walk.mjs dev/out/pictures light && node dev/walk.mjs dev/out/pictures dark && node dev/walk.mjs dev/out/pictures phone",
+    "walk": "npm run -s look && for m in light dark phone; do node dev/walk.mjs dev/out/pictures $m & done; wait",
+    "look": "esbuild dev/main.jsx --bundle --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --outfile=dev/out/main.js --log-level=warning",
     "numbers": "for f in hospital software hotel school; do node --no-warnings dev/payloads.mjs score evidence/companies/$f.json evidence/run/$f; done; node --no-warnings dev/payloads.mjs score evidence/companies/together.json evidence/run/together answered; node --no-warnings evidence/asking.mjs"
   },
   "dependencies": {

@@ -414,7 +414,8 @@ function Covered({ res, doc, change, busy, now }) {
   );
 }
 
-function Rovo({ doc, res, ask, busy, waiting, stop, sees }) {
+function Rovo({ doc, res, ask, busy, waiting, stop, sees, trouble }) {
+  const [reading, setReading] = useState(false);
   const [shown, setShown] = useState(null);
   if (doc.writers) return <p className="note">Rovo isn’t used here. Its chat would show where the match is, and nobody should find out who wrote this.</p>;
   const done = res.ai.state === 'done' && !res.ai.stale;
@@ -443,8 +444,8 @@ function Rovo({ doc, res, ask, busy, waiting, stop, sees }) {
             ) : (
               <span className="quiet">Rovo isn’t available here. Everything else still works.</span>
             )}
-            <button type="button" className="btn small" disabled={busy} onClick={() => (shown ? setShown(null) : sees().then(setShown, trouble))} aria-expanded={!!shown}>
-              {shown ? 'Hide it' : 'See what Rovo gets'}
+            <button type="button" className="btn small" disabled={busy || reading} onClick={() => (shown ? setShown(null) : (setReading(true), sees().then(setShown, trouble).finally(() => setReading(false))))} aria-expanded={!!shown}>
+              {shown ? 'Hide it' : reading ? 'Reading…' : 'See what Rovo gets'}
             </button>
           </div>
           {shown && (

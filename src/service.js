@@ -468,6 +468,7 @@ Then call save-matches with the check and the matches as one JSON array written 
 
 // What Rovo gets: the draft and up to 100 work items, with a code in place of every name.
 const MOST = 100;
+const PLAN = /\b(leave|holidays?|vacation|absences?|rota|roster|shifts?|on[- ]?call|calendar|course|training|travel|trip|minutes)\b/i;
 export function secret({ c, l, P, ix, codes, only, random = Math.random }) {
   const by = new Map();
   if (codes) for (const [k, id] of Object.entries(codes)) by.set(id, k);
@@ -508,10 +509,18 @@ export function secret({ c, l, P, ix, codes, only, random = Math.random }) {
   if (only) list = only.map((k) => P.items.find((i) => i.key === k)).filter(Boolean);
   else if (list.length > MOST) {
     // the notes about the covered people, mixed with as many others, so that a match proves something
-    const theirs = new Set(P.facts.filter((f) => f.who.some((id) => l.order.includes(id))).map((f) => f.item)),
-      a = list.filter((i) => theirs.has(i.key)).slice(0, 60),
-      rest = list.filter((i) => !theirs.has(i.key)).slice(0, MOST - a.length);
-    list = [...a, ...rest];
+    // an item that says something about a person comes before one that is only assigned to them, and everybody gets a turn
+    const queues = l.order.map((id) => {
+        const f = P.facts.filter((x) => x.who.includes(id));
+        return [...new Set([...f.filter((x) => x.field === 'text'), ...f.filter((x) => x.field === 'comment'), ...f].map((x) => x.item))];
+      }),
+      theirs = new Set(queues.flat()),
+      first = new Set();
+    for (let k = 0; first.size < 60 && queues.some((q) => q.length > k); k++) for (const q of queues) if (q[k] && first.size < 60) first.add(q[k]);
+    const a = list.filter((i) => first.has(i.key)),
+      others = list.filter((i) => !theirs.has(i.key)),
+      plans = others.filter((i) => PLAN.test(i.summary)).slice(0, 15);
+    list = [...a, ...new Set([...plans, ...others])].slice(0, MOST);
   }
   if (!only) list = list.map((x) => [random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   const notes = list.map((i) => ({ id: i.key, text: hide(i.body, findNames(i.body, ix), one).slice(0, 1500) }));

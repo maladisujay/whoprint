@@ -27,4 +27,10 @@ const service = makeService({ store, now: () => new Date(), me: 'you', jira });
 globalThis.__service = service;
 const q = new URLSearchParams(location.search);
 if (q.get('dark')) document.documentElement.dataset.colorMode = 'dark';
-createRoot(document.getElementById('root')).render(<App call={async (n, p) => (await new Promise((r) => setTimeout(r, 120)), c(await service[n](c(p || {}))))} rovo={null} issue={q.get('issue')} openIssue={() => {}} />);
+// For testing the waiting and the answer without Rovo: gives one fixed match after a moment
+const pretend = async (prompt) => {
+  const check = prompt.split(' ').pop();
+  await service.agentGet({ check });
+  setTimeout(() => service.agentSave({ check, matches: [{ about: 1, words: 'dropped the vase', note: 'none', softer: 'had an accident' }] }), 600);
+};
+createRoot(document.getElementById('root')).render(<App call={async (n, p) => (await new Promise((r) => setTimeout(r, 120)), c(await service[n](c(p || {}))))} rovo={q.get('rovo') ? pretend : null} issue={q.get('issue')} openIssue={() => {}} />);
