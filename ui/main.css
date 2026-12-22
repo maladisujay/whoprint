@@ -90,8 +90,8 @@ header .mark {
   color: var(--glass-ink);
   border: 1.5px solid var(--glass-edge);
   border-radius: 5px;
-  padding: 0 8px;
-  margin-left: 2px;
+  padding: 0 7px;
+  margin-right: 2px;
 }
 header p {
   color: var(--soft);
