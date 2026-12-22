@@ -1,6 +1,8 @@
-# Everyone Knows Who
+# Whoprint
 
 **You covered the names. Your colleagues can still work out who it was.**
+
+A date, a shift, a job only one person had: like a fingerprint, small details show who somebody is. That's their whoprint. This app finds it before your colleagues do.
 
 A Jira app for anyone who shares texts about people inside a company: complaint write-ups, survey comments, incident reviews, replies to customers, interview quotes. One button gives two answers before you share:
 

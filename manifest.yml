@@ -8,17 +8,17 @@ modules:
       resource: main
       resolver:
         function: resolver
-      title: Everyone Knows Who
+      title: Whoprint
   jira:issuePanel:
     - key: item-panel
       resource: main
       resolver:
         function: resolver
-      title: Everyone Knows Who
+      title: Whoprint
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
   rovo:agent:
     - key: matcher
-      name: Everyone Knows Who
+      name: Whoprint
       description: Checks a text about people before it's shared. Finds the words that
         still give a covered person away. When it compares a check with work items, it sees codes instead of names.
       prompt: |

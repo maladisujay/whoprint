@@ -1,6 +1,6 @@
 # Privacy
 
-Everyone Knows Who is a Jira app built on Atlassian Forge. It has no server of its own and sends nothing outside Atlassian.
+Whoprint is a Jira app built on Atlassian Forge. It has no server of its own and sends nothing outside Atlassian.
 
 **What it reads.** Work items you can open yourself (titles, descriptions, people, dates and comments), and the names of the people on your Jira site. It reads as you, so it never sees more than you do. It never changes anything in Jira.
 

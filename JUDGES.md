@@ -4,7 +4,7 @@ Everything in part 1 works without Rovo and without preparing anything.
 
 **1. The sample company**
 
-1. In Jira, open **Apps > Everyone Knows Who**. A complaint write-up is already there, with three covered names.
+1. In Jira, open **Apps > Whoprint**. A complaint write-up is already there, with three covered names.
 2. Press **Check before I share**. Two of the three bars turn to glass.
 3. Look at the line. It runs from "back that morning after two weeks away" to the leave note in HR-14 that gives Yuki Tanabe away.
 4. Press **Take these words out**. The bar is black again.
@@ -32,6 +32,6 @@ If Jira asks whether the app may read for you, press **Allow access**.
 
 1. On any result, press **See what Rovo gets**. Every name is a code.
 2. Press **Ask Rovo** (or **Run it live with Rovo** on a sample) and confirm in its chat. The page shows the answer by itself.
-3. In Rovo's chat, choose the agent **Everyone Knows Who** and write: "Check this text before I post it:" and any text with a colleague's name in it.
+3. In Rovo's chat, choose the agent **Whoprint** and write: "Check this text before I post it:" and any text with a colleague's name in it.
 
 **In a work item:** open the app's panel from the item's Apps button. The work item is already filled in as the place the text is going.

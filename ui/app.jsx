@@ -622,7 +622,7 @@ export function App({ call, rovo, issue, openIssue, titled }) {
       <header>
         {/* Jira already shows the name above the page */}
         <h1 className={titled ? 'sr' : undefined}>
-          Everyone Knows <span className="mark">Who</span>
+          <span className="mark">Who</span>print
         </h1>
         <p>You covered the names. This shows who can still be worked out, and who will read it.</p>
       </header>

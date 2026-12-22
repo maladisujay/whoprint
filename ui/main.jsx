@@ -14,7 +14,7 @@ let turn = 0;
 async function askRovo(prompt) {
   const mine = ++turn,
     wide = window.innerWidth,
-    open = () => rovo.open({ type: 'forge', agentName: 'Everyone Knows Who', agentKey: 'matcher', prompt });
+    open = () => rovo.open({ type: 'forge', agentName: 'Whoprint', agentKey: 'matcher', prompt });
   await open();
   for (let i = 0; i < 16; i++) {
     await new Promise((r) => setTimeout(r, 500));
