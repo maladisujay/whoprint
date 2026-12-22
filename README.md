@@ -17,12 +17,12 @@ Change the words, or pick a smaller audience, and it checks again.
 
 ## How it works
 
-1. **Plain code covers the names**: full, first and last names, initials, nicknames, accents, email addresses, two people called Sam, and names that are also words.
+1. **Plain code covers the names**: full, first and last names, initials, nicknames, accents, email addresses, user names, names in Japanese or Korean, two people called Sam, and names that are also words.
 2. **Plain code looks for clues** in the work items you can open: leave that ended the day before, the shift that week, who a task is assigned to, rare words. It also counts who else fits. Five or more people, and the bar stays closed.
 3. **Rovo looks for the looser matches**, the same thing said in other words. It gets a code such as P84 in place of every name, so it can't know who is who. It only says which passages describe the same event.
 4. **Code checks the AI.** Both quotes have to be real, and the code in the source has to be the person you covered. Everything else is thrown out.
 
-When nobody knows who wrote a comment, the app shows only that its words fit one person. Never who, and never where that stands. It has no "who wrote this?" question, and never shows a name you didn't cover yourself.
+When nobody knows who wrote a comment, the app shows only that its words fit one person. Never who, and never where that stands. It never shows a name you didn't cover yourself.
 
 **Other agents can use it too.** The action `check-text` tells any agent, before it posts a text about people, how many could still be worked out and which of its own words give them away. It never returns a name or a source.
 
@@ -34,6 +34,8 @@ With an AI that sees only codes, the app found all 40 clues in four invented wor
 
 - It never calls a text safe. It says "Not worked out from the 214 items checked".
 - It doesn't read Confluence, chats or attachments.
+- One round of new words is often not enough. In our test, the AI still found 17 of 30 people after the first round, and 2 of 30 after the second. So ask it again after a change. The app tells you when the AI hasn't seen your new words yet.
+- Somebody could cover a guess ("Ana wrote: ...") and see whether the words fit Ana. The app reads only what that person can already open in Jira, but it does make the search quicker. That's why it never offers a name by itself, and shows no source for anonymous comments.
 - It can't stop anybody from posting in Jira's own comment box.
 
 ## Built with

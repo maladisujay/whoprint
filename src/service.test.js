@@ -355,3 +355,12 @@ test('Rovo gets the item that says something about a person, even behind a hundr
   assert.equal(g.notes.length, 100);
   assert.ok(g.notes.some((n) => n.id === 'AID-1'));
 });
+test('a clue never takes the name with it, and what is left is a whole sentence', async () => {
+  const { s } = setup({ items: [note('A-1', 'Leave in September', 'Yuki Tanabe: 7 to 18 September.')] });
+  let v = await s.check({ text: 'On 14 September Yuki Tanabe was away, so nobody approved the order.' });
+  const w = v.result.people[0].words;
+  assert.deepEqual(w.map((x) => x.text), ['was away', '14 September']);
+  for (const x of w.map((y) => y.softer).sort((a, b) => b.start - a.start)) v.text = v.text.slice(0, x.start) + x.put + v.text.slice(x.end);
+  assert.equal(v.text, 'In September Yuki Tanabe wasn’t available, so nobody approved the order.');
+  assert.deepEqual(open(await s.check({ text: v.text })), []);
+});

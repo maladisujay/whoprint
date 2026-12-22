@@ -18,10 +18,18 @@ Run it yourself: `npm test`, `npm run numbers` and `npm run walk` (the last one 
 
 **A bigger site.** We put all four workplaces into one: 113 people, 197 work items. Rovo gets at most 100 of them. We tried 20 of the 40 texts, and only people whose full name is unique, because for others the app asks who is meant. Found: 16 of 17. False alarms: 0 of 21.
 
-SOFTER_LINE
+**After the fix.** Does the clue really go away? For three of the workplaces (30 people with a clue) we took every suggestion the app made, then let a fresh AI compare again.
+
+| | Plain code still finds | The AI still finds |
+| --- | --- | --- |
+| Before | 6 | 30 |
+| After one round of suggestions | 0 | 17 |
+| After two rounds | 0 | 2 |
+
+So one round isn't enough, because a story often gives somebody away in more than one place. That's why the app says so when the AI hasn't seen your new words, and lists every trace it found instead of only the clearest one. The answers are in `run/*-again`, `run/*-round-1` and `run/*-round-2`.
 
 **The honest limits**
 
-- The AI in these tests was Claude Sonnet, given exactly what the app gives Rovo. ROVO_LINE
+- The AI in these tests was Claude Sonnet, given exactly what the app gives Rovo. Rovo itself was only tried by hand, three times, on December 22, 2026. On the incident sample it found the certificate and the photos. On a Jira site with about 48,000 demo work items we planted two clues for a text of our own. The first time, it missed one, because the app hadn't given it that work item. We changed how the app picks the 100 items, and then it found both, among them "knew how to bandage a cut" for a first-aid course. In two of the three tries it also pointed at a wrong person, and the code threw that out. Three tries aren't a measurement.
 - The workplaces are invented and were written by an AI. Real work items are messier.
 - "Not worked out" only covers the work items that were read. It says nothing about gossip, chats, Confluence or attachments.

@@ -9,7 +9,7 @@
     "test": "node --test src/*.test.js",
     "walk": "npm run -s look && for m in light dark phone; do node dev/walk.mjs dev/out/pictures $m & done; wait",
     "look": "esbuild dev/main.jsx --bundle --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --outfile=dev/out/main.js --log-level=warning",
-    "numbers": "for f in hospital software hotel school; do node --no-warnings dev/payloads.mjs score evidence/companies/$f.json evidence/run/$f; done; node --no-warnings dev/payloads.mjs score evidence/companies/together.json evidence/run/together answered; node --no-warnings evidence/asking.mjs"
+    "numbers": "for f in hospital software hotel school; do node --no-warnings dev/payloads.mjs score evidence/companies/$f.json evidence/run/$f; done; for r in again round-1 round-2; do echo; echo $r; for f in software hotel school; do node --no-warnings dev/payloads.mjs score evidence/companies/$f.json evidence/run/$f-$r; done; done; echo; node --no-warnings dev/payloads.mjs score evidence/companies/together.json evidence/run/together answered; node --no-warnings evidence/asking.mjs"
   },
   "dependencies": {
     "@forge/api": "^8.6.1",

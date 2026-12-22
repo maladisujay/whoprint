@@ -307,8 +307,14 @@ function clueWords(best, h) {
     for (const [a, b] of h.own) {
       const m = re.exec(h.text.slice(a, b));
       if (m) {
-        const s = a + m.index;
-        out.push({ start: s, end: s + m[0].trimEnd().length });
+        // "On 23 December Mitch Davis was away": only "was away", because the name is covered anyway
+        const key = /\b(leave|holiday|vacation|away|off|sick|break|trip|back|return\w*|first)\b/i;
+        let s = a + m.index,
+          e = s + m[0].trimEnd().length;
+        for (const n of h.mine) if (n.start < e && s < n.end) key.test(h.text.slice(n.end, e)) ? (s = n.end) : (e = n.start);
+        while (s < e && /[\s,;:]/.test(h.text[s])) s++;
+        while (e > s && /[\s,;:]/.test(h.text[e - 1])) e--;
+        if (e > s) out.push({ start: s, end: e });
         break;
       }
     }

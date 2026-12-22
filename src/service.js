@@ -153,6 +153,8 @@ export function makeService({ store, jira, now, me, random = Math.random }) {
       if (mon && /^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)/.test(mon)) return edit(c.text, w.start, w.end, mon, { before: /on $/i.exec(c.text.slice(0, w.start))?.[0], becomes: /On $/.test(c.text.slice(0, w.start)) ? 'In ' : 'in ' });
       return null;
     }
+    const gone = kind === 'away' && /^(was|were|is|has been|had been) (away|off|sick|ill|on (sick |annual |parental )?(leave|holiday|vacation|a break|a trip))( (that|this) (day|week|morning|afternoon))?$/i.exec(t);
+    if (gone) return edit(c.text, w.start, w.end, /^were/i.test(t) ? 'weren’t available' : 'wasn’t available');
     if (kind === 'back' || kind === 'away') return edit(c.text, w.start, w.end, '');
     return null;
   };

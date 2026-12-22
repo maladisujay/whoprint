@@ -20,7 +20,7 @@ modules:
     - key: matcher
       name: Everyone Knows Who
       description: Checks a text about people before it's shared. Finds the words that
-        still give a covered person away. It only ever sees codes, never a name.
+        still give a covered person away. When it compares a check with work items, it sees codes instead of names.
       prompt: |
         You help people share texts about colleagues without giving away who is meant. You have two jobs. Do only the one you're asked for.
 

@@ -630,8 +630,9 @@ export function App({ call, rovo, issue, openIssue, titled }) {
         <button type="button" className={`tab own${doc?.mine || (doc && !doc.sample) ? ' on' : ''}`} onClick={blank}>
           Check my own text
         </button>
-        <span className="lead">or try a sample:</span>
-        {(home?.samples || []).map((s) => (
+        {/* in a work item there's a real text to check, so the samples stay on the main page */}
+        {!issue && <span className="lead">or try a sample:</span>}
+        {(issue ? [] : home?.samples || []).map((s) => (
           <button key={s.id} type="button" className={`tab${doc?.sample === s.id ? ' on' : ''}`} aria-pressed={doc?.sample === s.id} onClick={() => load(s.id)}>
             {s.name}
           </button>
