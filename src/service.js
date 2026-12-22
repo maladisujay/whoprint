@@ -275,11 +275,11 @@ export function makeService({ store, jira, now, me, random = Math.random }) {
       const place = p.sample ? p.place : p.place ? String(p.place).trim().toUpperCase().replace(/^.*\/(BROWSE\/)?([A-Z][A-Z0-9_]+-\d+).*$/, '$2') : null;
       need(p.sample || !place || /^[A-Z][A-Z0-9_]+-\d+$/.test(place), 'Write the key of a work item, such as HR-31.');
       const c = { id: old?.id || uid() + uid().slice(0, 4), rev: old?.rev || 0, title: clean(p.title).slice(0, 200), text, sample: p.sample || null, writers: !!p.writers, place, reply: !!p.reply, extra: extras(p.extra), open: (p.open || []).filter((x) => typeof x === 'string').slice(0, 50), pick: Object.fromEntries(Object.entries(p.pick || {}).filter(([, v]) => typeof v === 'string').slice(0, 30)), ai: old?.ai || null };
-      // the AI's answers for a sample were saved from a real run, so a sample also works where Rovo is off
+      // what Rovo answered for a sample was saved from a real run, so a sample also works where Rovo is off
       if (c.sample && !c.ai) {
         const s = sampleOf(c.sample),
           l = look(text, made.people, { extra: [] });
-        if (s.saved) c.ai = { state: 'saved', kept: s.saved.map((m) => ({ who: l.order[m.about - 1] && made.people.find((x) => m.source.includes(x.name) && l.order.includes(x.id))?.id, words: m.words, item: m.item, source: m.source, softer: m.softer, fits: peopleIn(m.source), by: 'saved' })).filter((m) => m.who), thrown: [], text: s.text };
+        if (s.saved) c.ai = { state: 'saved', kept: s.saved.map((m) => ({ who: l.order[m.about - 1] && made.people.find((x) => m.source.includes(x.name) && l.order.includes(x.id))?.id, words: m.words, item: m.item, source: m.source, softer: m.softer || '', fits: peopleIn(m.source), by: 'saved' })).filter((m) => m.who), thrown: [], text: s.text };
       }
       const { res } = await run(c, p.before && old?.last);
       // Rovo may have answered while this check was running

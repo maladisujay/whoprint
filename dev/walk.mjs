@@ -97,7 +97,7 @@ try {
   await sleep(700);
   ok('smaller audience', (await text()).includes('2 people can open it') && (await text()).includes('None of the people it’s about can open it'));
   await shot('4-nobody');
-  for (const [name, want] of [['Survey comments', 'One comment gives its writer away'], ['Incident review', '2 of 2 people can be worked out'], ['Reply to a customer', 'The customer can read this'], ['Research quotes', 'can be worked out']]) {
+  for (const [name, want] of [['Survey comments', 'One comment gives its writer away'], ['Incident review', '2 of 2 people can be worked out'], ['Reply to a customer', 'The customer can read this'], ['Research quotes', '2 of 3 people can be worked out']]) {
     await click(name, 500);
     await click('Check before I share', 900);
     ok(name, (await text()).includes(want), (await text()).slice(200, 900));

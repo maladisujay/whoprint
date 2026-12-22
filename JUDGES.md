@@ -18,7 +18,7 @@ Then try the other samples. It's the same check each time:
 | Survey comments | Nobody knows who wrote them. The app says that one comment fits one person, but never who, and never where that stands. It also marks "two of the four people" |
 | Incident review | One name fits two people. The other person is blacked out |
 | Reply to a customer | A sentence that repeats an internal note |
-| Research quotes | A quote the plain code misses, and the AI finds |
+| Research quotes | Two quotes the plain code misses, and Rovo finds. Its answer is saved with the sample, so you see it without Rovo |
 
 **2. Your own text**
 

@@ -67,12 +67,16 @@ Nobody was hurt, but both were shaken and took a break. We have painted the new 
     places: [{ ...COMPANY, label: 'OPS-83, open to everyone' }, { id: 'wh', label: 'Only the Warehouse team', open: team('Warehouse') }, HR],
     softer: [
       { find: 'was driving slowly', put: 'reacted quickly' },
+      { find: 'On the morning of Tuesday 3 November, the forklift', put: 'In November, a vehicle' },
       { find: 'to take photos of a damaged crate for a customer', put: 'for a short visit' },
       { find: 'photos of a damaged crate for a customer', put: 'a look at something' },
       { find: 'Tuesday 3 November', put: 'a day in November', before: 'On the morning of ', becomes: 'On ' },
     ],
-    // what the AI found when we ran this sample, saved so that it works without Rovo
-    saved: [{ about: 1, words: 'the forklift had to brake hard at Dock B', item: 'WH-12', source: 'Bogdan Ionescu and Amara Okonkwo hold current certificates', softer: 'something heavy had to stop suddenly at Dock B' }],
+    // the words and sources Rovo returned for this sample in two runs on December 22, 2026, saved so that it works without Rovo. The softer words are ours.
+    saved: [
+      { about: 1, words: 'was driving slowly', item: 'WH-12', source: 'Bogdan Ionescu and Amara Okonkwo hold current certificates' },
+      { about: 1, words: 'On the morning of Tuesday 3 November, the forklift', item: 'WH-12', source: 'Bogdan Ionescu and Amara Okonkwo hold current certificates' },
+    ],
   },
   {
     id: 'reply',
@@ -107,6 +111,10 @@ We will come back to you by Friday.`,
       { find: 'owner of Brindle and Moss at their shop', put: 'owner of a shop' },
       { find: 'I worked at the docks before I moved to a desk', put: 'I know the warehouse well' },
     ],
-    saved: [{ about: 2, words: 'I worked at the docks before I moved to a desk', item: 'HR-9', source: 'Oleksandr Bondar, until now a warehouse associate, works as a software engineer', softer: 'I know the warehouse well' }],
+    // the words and sources Rovo returned for this sample on December 22, 2026. The softer words are ours.
+    saved: [
+      { about: 1, words: 'met the owner of Brindle and Moss at their shop in the summer', item: 'SUP-420', source: 'Nikos Papadakis spent 19 August at Brindle and Moss.' },
+      { about: 2, words: 'worked at the docks before I moved to a desk', item: 'HR-9', source: 'From 1 July, Oleksandr Bondar, until now a warehouse associate, works as a software engineer.' },
+    ],
   },
 ];

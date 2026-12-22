@@ -218,10 +218,10 @@ const WHY = {
   words: 'They share rare words.',
 };
 
-function Clue({ c, first, second, text, change, busy, openIssue, sample }) {
+function Clue({ c, first, same, second, text, change, busy, openIssue, sample }) {
   return (
-    <div className="cluebox">
-      <blockquote>
+    <div className={`cluebox${same ? ' same' : ''}`}>
+      {same ? null : <blockquote>
         <p className="src">
           {sample ? (
             <span className="key">{c.item.key}</span>
@@ -235,11 +235,11 @@ function Clue({ c, first, second, text, change, busy, openIssue, sample }) {
         <p>
           “<Quote parts={c.quote} />”
         </p>
-      </blockquote>
-      <p className="why">
+      </blockquote>}
+      {same ? null : <p className="why">
         {c.by === 'code' ? WHY[c.kind] : 'The same thing, in other words.'} {c.crossed > 0 && `${c.crossed === 1 ? 'Somebody else' : `${c.crossed} others`} would fit too, but had leave that day. `}
-        <span className="by">{c.by === 'code' ? 'Found by plain code' : c.by === 'saved' ? 'Found by the AI, saved with this sample' : 'Found by Rovo, checked by code'}</span>
-      </p>
+        <span className="by">{c.by === 'code' ? 'Found by plain code' : c.by === 'saved' ? 'Found by Rovo, saved with this sample' : 'Found by Rovo, checked by code'}</span>
+      </p>}
       {first && <h4>Change the words, and the bar can close</h4>}
       {c.words.map((w) => (
         <Fix key={w.start + w.text} w={w} text={text} onChange={change} busy={busy} second={second} />
@@ -260,8 +260,8 @@ function Person({ p, text, on, pick, change, busy, openIssue, sample }) {
       </h3>
       {on && (
         <>
-          {[p, ...p.more].map((c, i) => (
-            <Clue key={i} c={c} first={i === 0} second={all.length > 1} text={text} change={change} busy={busy} openIssue={openIssue} sample={sample} />
+          {[p, ...p.more].map((c, i, all) => (
+            <Clue key={i} c={c} first={i === 0} same={i > 0 && c.item.key === all[i - 1].item.key && JSON.stringify(c.quote) === JSON.stringify(all[i - 1].quote)} second={all.length > 1} text={text} change={change} busy={busy} openIssue={openIssue} sample={sample} />
           ))}
           {all.length > 1 && (
             <div className="all">
@@ -310,7 +310,7 @@ function Readers({ r, doc, setPlace, busy, change }) {
           ))}
         </>
       )}
-      {r?.customers && doc.names > 0 && <p>{many(doc.names, 'name is', 'names are')} covered. Leave them out of the reply, too.</p>}
+      {r?.customers && doc.names > 0 && <p>{many(doc.names, 'name is', 'names are')} covered. Leave names out of the reply, too.</p>}
       {doc.places ? (
         <label className="pickplace">
           Where it’s going
@@ -646,7 +646,9 @@ export function App({ call, rovo, issue, openIssue, titled }) {
       <p className="sr" role="status" aria-live="polite">
         {busy ? 'Checking' : said}
       </p>
-      {!doc ? null : writing ? (
+      {!doc ? (
+        !oops && <p className="quiet">Opening…</p>
+      ) : writing ? (
         <form
           className="write"
           onSubmit={(e) => {

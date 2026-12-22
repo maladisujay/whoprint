@@ -48,12 +48,14 @@ class Safe extends React.Component {
 function Start() {
   const [ready, setReady] = useState(null);
   useEffect(() => {
-    Promise.all([view.getContext(), rovo.isEnabled().catch(() => false)]).then(
-      ([c, on]) => setReady({ issue: c.extension?.issue?.key || null, on }),
-      () => setReady({ issue: null, on: false }),
+    // the page doesn't wait for the answer about Rovo
+    view.getContext().then(
+      (c) => setReady((r) => ({ ...r, issue: c.extension?.issue?.key || null })),
+      () => setReady((r) => ({ ...r, issue: null })),
     );
+    rovo.isEnabled().then((on) => setReady((r) => ({ ...r, on })), () => {});
   }, []);
-  if (!ready) return null;
+  if (ready?.issue === undefined) return null;
   return <App titled call={call} rovo={ready.on ? askRovo : null} issue={ready.issue} openIssue={(key) => router.open(`/browse/${encodeURIComponent(key)}`)} />;
 }
 view.theme.enable();
