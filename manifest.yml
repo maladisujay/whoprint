@@ -1,0 +1,21 @@
+app:
+  id: ari:cloud:ecosystem::app/FILLED-IN-BY-FORGE-REGISTER
+  runtime:
+    name: nodejs24.x
+modules:
+  jira:globalPage:
+    - key: main-page
+      resource: main
+      resolver:
+        function: resolver
+      title: Everyone Knows Who
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: static/main
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
