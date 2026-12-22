@@ -1,0 +1,6 @@
+[{"about":1,"words":"stood up in Portugal and explained to a room of strangers","note":"QF-109","source":"P16 attends the Lisbon testing conference 7-9 October and gives a short talk","softer":"took the trouble to share what we had learned"},
+{"about":1,"words":"how we stopped our tests failing at random","note":"QF-109","source":"P16 attends the Lisbon testing conference 7-9 October and gives a short talk on taming flaky tests","softer":"how we solved a stubborn problem"},
+{"about":1,"words":"then came home and taught the rest of us","note":"QF-109","source":"P16 attends the Lisbon testing conference","softer":"and also taught the rest of us"},
+{"about":2,"words":"Those ancient overnight invoicing scripts that everyone was afraid to touch","note":"QF-105","source":"P39 to move the overnight invoicing scripts off the old box","softer":"Some old things that everyone was wary of"},
+{"about":2,"words":"now run somewhere sensible","note":"QF-105","source":"P39 to move the overnight invoicing scripts off the old box and onto the managed scheduler","softer":"are now in much better shape"},
+{"about":2,"words":"not a single bill went out twice","note":"QF-105","source":"Retire the legacy billing cron jobs\nAssignee: P39","softer":"nothing went wrong along the way"}]

@@ -11,12 +11,16 @@ const need = (c, m) => {
   if (!c) throw new Oops(m);
 };
 export const LONGEST = 20000;
+const LONG = `That’s longer than ${LONGEST.toLocaleString('en')} characters. Check it in parts.`;
 const uid = () => Math.random().toString(36).slice(2, 10);
 const TELL = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
 // Pasted HTML becomes plain text. Nothing the author pastes is ever shown as HTML.
 export function clean(text) {
   let t = String(text ?? '');
+  if (t.length > 40 * LONGEST) throw new Oops(LONG);
+  // rows of spaces from a table or a web page
+  t = t.replace(/[ \t]{3,}/g, '  ');
   if (/<\/?(p|div|br|span|b|i|strong|em|a|ul|ol|li|table|h\d|html|body|script|style)\b[^>]*>/i.test(t))
     t = t
       .replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, ' ')
@@ -109,13 +113,28 @@ export function makeService({ store, jira, now, me, random = Math.random }) {
   function source(quote, whoId, ix) {
     const out = [];
     let i = 0;
-    for (const s of findNames(quote, ix)) {
+    const known = findNames(quote, ix),
+      // somebody Jira doesn't know, such as a customer
+      all = [...known, ...maybeNames(quote, known).map((m) => ({ start: m.start, end: m.end, ids: [] }))].sort((a, b) => a.start - b.start);
+    for (const s of all) {
       if (s.start > i) out.push({ t: quote.slice(i, s.start) });
       out.push(s.ids.includes(whoId) ? { t: quote.slice(s.start, s.end), me: true } : { hidden: true });
       i = s.end;
     }
     if (i < quote.length) out.push({ t: quote.slice(i) });
-    return out;
+    // shortened only now, because half a name is still a name
+    let left = 260;
+    const short = [];
+    for (const p of out) {
+      if (left <= 0) {
+        short.push({ t: '…' });
+        break;
+      }
+      short.push(p.t && !p.me && p.t.length > left ? { ...p, t: p.t.slice(0, left) + '…' } : p);
+      if (p.t && !p.me && p.t.length > left) break;
+      left -= p.t?.length ?? 4;
+    }
+    return short;
   }
 
   const softer = (c, w, kind) => {
@@ -138,7 +157,7 @@ export function makeService({ store, jira, now, me, random = Math.random }) {
     return null;
   };
 
-  async function run(c, before) {
+  async function read(c) {
     const real = !c.sample,
       people = real ? await staff() : made.people,
       got = await gather(c, people),
@@ -151,7 +170,11 @@ export function makeService({ store, jira, now, me, random = Math.random }) {
     const P = prepare(got.items, l.all, { near: day, nameOf }),
       ix = nameIndex(l.all),
       shown = (key) => got.items.find((i) => i.key === key);
-    const res = { mode: c.writers ? 'writers' : 'covered', looked: { count: P.items.length, more: !!got.more, total: got.total ?? null, keys: P.items.slice(0, 400).map((i) => i.key) }, small: smallGroups(c.text).map((s) => ({ ...s, softer: softer(c, s, 'small') })), staff: real ? (people ? 'jira' : 'items') : 'sample' };
+    return { real, people, got, l, nameOf, P, ix, shown };
+  }
+  async function run(c, before, already) {
+    const { real, people, got, l, nameOf, P, ix, shown } = already || (await read(c));
+    const res = { mode: c.writers ? 'writers' : 'covered', looked: { count: P.items.length, more: !!got.more, total: got.total ?? null, keys: c.writers ? null : P.items.slice(0, 400).map((i) => i.key) }, small: smallGroups(c.text).map((s) => ({ ...s, softer: softer(c, s, 'small') })), staff: real ? (people ? 'jira' : 'items') : 'sample' };
     if (c.writers) {
       // Nobody knows who wrote these, and that stays so: the page gets a number and the words, never a name and never the source.
       res.comments = comments(c.text).map((m, i) => {
@@ -184,7 +207,7 @@ export function makeService({ store, jira, now, me, random = Math.random }) {
             const it = shown(x.item),
               words = x.words.filter((w) => !taken.some((t) => w.start < t.end && t.start < w.end));
             taken.push(...words);
-            return { fits: x.fits, by: x.by, kind: x.kind, field: x.field, crossed: x.crossed || 0, words: words.map((w) => ({ start: w.start, end: w.end, text: w.text, date: w.date, softer: softer(c, w, w.date ? 'date' : x.kind) })), item: { key: it.key, title: source(it.summary, id, ix), type: it.type }, quote: source(x.quote.length > 260 ? x.quote.slice(0, 257) + '…' : x.quote, id, ix) };
+            return { fits: x.fits, by: x.by, kind: x.kind, field: x.field, crossed: x.crossed || 0, words: words.map((w) => ({ start: w.start, end: w.end, text: w.text, date: w.date, softer: softer(c, w, w.date ? 'date' : x.kind) })), item: { key: it.key, title: source(it.summary, id, ix), type: it.type }, quote: source(x.quote, id, ix) };
           };
         const [first, ...rest] = all.map(put).filter((x) => x.words.length);
         return { ...base, open: true, ...first, more: rest };
@@ -195,7 +218,7 @@ export function makeService({ store, jira, now, me, random = Math.random }) {
     res.readers = await readersOf(c, l, got);
     // a closed bar means little when the AI has only seen the words from before
     res.ai = { state: c.ai?.state || 'none', stale: ['done', 'saved'].includes(c.ai?.state) && c.ai.text !== c.text };
-    return { res, P, l, got, ix, nameOf };
+    return { res, P, l, got, ix, nameOf, all: { real, people, got, l, nameOf, P, ix, shown } };
   }
 
   async function readersOf(c, l, got) {
@@ -211,7 +234,7 @@ export function makeService({ store, jira, now, me, random = Math.random }) {
     const key = c.place;
     const item = await jira.issue(key);
     if (!item) return { place: key, problem: `There’s no work item ${key} that you can open.` };
-    const out = { place: key, label: `${key} ${item.summary}`, desk: item.desk, customers: !!(item.desk && c.reply) };
+    const out = { place: key, label: key, desk: item.desk, customers: !!(item.desk && c.reply) };
     const r = await jira.readers(key, ids.filter((id) => !/^x\d/.test(id)));
     if (!r) out.unknown = true;
     else ((out.count = r.count), (out.most = r.most), (out.among = c.writers ? null : r.among.map((id) => ids.indexOf(id) + 1)));
@@ -237,14 +260,14 @@ export function makeService({ store, jira, now, me, random = Math.random }) {
     async names({ text, extra, open, pick }) {
       text = clean(text);
       need(text, 'Paste or write something first.');
-      need(text.length <= LONGEST, `That’s longer than ${LONGEST.toLocaleString('en')} characters. Check it in parts.`);
+      need(text.length <= LONGEST, LONG);
       const people = (await staff()) || (await jira.items({})).people;
       return { text, spans: forPage(text, look(text, people, { extra: extras(extra), open: open || [], pick: pick || {} })), people: people.length };
     },
     async check(p) {
       const text = clean(p.text);
       need(text, 'Paste or write something first.');
-      need(text.length <= LONGEST, `That’s longer than ${LONGEST.toLocaleString('en')} characters. Check it in parts.`);
+      need(text.length <= LONGEST, LONG);
       const old = p.id ? await store.get(PRE + p.id) : null;
       if (p.sample) sampleOf(p.sample);
       const place = p.sample ? p.place : p.place ? String(p.place).trim().toUpperCase().replace(/^.*\/(BROWSE\/)?([A-Z][A-Z0-9_]+-\d+).*$/, '$2') : null;
@@ -257,6 +280,10 @@ export function makeService({ store, jira, now, me, random = Math.random }) {
         if (s.saved) c.ai = { state: 'saved', kept: s.saved.map((m) => ({ who: l.order[m.about - 1] && made.people.find((x) => m.source.includes(x.name) && l.order.includes(x.id))?.id, words: m.words, item: m.item, source: m.source, softer: m.softer, fits: peopleIn(m.source), by: 'saved' })).filter((m) => m.who), thrown: [], text: s.text };
       }
       const { res } = await run(c, p.before && old?.last);
+      // Rovo may have answered while this check was running
+      const late = old && (await store.get(PRE + c.id));
+      need(!old || late, 'Your checks were deleted, so this one wasn’t kept.');
+      if (late && late.rev !== old.rev && late.ai) c.ai = late.ai;
       c.last = res.people ? { people: res.people.map((x) => ({ id: x.id, open: x.open })) } : null;
       await save(c);
       return view(c, res);
@@ -329,7 +356,8 @@ export function makeService({ store, jira, now, me, random = Math.random }) {
       const { l, P, ix, nameOf } = await run(c),
         out = secret({ c, l, P, ix, codes: c.ai.codes, only: c.ai.picked }),
         covered = Object.fromEntries(c.ai.order.map((id, i) => [i + 1, id])),
-        r = checkMatches(list, { draft: out.draft, notes: new Map(out.notes.map((n) => [n.id, n.text])), codes: c.ai.codes, covered });
+        tried = Object.fromEntries(Object.entries(c.ai.tried || {}).map(([k, v]) => [k, new Set(v)])),
+        r = checkMatches(list, { tried, draft: out.draft, notes: new Map(out.notes.map((n) => [n.id, n.text])), codes: c.ai.codes, covered });
       const back = (t) => t.replace(/\bP\d{2,4}\b/g, (x) => nameOf(c.ai.codes[x]) || x);
       const kept = [],
         hints = [];
@@ -344,7 +372,9 @@ export function makeService({ store, jira, now, me, random = Math.random }) {
           }
           m.words = part;
         } else m.words = said;
-        const soft = /\[NAME|\bP\d{2,4}\b|\[SOMEONE/.test(m.softer) ? '' : clean(m.softer).slice(0, 160);
+        // new words from an AI are only offered when they hold no name and no address
+        const nice = clean(m.softer).slice(0, 160),
+          soft = /\[NAME|\bP\d{2,4}\b|\[SOMEONE|https?:|www\.|\p{L}\.\p{L}{2,}|@/u.test(nice) || findNames(nice, ix).length || maybeNames(nice, []).length ? '' : nice;
         if (!m.note) {
           if (!hints.some((x) => x.who === m.who)) hints.push({ who: m.who, words: m.words, softer: soft });
           continue;
@@ -352,9 +382,10 @@ export function makeService({ store, jira, now, me, random = Math.random }) {
         const x = { who: m.who, words: m.words, item: m.note, source: back(out.notes.find((n) => n.id === m.note).text.slice(m.src.start, m.src.end)), softer: soft, fits: m.fits, by: 'rovo' };
         if (kept.filter((y) => y.who === x.who).length < 6 && !kept.some((y) => y.who === x.who && y.words === x.words)) kept.push(x);
       }
-      c.ai = { ...c.ai, state: 'done', at: now().toISOString(), kept, hints, thrown: r.thrown };
+      c.ai = { ...c.ai, state: 'done', at: now().toISOString(), kept, hints, thrown: r.thrown, tried: Object.fromEntries(Object.entries(tried).map(([k, v]) => [k, [...v]])) };
       await save(c);
-      return { saved: true, kept: new Set(kept.map((x) => x.who)).size, thrown_out: r.thrown.length, say: `Say: "Done. I compared the text with ${TELL(out.notes.length, 'work item', 'work items')}. The result is on the page." Say nothing about what you found.` };
+      // how many were right stays out of the answer, because that would tell the AI which code is which name
+      return { saved: true, say: `Say: "Done. I compared the text with ${TELL(out.notes.length, 'work item', 'work items')}. The result is on the page." Say nothing about what you found.` };
     },
     // Any other agent can call this before it posts a text about people. It answers with numbers and with words from the agent's own text, never with a name or a source.
     async agentText({ text, work_item, reply_to_customer }) {
@@ -363,18 +394,24 @@ export function makeService({ store, jira, now, me, random = Math.random }) {
       need(t.length <= LONGEST, 'That text is too long. Send it in parts.');
       const key = String(work_item || '').trim().toUpperCase(),
         c = { id: 'none', title: '', text: t, sample: null, writers: false, place: /^[A-Z][A-Z0-9_]+-\d+$/.test(key) ? key : null, reply: reply_to_customer === true || reply_to_customer === 'true', extra: [], open: [], pick: {}, ai: null };
-      const { res } = await run(c),
+      const { res, ix, all } = await run(c),
         nobody = !res.people.length,
-        w = nobody ? (await run({ ...c, writers: true })).res.comments.filter((x) => x.fits) : [];
-      const clues = nobody ? w.map((x) => ({ words: x.words.map((y) => y.text), fits: x.fits })) : res.people.filter((p) => p.open).map((p) => ({ about: `person ${p.n} in your text`, words: p.words.map((y) => y.text), fits: p.fits }));
+        w = nobody ? (await run({ ...c, writers: true }, null, all)).res.comments.filter((x) => x.fits) : [],
+        // even the agent's own words go back without the names in them
+        bare = (s) => {
+          const known = findNames(s, ix),
+            other = maybeNames(s, known);
+          return mask(s, [...known, ...other].sort((a, b) => a.start - b.start), () => '[name]');
+        };
+      const clues = nobody ? w.map((x) => ({ words: x.words.map((y) => bare(y.text)), fits: x.fits })) : res.people.filter((p) => p.open).map((p) => ({ about: `person ${p.n} in your text`, words: p.words.map((y) => bare(y.text)), fits: p.fits }));
       const r = res.readers;
       return {
         people_named_in_your_text: res.people.length,
         can_be_worked_out_without_the_name: clues.length,
         clues,
-        small_groups: res.small.map((s) => s.text),
+        small_groups: res.small.map((s) => bare(s.text)),
         ...(r.count ? { people_who_can_open_it: r.count, of_the_people_it_is_about: r.among?.length || 0 } : {}),
-        ...(r.customers ? { customers_can_read_it: true, repeats_an_internal_note: (r.repeats || []).map((x) => x.text) } : {}),
+        ...(r.customers ? { customers_can_read_it: true, repeats_an_internal_note: (r.repeats || []).map((x) => bare(x.text)) } : {}),
         work_items_checked: res.looked.count,
         advice: clues.length || res.small.length || r.repeats?.length ? 'Before you post: take out the names, write the listed words in a more general way, and call this again. Never tell anybody who is meant.' : `Nothing was worked out from the ${TELL(res.looked.count, 'work item', 'work items')} checked. That isn’t a guarantee, so take out names that aren’t needed.`,
       };

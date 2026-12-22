@@ -3,7 +3,9 @@ const M = 'jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(
 const MON = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const W = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 const TH = '(?:st|nd|rd|th)?';
-const TO = '\\s*(?:to|until|till|through|thru|and|-|–|—)\\s*(?:and including\\s*)?';
+const TO = '\\s*(?:to|until|till|through|thru|-|–|—)\\s*(?:and including\\s*)?';
+// "3 and 24 September" are two days. Only "between 3 and 24 September" is a stretch.
+const STRETCH = [['', TO], ['between\\s+', '\\s+and\\s+']];
 const DAY = `(?:(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?,?\\s+)?`;
 const mon = (s) => MON.indexOf(s.slice(0, 3).toLowerCase());
 export const day = (y, m, d) => {
@@ -42,12 +44,31 @@ export function findDates(text, near) {
   const each = (re, f) => {
     for (const m of text.matchAll(new RegExp(re, 'giu'))) f(m);
   };
-  const range = (m, a, b) => a !== null && b !== null && put(m, { from: Math.min(a, b), to: a <= b ? b : a, kind: a <= b ? 'range' : 'day' });
-  each(`(\\d{4}-\\d\\d-\\d\\d)${TO}(\\d{4}-\\d\\d-\\d\\d)`, (m) => range(m, dayOf(m[1]), dayOf(m[2])));
-  each(`\\b${DAY}(\\d{1,2})${TH}\\s+(?:of\\s+)?(${M})\\b\\.?(?:,?\\s+(\\d{4}))?${TO}${DAY}(\\d{1,2})${TH}\\s+(?:of\\s+)?(${M})\\b\\.?(?:,?\\s+(\\d{4}))?`, (m) => range(m, at(m[1], mon(m[2]), m[3] || m[6]), at(m[4], mon(m[5]), m[6])));
-  each(`\\b${DAY}(${M})\\.?\\s+(\\d{1,2})${TH}(?:,?\\s+(\\d{4}))?${TO}${DAY}(${M})\\.?\\s+(\\d{1,2})${TH}\\b(?:,?\\s+(\\d{4}))?`, (m) => range(m, at(m[2], mon(m[1]), m[3] || m[6]), at(m[5], mon(m[4]), m[6])));
-  each(`\\b${DAY}(\\d{1,2})${TH}${TO}${DAY}(\\d{1,2})${TH}\\s+(?:of\\s+)?(${M})\\b\\.?(?:,?\\s+(\\d{4}))?`, (m) => range(m, at(m[1], mon(m[3]), m[4]), at(m[2], mon(m[3]), m[4])));
-  each(`\\b${DAY}(${M})\\.?\\s+(\\d{1,2})${TH}${TO}(\\d{1,2})${TH}\\b(?!:)(?:,?\\s+(\\d{4}))?`, (m) => range(m, at(m[2], mon(m[1]), m[4]), at(m[3], mon(m[1]), m[4])));
+  const range = (m, a, b) => a !== null && b !== null && a <= b && put(m, { from: a, to: b, kind: 'range' });
+  // from December to January: the start is in the year before, or the end in the year after
+  const across = (m, a, b, end) => {
+    if (a !== null && b !== null && a > b) {
+      const year = (n, k) => {
+        const d = new Date(n * 864e5);
+        return day(d.getUTCFullYear() + k, d.getUTCMonth(), d.getUTCDate());
+      };
+      const back = year(a, -1),
+        on = year(b, 1);
+      if (end || (back !== null && Math.abs(back - near) < Math.abs(a - near))) a = back;
+      else b = on;
+      if (a === null || b === null || b - a > 200) return;
+    }
+    range(m, a, b);
+  };
+  for (const [pre, to] of STRETCH) {
+    each(`${pre}(\\d{4}-\\d\\d-\\d\\d)${to}(\\d{4}-\\d\\d-\\d\\d)`, (m) => range(m, dayOf(m[1]), dayOf(m[2])));
+    each(`\\b${pre}${DAY}(\\d{1,2})${TH}\\s+(?:of\\s+)?(${M})\\b\\.?(?:,?\\s+(\\d{4}))?${to}${DAY}(\\d{1,2})${TH}\\s+(?:of\\s+)?(${M})\\b\\.?(?:,?\\s+(\\d{4}))?`, (m) => across(m, at(m[1], mon(m[2]), m[3] || m[6]), at(m[4], mon(m[5]), m[6]), m[6] && !m[3]));
+    each(`\\b${pre}${DAY}(${M})\\.?\\s+(\\d{1,2})${TH}(?:,?\\s+(\\d{4}))?${to}${DAY}(${M})\\.?\\s+(\\d{1,2})${TH}\\b(?:,?\\s+(\\d{4}))?`, (m) => across(m, at(m[2], mon(m[1]), m[3] || m[6]), at(m[5], mon(m[4]), m[6]), m[6] && !m[3]));
+    each(`\\b${pre}${DAY}(\\d{1,2})${TH}${to}${DAY}(\\d{1,2})${TH}\\s+(?:of\\s+)?(${M})\\b\\.?(?:,?\\s+(\\d{4}))?`, (m) => range(m, at(m[1], mon(m[3]), m[4]), at(m[2], mon(m[3]), m[4])));
+    each(`\\b${pre}${DAY}(${M})\\.?\\s+(\\d{1,2})${TH}${to}(\\d{1,2})${TH}\\b(?!:)(?:,?\\s+(\\d{4}))?`, (m) => range(m, at(m[2], mon(m[1]), m[4]), at(m[3], mon(m[1]), m[4])));
+  }
+  // the 3 in "3 and 24 September"
+  each(`\\b(\\d{1,2})${TH}(?=(?:\\s*,\\s*\\d{1,2}${TH})*\\s*(?:,\\s*and|,|and|&)\\s*\\d{1,2}${TH}\\s+(?:of\\s+)?(${M})\\b\\.?(?:,?\\s+(\\d{4}))?)`, (m) => put(m, { from: at(m[1], mon(m[2]), m[3]), to: at(m[1], mon(m[2]), m[3]), kind: 'day' }));
   const single = (m, n) => {
     if (n === null) return;
     const before = text.slice(Math.max(0, m.index - 18), m.index);

@@ -54,7 +54,7 @@ function Start() {
     );
   }, []);
   if (!ready) return null;
-  return <App call={call} rovo={ready.on ? askRovo : null} issue={ready.issue} openIssue={(key) => router.open(`/browse/${encodeURIComponent(key)}`)} />;
+  return <App titled call={call} rovo={ready.on ? askRovo : null} issue={ready.issue} openIssue={(key) => router.open(`/browse/${encodeURIComponent(key)}`)} />;
 }
 view.theme.enable();
 createRoot(document.getElementById('root')).render(

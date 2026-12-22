@@ -1,0 +1,16 @@
+[
+ {
+  "about": 1,
+  "words": "to share what we had learned how we solved a stubborn problem",
+  "note": "QF-109",
+  "source": "P63 attends the Lisbon testing conference 7-9 October and gives a short talk on taming flaky tests",
+  "softer": "to help the rest of us"
+ },
+ {
+  "about": 2,
+  "words": "Those ancient  that everyone was afraid to touch are now",
+  "note": "QF-105",
+  "source": "P81 to move the overnight invoicing scripts off the old box",
+  "softer": "Some things that needed attention are now"
+ }
+]

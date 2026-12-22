@@ -1,0 +1,3 @@
+[{"about":1,"words":"version 4.12 sent people round in circles at sign-in","note":"QF-108","source":"After release 4.12 users bounced back to the sign-in screen. P94 rolled the build back","softer":"the new release caused trouble for users"},
+{"about":1,"words":"had to pull it the same day","note":"QF-108","source":"P94 rolled the build back","softer":"had to respond quickly"},
+{"about":1,"words":"an existing session from the previous build","note":"QF-108","source":"P94 commented: Cause was a stale session cookie path","softer":"this particular situation"}]

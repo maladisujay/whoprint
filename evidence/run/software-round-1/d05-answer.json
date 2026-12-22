@@ -1,0 +1,16 @@
+[
+ {
+  "about": 1,
+  "words": "the new , and [NAME 1] had to respond quickly",
+  "note": "QF-108",
+  "source": "P70 rolled the build back and is preparing 4.12.1",
+  "softer": "something went wrong, and it needed prompt attention"
+ },
+ {
+  "about": 1,
+  "words": "the upgrade path",
+  "note": "QF-108",
+  "source": "After release 4.12 users bounced back to the sign-in screen. P70 rolled the build back",
+  "softer": "this case"
+ }
+]

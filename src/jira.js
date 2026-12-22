@@ -126,8 +126,9 @@ export function makeJira({ ask, route, now = () => Date.now(), wait = (ms) => ne
       const may = await get(route`/rest/api/3/mypermissions?permissions=USER_PICKER`);
       if (may.ok && (await may.json()).permissions?.USER_PICKER?.havePermission === false) return null;
       let all = null;
+      // Jira gives nobody for an empty search and everybody for a dot, which we compared with a search for every letter
       for (let at = 0, seen = new Set(); at < 1000; at += 100) {
-        const r = await get(route`/rest/api/3/user/viewissue/search?issueKey=${key}&query=&startAt=${at}&maxResults=100`);
+        const r = await get(route`/rest/api/3/user/viewissue/search?issueKey=${key}&query=.&startAt=${at}&maxResults=100`);
         if (!r.ok) break;
         const page = await r.json();
         page.filter((u) => u.accountType === 'atlassian' && u.active !== false).forEach((u) => seen.add(u.accountId));

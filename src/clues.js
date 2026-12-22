@@ -1,6 +1,6 @@
 // The clue finder. Plain code, no AI: it asks whether the words around a covered name point at that person in your work items, and how many others fit just as well.
 import { findNames, plain } from './names.js';
-import { findDates, dayOf, weekday } from './dates.js';
+import { findDates, day, dayOf, weekday } from './dates.js';
 
 const set = (t) => new Set(t.split(/\s+/));
 // Words that say nothing about who somebody is.
@@ -67,6 +67,8 @@ export function itemText(item, nameOf = (x) => x) {
 }
 
 const AWAY = /\b(leave|holiday|vacation|annual leave|day off|days off|time off|off sick|sick|absent|absence|away|out of (the )?office|ooo|pto|parental|maternity|paternity|sabbatical|honeymoon|not in|off work|(?<!sign[- ]?|day |cut |take |drop |switch(ed)? |turn(ed)? )off (from|until|for|on)|: off\b)\b/i;
+// "cannot take leave from 10 to 20 September" says nobody was away
+const NOLEAVE = /\b(can(?:no|['’])t|could(?:n['’]t| not)|may not|must not|mustn['’]t|nobody|no one|no|cancel(?:led|ed|s)?|declin\w+|reject\w+|refus\w+)\b[^.;:]{0,25}\b(leave|holiday|vacation|time off|days? off|pto)\b|\b(leave|holiday|vacation|pto)\b[^.;:]{0,20}\b(cancel\w*|declin\w+|reject\w+|refus\w+)\b/i;
 const RETURN = /\b(back|return(ed|ing|s)?|first (day|shift|morning|week) (back|after|in)|came in again|rejoined)\b/i;
 const AWAY_DRAFT = /\b(on leave|leave|holiday|vacation|time (away|off)|(weeks?|days?|months?|fortnight) (away|off)|(?<!\b(metres?|meters?|feet|foot|miles?|steps?|km|far|right|straight|put|puts|took|take|threw|throw|gave|give|get|got|walk|walked|ran|run|turned|turn|moved|move|sent|send|pulled|cleared|passed|went|go|going|stepped|carried|hidden|locked|taken|given|minutes?|seconds?|hours?) )away|off sick|sick|absence|absent|fortnight|travel(l)?ing|honeymoon)\b/i;
 const OWNER = /\b(had|has|have|owned?|owner|held|handled|handling|responsible|assigned|in charge|looking after|took (over|on)|taking (over|on)|worked on|working on|picked up|was doing|led|ran|the one who)\b.{0,30}\b(task|item|ticket|job|case|it|work|request|issue|this|project|order|update|fix)\b|\b(owner|responsible|in charge|assigned)\b/i;
@@ -97,7 +99,9 @@ function weekly(dates, text) {
 export function factsOf(item, index, near) {
   const text = item.body,
     names = findNames(text, index),
-    base = dayOf(item.created) ?? near,
+    written = /\b20\d\d\b/.exec(item.summary || ''),
+    // "Leave calendar 2027" is about that year, whenever it was written
+    base = written ? day(+written[0], 6, 1) : dayOf(item.created) ?? near,
     dates = weekly(findDates(text, base), text),
     lines = [],
     out = [];
@@ -159,7 +163,7 @@ export function factsOf(item, index, near) {
           shared = dates.filter((d) => d.start >= sa && d.end <= pre[1]),
           scene = head ? dates.filter((d) => d.start >= head[0] && d.end <= head[1]) : [];
         const from1 = q === 0 ? sa : start;
-        const awayHere = AWAY.test(clause) || (AWAY.test(text.slice(...pre)) && mine.length) || ((AWAY.test(title) || (head && AWAY.test(text.slice(...head)))) && mine.length && own.length < 4);
+        const awayHere = !NOLEAVE.test(text.slice(pre[0], stop)) && (AWAY.test(clause) || (AWAY.test(text.slice(...pre)) && mine.length) || ((AWAY.test(title) || (head && AWAY.test(text.slice(...head)))) && mine.length && own.length < 4));
         push({
           who: [...new Set(g.names.flatMap((n) => n.ids))], groupSize: g.names.length, field: 'text', i: from1, j: stop, own, pre: [...preTokens, ...intro],
           around: tokens(head ? text.slice(...head) : '', names).map((x) => x.t), dates: mine.length ? mine : shared.length ? shared : scene, loose: !mine.length && !shared.length, away: awayHere, text: text.slice(from1, stop), clause,
@@ -173,7 +177,7 @@ export function factsOf(item, index, near) {
 
 export function prepare(items, people, { near, nameOf }) {
   const index = nameIndexOf(people),
-    list = items.map((it) => ({ ...it, body: it.body ?? itemText(it, nameOf) })),
+    list = items.map((it) => ({ ...it, body: (it.body ?? itemText(it, nameOf)).slice(0, 8000) })),
     df = new Map();
   for (const it of list) for (const t of new Set(tokens(it.body, []).map((x) => x.t))) df.set(t, (df.get(t) || 0) + 1);
   const N = Math.max(list.length, 25),
@@ -426,7 +430,8 @@ function locate(hay, needle) {
   const m = re.exec(hay);
   return m && { start: m.index, end: m.index + m[0].length };
 }
-export function checkMatches(list, { draft, back, notes, codes, covered }) {
+const size = (t) => (flat(t).replace(/\[?\b(name \d+|p\d{2,4})\b\]?/g, ' ').match(/[\p{L}\p{N}]+/gu) || []).length;
+export function checkMatches(list, { draft, notes, codes, covered, tried = {} }) {
   const kept = [],
     thrown = [],
     hints = [];
@@ -442,18 +447,22 @@ export function checkMatches(list, { draft, back, notes, codes, covered }) {
       else thrown.push(who ? 'Those words aren’t in your draft' : 'It isn’t about anybody you covered');
       continue;
     }
-    const why = !who ? 'It isn’t about anybody you covered' : !at ? 'Those words aren’t in your draft' : note === undefined ? 'That work item wasn’t in the list' : !src ? 'The work item doesn’t say that' : '';
+    const why = !who ? 'It isn’t about anybody you covered' : !at ? 'Those words aren’t in your draft' : note === undefined ? 'That work item wasn’t in the list' : !src ? 'The work item doesn’t say that' : (size(m.words) < 2 && flat(m.words).length < 5) || size(m.source) < 1 ? 'The quote was too short to check' : '';
     if (why) {
       thrown.push(why);
       continue;
     }
     const people = [...new Set((note.slice(src.start, src.end).match(/\bP\d{2,4}\b/g) || []).map((c) => codes[c]).filter(Boolean))];
+    if (people.length === 1) (tried[who] ||= new Set()).add(people[0]);
     if (!people.length) thrown.push('There’s nobody in that quote');
     else if (!people.includes(who)) thrown.push('It pointed at the wrong person');
     else if (people.length > 4) thrown.push('It fits five people or more');
     else kept.push({ who, by: 'ai', at, src, note: String(m.note).trim().replace(/^\[|\]$/g, ''), fits: people.length, softer: typeof m.softer === 'string' ? m.softer.slice(0, 200) : '' });
   }
-  return { kept, thrown, hints };
+  // An answer that ties one covered person to four different people is guessing, and a guess that happens to be right must not count.
+  const guess = (k) => (tried[k.who]?.size || 0) > 3;
+  kept.filter(guess).forEach(() => thrown.push('It was guessing'));
+  return { kept: kept.filter((k) => !guess(k)), thrown, hints };
 }
 export const debugRank = (text, spans, me, title, P) => rank(hoodOf(text, spans, me, title, P.near), P).list;
 

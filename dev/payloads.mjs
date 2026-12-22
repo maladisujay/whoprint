@@ -30,7 +30,7 @@ if (what === 'make') {
     await s.agentSave({ check: ids[d.id], matches: readFileSync(`${process.argv[5]}/${d.id}-answer.json`, 'utf8') });
     let v = await s.open({ id: ids[d.id] });
     const n = v.result.people.filter((p) => p.open).length;
-    for (let k = 0; k < 6; k++) {
+    for (let k = 0; k < 16; k++) {
       const w = v.result.people.filter((p) => p.open).flatMap((p) => p.words)[0];
       if (!w) break;
       const e = w.softer || { start: w.start, end: w.end, put: '' };
@@ -52,8 +52,9 @@ if (what === 'make') {
   let hint = 0;
   for (const d of c.drafts.filter((d) => !some || existsSync(`${dir}/${d.id}-answer.json`))) {
     const a = await s.open({ id: ids[d.id] }), f = `${dir}/${d.id}-answer.json`;
-    if (existsSync(f)) { const r = await s.agentSave({ check: ids[d.id], matches: readFileSync(f, 'utf8') }); n.thrown += r.thrown_out || 0; if (!r.saved) console.log(d.id, r); }
+    if (existsSync(f)) { const r = await s.agentSave({ check: ids[d.id], matches: readFileSync(f, 'utf8') }); if (!r.saved) console.log(d.id, r); }
     const b = existsSync(f) ? await s.open({ id: ids[d.id] }) : a;
+    n.thrown += b.result.thrown?.length || 0;
     for (const p of d.people.filter((p) => !twice(p.id))) {
       const x = a.result.people.find((y) => y.id === p.id), y = b.result.people.find((z) => z.id === p.id), name = d.id + '/' + c.people.find((q) => q.id === p.id).name;
       if (p.findable) (n.clue++, x?.open && (x.fits === 1 ? n.code1++ : n.code2++), y?.open ? (y.fits === 1 ? n.both1++ : n.both2++) : n.missed.push(name));

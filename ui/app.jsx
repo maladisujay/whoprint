@@ -443,7 +443,7 @@ function Rovo({ doc, res, ask, busy, waiting, stop, sees }) {
             ) : (
               <span className="quiet">Rovo isn’t available here. Everything else still works.</span>
             )}
-            <button type="button" className="btn small" disabled={busy} onClick={async () => setShown(shown ? null : await sees())} aria-expanded={!!shown}>
+            <button type="button" className="btn small" disabled={busy} onClick={() => (shown ? setShown(null) : sees().then(setShown, trouble))} aria-expanded={!!shown}>
               {shown ? 'Hide it' : 'See what Rovo gets'}
             </button>
           </div>
@@ -466,7 +466,7 @@ function Rovo({ doc, res, ask, busy, waiting, stop, sees }) {
 }
 
 // ---------- the whole app ----------
-export function App({ call, rovo, issue, openIssue }) {
+export function App({ call, rovo, issue, openIssue, titled }) {
   const [home, setHome] = useState(null),
     [doc, setDoc] = useState(null),
     [res, setRes] = useState(null),
@@ -482,13 +482,13 @@ export function App({ call, rovo, issue, openIssue }) {
   const trouble = (e) => setOops(e?.message || 'Something went wrong. Try again.');
   const load = async (id) => {
     const mine = ++turn.current;
-    (setOops(''), setWaiting(false), setWriting(false), setPicked(null));
+    (setOops(''), setWaiting(false), setWriting(false), setPicked(null), setBusy(false));
     try {
       const d = await call('sample', { id });
       if (mine !== turn.current) return;
       (setDoc({ ...d, extra: [], open: [], pick: {} }), setRes(null));
     } catch (e) {
-      trouble(e);
+      if (mine === turn.current) trouble(e);
     }
   };
   useEffect(() => {
@@ -498,11 +498,11 @@ export function App({ call, rovo, issue, openIssue }) {
   }, []);
   function blank() {
     turn.current++;
-    (setOops(''), setWaiting(false), setPicked(null), setRes(null), setWriting(true));
+    (setOops(''), setWaiting(false), setPicked(null), setRes(null), setWriting(true), setBusy(false));
     setDoc({ text: '', title: '', writers: false, place: issue || '', extra: [], open: [], pick: {}, mine: true });
   }
   const take = (v, keep) => {
-    setDoc((d) => ({ ...d, id: v.id, text: v.text, title: v.title, writers: v.writers, sample: v.sample, place: v.place, reply: v.reply, extra: v.extra, open: v.open, count: v.result.people?.length || 0, names: v.result.spans.covered.length }));
+    setDoc((d) => ({ ...d, id: v.id, rev: v.rev, text: v.text, title: v.title, writers: v.writers, sample: v.sample, place: v.place, reply: v.reply, extra: v.extra, open: v.open, count: v.result.people?.length || 0, names: v.result.spans.covered.length }));
     setRes(v.result);
     setStamp((x) => x + 1);
     const hits = (v.result.people || []).filter((p) => p.open).map((p) => p.n),
@@ -541,8 +541,10 @@ export function App({ call, rovo, issue, openIssue }) {
   const one = (t, s) => t.replace(/(^|[.!?]\s+|\n)([a-z])/g, (m, a, b, i) => (Math.abs(i - s.start) < 4 && /[A-Z]/.test(doc.text[s.start] || '') ? a + b.toUpperCase() : m));
   const askRovo = async () => {
     setOops('');
+    const mine = turn.current;
     try {
       const { prompt } = await call('askRovo', { id: doc.id });
+      if (mine !== turn.current) return;
       setWaiting(true);
       await rovo(prompt);
     } catch (e) {
@@ -550,20 +552,21 @@ export function App({ call, rovo, issue, openIssue }) {
     }
   };
   useEffect(() => {
-    if (!waiting || !doc?.id) return;
+    // while the author is typing, an answer waits, so it can't put the old text back
+    if (!waiting || !doc?.id || writing || busy) return;
     let on = true,
       n = 0;
     const t = setInterval(async () => {
       if (++n > 100) return (setWaiting(false), setOops('Rovo hasn’t answered. You can ask it again, or carry on without it.'));
       try {
         const v = await call('answer', { id: doc.id });
-        if (on && !v.waiting) (setWaiting(false), take(v, false), setSaid('Rovo has answered.'));
+        if (on && !v.waiting && (v.rev || 0) >= (doc.rev || 0)) (setWaiting(false), take(v, false), setSaid('Rovo has answered.'));
       } catch (e) {
         if (on) (setWaiting(false), trouble(e));
       }
     }, 2500);
     return () => ((on = false), clearInterval(t));
-  }, [waiting, doc?.id]);
+  }, [waiting, doc?.id, writing, busy]);
   const copy = async () => {
     const s = res.spans.spans;
     let out = '',
@@ -580,6 +583,16 @@ export function App({ call, rovo, issue, openIssue }) {
     (setSaid('Copied.'), setCopied(true), setTimeout(() => setCopied(false), 2000));
   };
   const [copied, setCopied] = useState(false);
+  const again = async (id) => {
+    const mine = ++turn.current;
+    try {
+      const v = await call('open', { id });
+      if (mine !== turn.current) return;
+      (setWriting(false), setDoc({ extra: [], open: [], pick: {}, mine: true }), take(v, false));
+    } catch (e) {
+      if (mine === turn.current) trouble(e);
+    }
+  };
   const forget = async () => {
     try {
       const r = await call('forget');
@@ -606,7 +619,8 @@ export function App({ call, rovo, issue, openIssue }) {
   return (
     <main className={`page${issue ? ' panel' : ''}`}>
       <header>
-        <h1>
+        {/* Jira already shows the name above the page */}
+        <h1 className={titled ? 'sr' : undefined}>
           Everyone Knows <span className="mark">Who</span>
         </h1>
         <p>You covered the names. This shows who can still be worked out, and who will read it.</p>
@@ -639,7 +653,7 @@ export function App({ call, rovo, issue, openIssue }) {
           }}>
           <label>
             Your text
-            <textarea value={doc.text} onChange={(e) => setDoc({ ...doc, text: e.target.value })} rows={11} placeholder="Paste the text you’re about to share, with the real names in it. They get covered." />
+            <textarea value={doc.text} onChange={(e) => (turn.current++, setDoc({ ...doc, text: e.target.value }))} readOnly={busy} rows={11} placeholder="Paste the text you’re about to share, with the real names in it. They get covered." />
           </label>
           <fieldset>
             <legend>Who is it about?</legend>
@@ -663,7 +677,7 @@ export function App({ call, rovo, issue, openIssue }) {
             <div className="recent">
               <h2>Your last checks</h2>
               {home.mine.map((c) => (
-                <button key={c.id} type="button" className="link" onClick={() => call('open', { id: c.id }).then((v) => (setWriting(false), setDoc({ extra: [], open: [], pick: {}, mine: true }), take(v, false)), trouble)}>
+                <button key={c.id} type="button" className="link" onClick={() => again(c.id)}>
                   {new Date(c.at).toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}
                   {c.writers ? ', comments' : c.people !== null && `, ${many(c.people, 'person', 'people')}`}
                 </button>
@@ -757,7 +771,7 @@ export function App({ call, rovo, issue, openIssue }) {
                   </article>
                 ))}
                 <Readers r={res.readers} doc={doc} busy={busy} change={change} setPlace={(place, reply) => check({ place, ...(reply === undefined ? {} : { reply }) })} />
-                <Rovo doc={doc} res={res} busy={busy} waiting={waiting} ask={rovo ? askRovo : null} sees={() => call('rovoSees', { id: doc.id })} stop={() => (setWaiting(false), call('stopRovo', { id: doc.id }).catch(() => {}))} />
+                <Rovo key={'r' + stamp} doc={doc} res={res} trouble={trouble} busy={busy} waiting={waiting} ask={rovo ? askRovo : null} sees={() => call('rovoSees', { id: doc.id })} stop={() => (setWaiting(false), call('stopRovo', { id: doc.id }).catch(() => {}))} />
                 {!unclear && <Covered res={res} doc={doc} busy={busy} change={(m) => check(m)} />}
                 <details className="card looked">
                   <summary>What was checked</summary>
@@ -766,7 +780,8 @@ export function App({ call, rovo, issue, openIssue }) {
                   </p>
                   {res.looked.more && <p>There are more items than the app read. It took those with the covered people, the rare words of your text, and leave and shift plans.</p>}
                   <p>Not checked: attachments, Confluence, chats, and items you can’t open.{res.staff === 'items' && ' Names come from these items only, so someone who never appears in them isn’t recognized.'}</p>
-                  <p className="keys">{res.looked.keys.slice(0, 120).join(', ')}{res.looked.keys.length > 120 && ' …'}</p>
+                  {res.looked.keys ? null : <p>The list isn’t shown here, because it could point at the writer.</p>}
+                  {res.looked.keys && <p className="keys">{res.looked.keys.slice(0, 120).join(', ')}{res.looked.keys.length > 120 && ' …'}</p>}
                 </details>
               </>
             )}
@@ -775,7 +790,7 @@ export function App({ call, rovo, issue, openIssue }) {
         </div>
       )}
       <footer>
-        <button type="button" className="link" onClick={forget}>
+        <button type="button" className="link" onClick={forget} disabled={busy}>
           Delete my checks
         </button>
         <span>{doc?.sample ? 'The sample company, its people and work items are invented.' : 'Your texts are stored for you alone, for seven days.'}</span>

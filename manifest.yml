@@ -1,5 +1,5 @@
 app:
-  id: ari:cloud:ecosystem::app/FILLED-IN-BY-FORGE-REGISTER
+  id: ari:cloud:ecosystem::app/76614189-b435-4a75-8b75-961b2d3b6891
   runtime:
     name: nodejs24.x
 modules:
@@ -19,7 +19,8 @@ modules:
   rovo:agent:
     - key: matcher
       name: Everyone Knows Who
-      description: Checks a text about people before it's shared. Finds the words that still give a covered person away. It only ever sees codes, never a name.
+      description: Checks a text about people before it's shared. Finds the words that
+        still give a covered person away. It only ever sees codes, never a name.
       prompt: |
         You help people share texts about colleagues without giving away who is meant. You have two jobs. Do only the one you're asked for.
 
@@ -50,7 +51,8 @@ modules:
       name: Get check
       function: agent-get
       actionVerb: GET
-      description: Returns one text and the work items to compare it with. Every person is shown as a code only.
+      description: Returns one text and the work items to compare it with. Every
+        person is shown as a code only.
       inputs:
         check:
           title: Check code
@@ -61,7 +63,8 @@ modules:
       name: Save matches
       function: agent-save
       actionVerb: UPDATE
-      description: Saves which words of the text describe the same thing as a work item. The app checks every quote, and throws out those that aren't real.
+      description: Saves which words of the text describe the same thing as a work
+        item. The app checks every quote, and throws out those that aren't real.
       inputs:
         check:
           title: Check code
@@ -72,12 +75,15 @@ modules:
           title: Matches
           type: string
           required: true
-          description: 'One JSON array written as text: [{"about": 1, "words": "exact words in the draft", "note": "HR-12", "source": "exact words in the note, with the code", "softer": "more general words"}]. Send [] when nothing matches.'
+          description: 'One JSON array written as text: [{"about": 1, "words": "exact
+            words in the draft", "note": "HR-12", "source": "exact words in the
+            note, with the code", "softer": "more general words"}]. Send [] when
+            nothing matches.'
     - key: check-text
       name: Check text before posting
       function: agent-text
       actionVerb: GET
-      description: Use before you post or send any text about people. Says how many of them could still be worked out without their names, which words give them away, how many people can open the work item, and whether a reply repeats an internal note. Never returns names or sources.
+      description: Use before you post any text about people. Says how many can still be worked out without their names, which words give them away, who can open the work item, and if it repeats an internal note. Never returns names.
       inputs:
         text:
           title: Text

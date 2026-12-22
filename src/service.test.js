@@ -57,11 +57,12 @@ test('Rovo’s real matches count, invented ones are thrown out', async () => {
     { about: 2, words: 'disagreed', note: 'NOPE-1', source: other },
     null, 'x', 5,
   ]) });
-  assert.equal(r.kept, 1);
-  assert.ok(r.thrown_out >= 5);
+  // the answer must not tell the AI which of its guesses were right
+  assert.deepEqual(Object.keys(r), ['saved', 'say']);
   assert.deepEqual(leaks(r), []);
   const a = await s.answer({ id: v.id });
   assert.deepEqual(open(a), ['Oleksandr Bondar']);
+  assert.ok(a.result.thrown.length >= 5);
   assert.equal(a.result.people[0].words[0].softer.put, 'who knows the docks');
   assert.deepEqual(leaks({ ...a.result, people: a.result.people.map((p) => ({ ...p, name: '', quote: p.quote?.filter((q) => !q.me) })), spans: null }), []);
 });
@@ -92,7 +93,7 @@ test('broken answers get a clear reply, and nothing changes', async () => {
   assert.equal((await s.answer({ id: v.id })).waiting, true);
   for (const m of ['nothing', '', null, undefined, '{}', 7, 'Sure! [oops]']) assert.ok((await s.agentSave({ check: v.id, matches: m })).fix, String(m));
   assert.equal((await s.answer({ id: v.id })).waiting, true);
-  for (const m of [[], '[]', 'None. []', {}]) assert.equal((await s.agentSave({ check: v.id, matches: m })).kept, 0);
+  for (const m of [[], '[]', 'None. []', {}]) assert.equal((await s.agentSave({ check: v.id, matches: m })).saved, true);
   assert.deepEqual(open(await s.answer({ id: v.id })), ['Yuki Tanabe']);
 });
 test('instructions hidden in a work item or a draft change nothing', async () => {
@@ -253,4 +254,94 @@ test('taking words out tidies the commas', () => {
   assert.equal(e('Ana, who led the shift, left.', 'who led the shift'), 'Ana left.');
   assert.equal(e('Ana left, back from leave.', 'back from leave'), 'Ana left.');
   assert.equal(e('Ana was late again today.', 'again'), 'Ana was late today.');
+});
+const note = (key, summary, text, more = {}) => ({ key, type: 'Task', summary, text, assignee: null, reporter: null, created: '2026-08-20', comments: [], ...more });
+test('the answer for other agents holds no name, not even inside their own words', async () => {
+  const { s } = setup({ jira: { issue: async () => ({ key: 'SUP-9', summary: 'x', desk: true, people: [], comments: [{ by: null, public: false, text: 'We think Yuki Tanabe dropped the crate on Friday.' }] }) } });
+  for (const p of [
+    { text: 'Yuki Tanabe was on leave on 8 September.' },
+    { text: 'The only engineer from Tanabe was late.' },
+    { text: 'Hello. We think Yuki Tanabe dropped the crate on Friday. Sorry.', work_item: 'SUP-9', reply_to_customer: true },
+    { text: 'Repaired the forklift hydraulics with Mei-Ling after the flooding. Dana Fox was the only driver in Purchasing.' },
+  ]) {
+    const r = await s.agentText(p);
+    assert.deepEqual(leaks(r), [], p.text + JSON.stringify(r));
+    assert.ok(!/Dana|Fox/.test(JSON.stringify(r)), JSON.stringify(r));
+  }
+});
+test('comments: the list of what was checked can’t point at the writer', async () => {
+  const { s } = setup();
+  const x = samples.find((y) => y.writers), v = await s.check({ sample: x.id, title: x.title, text: x.text, writers: true, place: x.places[0].id });
+  assert.equal(v.result.looked.keys, null);
+  for (const i of notes) assert.ok(!JSON.stringify(v.result.comments).includes(i.key));
+});
+test('an AI that only guesses opens nothing', async () => {
+  const { s } = setup();
+  const v = await s.check({ text: 'Ingrid Solberg said the course was fine.' }), g = await s.agentGet({ check: v.id });
+  const all = [...new Set(g.notes.flatMap((n) => [...n.text.matchAll(/\bP\d\d\b[^\n]{4,30}/g)].map((m) => JSON.stringify({ about: 1, words: 'said the course was fine', note: n.id, source: m[0] }))))].map((x) => JSON.parse(x));
+  assert.ok(all.length > 20);
+  await s.agentSave({ check: v.id, matches: all.slice(0, 40) });
+  assert.deepEqual(open(await s.answer({ id: v.id })), []);
+  // and not one guess at a time either
+  const w = await s.check({ text: 'Ingrid Solberg said the course was fine.' }), h = await s.agentGet({ check: w.id });
+  for (const n of h.notes) for (const m of n.text.matchAll(/\bP\d\d\b[^\n]{4,30}/g)) await s.agentSave({ check: w.id, matches: [{ about: 1, words: 'said the course was fine', note: n.id, source: m[0] }] });
+  assert.deepEqual(open(await s.answer({ id: w.id })), []);
+});
+test('new words from an AI never bring in a name or an address', async () => {
+  const { s } = setup();
+  for (const bad of ['said Yuki Tanabe is lazy', 'see evil.example', 'see https://x.example/a', 'write to a@b.example', 'as Dana Fox said']) {
+    const v = await s.check({ text: 'Ingrid Solberg plays the harp at every party.' });
+    await s.agentGet({ check: v.id });
+    await s.agentSave({ check: v.id, matches: [{ about: 1, words: 'plays the harp at every party', note: 'none', softer: bad }] });
+    assert.ok(!JSON.stringify(await s.answer({ id: v.id })).includes(bad), bad);
+  }
+});
+test('other names in a source are hidden, also strangers and cut-off ones', async () => {
+  const long = 'Yuki Tanabe was away and the whole team had to repack the hydraulic pallet jacks on Monday 14 September ' + 'and check them again '.repeat(7) + 'and then Oleksandr Bondar and Dana Fox signed it off, '.repeat(3);
+  const { s } = setup({ items: [note('A-1', 'Hydraulic pallet jacks, for Dana Fox', long, { created: '2026-09-14' })] });
+  const v = await s.check({ text: 'On Monday 14 September Yuki Tanabe was away while others had to repack the hydraulic pallet jacks.' });
+  assert.deepEqual(open(v), ['Yuki Tanabe']);
+  const p = v.result.people[0], all = JSON.stringify([p.item, p.quote]);
+  assert.ok(!/Dana|Fox|Olek|Bond/.test(all), all);
+});
+test('days off on two days say nothing about the days between', async () => {
+  const mk = (t, title = 'Leave') => setup({ items: [note('A-1', title, t)] }).s.check({ text: 'Yuki Tanabe was on leave on 14 September.' });
+  assert.deepEqual(open(await mk('Yuki Tanabe: 3 and 24 September.')), []);
+  assert.deepEqual(open(await mk('Yuki Tanabe: 7 to 18 September.')), ['Yuki Tanabe']);
+  assert.deepEqual(open(await mk('Yuki Tanabe cannot take leave from 10 to 20 September.', 'Staffing')), []);
+});
+test('a leave calendar for another year', async () => {
+  const mk = (title, created) => setup({ items: [note('A-1', title, 'Yuki Tanabe: 7 to 18 September.', { created })] }).s.check({ text: 'Yuki Tanabe was on leave on 14 September.' });
+  assert.deepEqual(open(await mk('Leave calendar 2026', '2026-01-10')), ['Yuki Tanabe']);
+  assert.deepEqual(open(await mk('Leave calendar 2027', '2026-10-10')), []);
+});
+test('Rovo’s answer isn’t lost when it comes during a check', async () => {
+  const m = new Map(), base = setup({}, 'me', m);
+  const v = await base.s.check({ text: 'Ingrid Solberg plays the harp at every party.' });
+  await base.s.agentGet({ check: v.id });
+  let once = true;
+  const slow = setup({ jira: { items: async () => {
+    if (once) ((once = false), await base.s.agentSave({ check: v.id, matches: [{ about: 1, words: 'plays the harp at every party', note: 'none', softer: 'has a hobby' }] }));
+    return { items: notes, people: [], more: false, total: 30 };
+  } } }, 'me', m).s;
+  await slow.check({ id: v.id, text: 'Ingrid Solberg plays the harp at every party.' });
+  const a = await base.s.answer({ id: v.id });
+  assert.ok(!a.waiting && a.result.people[0].hint);
+});
+test('a check that was deleted while it ran isn’t kept', async () => {
+  const m = new Map(), base = setup({}, 'me', m), v = await base.s.check({ text: YUKI });
+  const slow = setup({ jira: { items: async () => (await base.s.forget(), { items: notes, people: [], more: false, total: 30 }) } }, 'me', m).s;
+  await assert.rejects(() => slow.check({ id: v.id, text: YUKI }), Oops);
+  assert.equal(m.size, 0);
+});
+test('very large work items and pasted tables stay quick', async () => {
+  const big = Array.from({ length: 400 }, (_, i) => note('B-' + i, 'Weekly notes ' + i, 'Yuki and Tomasz looked at the new shelves on 3 September, then Mei-Ling wrote it down. '.repeat(70), { comments: Array.from({ length: 30 }, () => ({ by: 'u1', text: 'Ingrid said the shelves are fine now. '.repeat(39) })) }));
+  const many = Array.from({ length: 1000 }, (_, i) => ({ id: 'z' + i, name: `Vorn${i.toString(36)} Lastname${i.toString(36)}` }));
+  const { s } = setup({ items: big, people: [...staff.map(({ id, name }) => ({ id, name })), ...many] });
+  let t = Date.now();
+  await s.check({ text: YUKI });
+  assert.ok(Date.now() - t < 12000, `${Date.now() - t} ms`);
+  t = Date.now();
+  assert.equal(clean(' '.repeat(200000) + 'x'), 'x');
+  assert.ok(Date.now() - t < 500, `${Date.now() - t} ms`);
 });
