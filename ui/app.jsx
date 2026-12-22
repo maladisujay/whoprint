@@ -352,7 +352,7 @@ function Covered({ res, doc, change, busy, now }) {
   return (
     <details className={`card covered${now ? ' now' : ''}`} open={now || undefined}>
       <summary>
-        {now ? (asks.length ? `First: who is “${doc.text.slice(asks[0].start, asks[0].end)}”?` : 'Is another name in it?') : s.covered.length ? `${many(s.covered.length, 'name', 'names')} covered` : 'No names found'}
+        {now ? (asks.length ? `First: who is “${doc.text.slice(asks[0].start, asks[0].end)}”?` : 'Is another name in it?') : s.covered.length ? `${many(s.covered.length, 'name', 'names')} covered` : doc.writers ? 'No names in the comments' : 'No names found'}
       </summary>
       {asks.map((a) => (
         <label key={a.asks} className="ask">
@@ -465,6 +465,19 @@ function Rovo({ doc, res, ask, busy, waiting, stop, sees, trouble }) {
     </section>
   );
 }
+
+const Promised = () => (
+  <section className="card promise">
+    <h2>Two answers before you share</h2>
+    <p>
+      <b>Who can be worked out.</b> The app compares the words around each covered name with your work items.
+    </p>
+    <p>
+      <b>Who will really read it.</b> How many people can open it, and whether the people it’s about are among them.
+    </p>
+    <p className="quiet">It checks only your own text. It never tells you a name you didn’t cover yourself.</p>
+  </section>
+);
 
 // ---------- the whole app ----------
 export function App({ call, rovo, issue, openIssue, titled }) {
@@ -649,8 +662,9 @@ export function App({ call, rovo, issue, openIssue, titled }) {
       {!doc ? (
         !oops && <p className="quiet">Opening…</p>
       ) : writing ? (
+        <div className="desk">
         <form
-          className="write"
+          className="paper write"
           onSubmit={(e) => {
             e.preventDefault();
             check({}, false);
@@ -690,6 +704,8 @@ export function App({ call, rovo, issue, openIssue, titled }) {
           )}
           <p className="quiet">Only you can see this. It’s deleted after seven days, or when you press Delete my checks. {gone !== null && <b>{gone ? `${many(gone, 'check', 'checks')} deleted.` : 'Nothing left to delete.'}</b>}</p>
         </form>
+        {!issue && <Promised />}
+        </div>
       ) : (
         <div className="desk" ref={box} aria-busy={busy}>
           <section className="paper" aria-label="Your text">
@@ -721,16 +737,7 @@ export function App({ call, rovo, issue, openIssue, titled }) {
           </section>
           <div className="side">
             {!res ? (
-              <section className="card promise">
-                <h2>Two answers before you share</h2>
-                <p>
-                  <b>Who can be worked out.</b> The app compares the words around each covered name with your work items.
-                </p>
-                <p>
-                  <b>Who will really read it.</b> How many people can open it, and whether the people it’s about are among them.
-                </p>
-                <p className="quiet">It checks only your own text. It never tells you a name you didn’t cover yourself.</p>
-              </section>
+              <Promised />
             ) : (
               <>
                 <section className={`answer${head.calm ? ' calm' : ''}`}>
