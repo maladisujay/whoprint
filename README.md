@@ -28,7 +28,7 @@ When nobody knows who wrote a comment, the app shows only that its words fit one
 
 **Other agents can use it too.** The action `check-text` tells any agent, before it posts a text about people, how many could still be worked out and which of its own words give them away. It never returns a name or a source.
 
-## What we measured
+## What I measured
 
 With an AI that sees only codes, the app found all 40 clues in four invented workplaces, with no false alarms among 40 people without one. On one bigger site, it found 16 of 17. Plain code alone found 10 of 40. The limits and all data are in [evidence](evidence/README.md).
 
@@ -36,7 +36,7 @@ With an AI that sees only codes, the app found all 40 clues in four invented wor
 
 - It never calls a text safe. It says "Not worked out from the 214 items checked".
 - It doesn't read Confluence, chats or attachments.
-- One round of new words is often not enough. In our test, the AI still found 17 of 30 people after the first round, and 2 of 30 after the second. So ask it again after a change. The app tells you when the AI hasn't seen your new words yet.
+- One round of new words is often not enough. In my test, the AI still found 17 of 30 people after the first round, and 2 of 30 after the second. So ask it again after a change. The app tells you when the AI hasn't seen your new words yet.
 - Somebody could cover a guess ("Ana wrote: ...") and see whether the words fit Ana. The app reads only what that person can already open in Jira, but it does make the search quicker. That's why it never offers a name by itself, and shows no source for anonymous comments.
 - It can't stop anybody from posting in Jira's own comment box.
 

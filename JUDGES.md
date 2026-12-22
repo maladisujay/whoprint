@@ -8,7 +8,7 @@ Everything in part 1 works without Rovo and without preparing anything.
 2. Press **Check before I share**. Two of the three bars turn to glass.
 3. Look at the line. It runs from "back that morning after two weeks away" to the leave note in HR-14 that gives Yuki Tanabe away.
 4. Press **Take these words out**. The bar is black again.
-5. Open **Farah Siddiqui** and press **Say "was working that day" instead**. Now nobody is worked out.
+5. **Farah Siddiqui** is open now. Press **Say "was working that day" instead**. Now nobody is worked out.
 6. Under **Who will really read it**, choose **Only the two people in HR**. The number of readers changes from 24 to 2.
 
 Then try the other samples. It's the same check each time:

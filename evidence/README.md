@@ -1,4 +1,4 @@
-# What we tested, and what it doesn't prove
+# What I tested, and what it doesn't prove
 
 Run it yourself: `npm test`, `npm run numbers` and `npm run walk` (the last one needs Chrome). No AI is called. The AI's answers are saved in `run/`.
 
@@ -14,11 +14,11 @@ Run it yourself: `npm test`, `npm run numbers` and `npm run walk` (the last one 
 
 - The plain code was adjusted on the hospital and on an earlier, fifth company (`companies/shop.json`). On the three companies it had never seen, it found 6 of 30.
 - "Worked out" includes two people whom the code alone narrowed to two to four, and one whom code and AI narrowed to two.
-- **Simply asking an AI is good at noticing that something is telling.** Our texts make that easier than real life does: they either hold a clear detail or none. What it can't do is show the work item, count who else fits, or tell you when the detail is already harmless.
+- **Simply asking an AI is good at noticing that something is telling.** My texts make that easier than real life does: they either hold a clear detail or none. What it can't do is show the work item, count who else fits, or tell you when the detail is already harmless.
 
-**A bigger site.** We put all four workplaces into one: 113 people, 197 work items. Rovo gets at most 100 of them. We tried 20 of the 40 texts, and only people whose full name is unique, because for others the app asks who is meant. Found: 16 of 17. False alarms: 0 of 21.
+**A bigger site.** I put all four workplaces into one: 113 people, 197 work items. Rovo gets at most 100 of them. I tried 20 of the 40 texts, and only people whose full name is unique, because for others the app asks who is meant. Found: 16 of 17. False alarms: 0 of 21.
 
-**After the fix.** Does the clue really go away? For three of the workplaces (30 people with a clue) we took every suggestion the app made, then let a fresh AI compare again.
+**After the fix.** Does the clue really go away? For three of the workplaces (30 people with a clue) I took every suggestion the app made, then let a fresh AI compare again.
 
 | | Plain code still finds | The AI still finds |
 | --- | --- | --- |
@@ -30,6 +30,6 @@ So one round isn't enough, because a story often gives somebody away in more tha
 
 **The honest limits**
 
-- The AI in these tests was Claude Sonnet, given exactly what the app gives Rovo. Rovo itself was only tried by hand, eight times, on December 22, 2026. On the incident sample, twice, it found the forklift certificates and the photos of the crate. On the research sample it found both quotes that plain code misses. On a Jira site with about 48,000 demo work items we planted two clues for a text of our own. The first time, Rovo missed one, because the app hadn't given it that work item. We changed how the app picks the 100 items, and then it found both, among them "knew how to bandage a cut" for a first-aid course. The last three tries were with the version installed from the public link, and gave the same two. In five of the eight tries it also pointed at a wrong person, and the code threw that out each time. Its softer words weren't always softer: twice it suggested first-aid words for a first-aid course. Now the code drops a suggestion that repeats the title or the quote of the work item. Eight tries aren't a measurement.
+- The AI in these tests was Claude Sonnet, given exactly what the app gives Rovo. Rovo itself was only tried by hand, eight times, on December 22, 2026. On the incident sample, twice, it found the forklift certificates and the photos of the crate. On the research sample it found both quotes that plain code misses. On a Jira site with about 48,000 demo work items I planted two clues for a text of my own. The first time, Rovo missed one, because the app hadn't given it that work item. I changed how the app picks the 100 items, and then it found both, among them "knew how to bandage a cut" for a first-aid course. The last three tries were with the version installed from the public link, and gave the same two. In five of the eight tries it also pointed at a wrong person, and the code threw that out each time. Its softer words weren't always softer: twice it suggested first-aid words for a first-aid course. Now the code drops a suggestion that repeats the title or the quote of the work item. Eight tries aren't a measurement.
 - The workplaces are invented and were written by an AI. Real work items are messier.
 - "Not worked out" only covers the work items that were read. It says nothing about gossip, chats, Confluence or attachments.
