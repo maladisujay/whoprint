@@ -55,7 +55,12 @@ function Start() {
     );
     rovo.isEnabled().then((on) => setReady((r) => ({ ...r, on })), () => {});
   }, []);
-  if (ready?.issue === undefined) return null;
+  if (ready?.issue === undefined)
+    return (
+      <main className="page">
+        <p className="quiet">Opening…</p>
+      </main>
+    );
   return <App titled call={call} rovo={ready.on ? askRovo : null} issue={ready.issue} openIssue={(key) => router.open(`/browse/${encodeURIComponent(key)}`)} />;
 }
 view.theme.enable();

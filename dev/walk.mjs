@@ -81,6 +81,7 @@ try {
   await shot('1-start');
   await click('Check before I share', 900);
   ok('two of three', (await text()).includes('2 of 3 people can be worked out'));
+  ok('one main button in the card', (await ev(() => document.querySelectorAll('.card.person .btn.main').length)) === 1);
   ok('one bar stays black', (await ev(() => document.querySelectorAll('.bar:not(.glass)').length)) === 1);
   ok('the line is drawn', await ev(() => !!document.querySelector('.line path')));
   ok('readers', (await text()).includes('24 people can open it') && (await text()).includes('All 3 people it’s about are among them'));

@@ -260,8 +260,8 @@ function Person({ p, text, on, pick, change, busy, openIssue, sample }) {
       </h3>
       {on && (
         <>
-          {[p, ...p.more].map((c, i, all) => (
-            <Clue key={i} c={c} first={i === 0} same={i > 0 && c.item.key === all[i - 1].item.key && JSON.stringify(c.quote) === JSON.stringify(all[i - 1].quote)} second={all.length > 1} text={text} change={change} busy={busy} openIssue={openIssue} sample={sample} />
+          {[p, ...p.more].map((c, i, list) => (
+            <Clue key={i} c={c} first={i === 0} same={i > 0 && c.item.key === list[i - 1].item.key && JSON.stringify(c.quote) === JSON.stringify(list[i - 1].quote)} second={all.length > 1} text={text} change={change} busy={busy} openIssue={openIssue} sample={sample} />
           ))}
           {all.length > 1 && (
             <div className="all">
