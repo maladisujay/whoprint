@@ -408,10 +408,8 @@ export function smallGroups(text) {
   const put = (m, n, say) => !out.some((o) => m.index < o.end && o.start < m.index + m[0].length) && out.push({ start: m.index, end: m.index + m[0].length, text: m[0], fits: n, say });
   const N = '(\\d{1,3}|one|two|three|four|five|six|seven|eight|nine|ten)';
   for (const m of text.matchAll(new RegExp(`\\b(?:${N}|both|all|none)\\s+(?:out\\s+)?of\\s+(?:the|our|their)?\\s*${N}\\s+((?:[\\p{L}-]+\\s+){0,2}?(?:people|colleagues|members|staff|nurses?|buyers?|engineers?|agents?|teachers?|managers?|leads?|employees|teammates|of us|respondents|answers|women|men|\\p{L}+(?:ers|ors|ists|ants|ents|ians)))(?:\\s+(?:in|from|on|at)\\s+(?:the\\s+)?\\p{L}+)?`, 'giu'))) {
-    const all = num(m[2]),
-      some = m[1] ? num(m[1]) : /both|all|none/i.test(m[0].split(/\s/)[0]) ? all : NaN;
+    const all = num(m[2]);
     if (all < SMALLEST) put(m, all, `The whole group is ${all} people.`);
-    else if (some === 1 || all - some === 1) put(m, 1, all - some === 1 ? `Everyone knows who the other one is.` : `One person out of ${all}, and the others know it wasn’t them.`);
   }
   for (const m of text.matchAll(/\b(?:the|our|their|its|your) (?:only|sole|single) (?!one\b|thing|way|reason|problem|time|day|exception|change|difference|option|question|part|place|point|other|comment|complaint|issue|solution|answer|person\b|good|bad)(?:female |male |senior |junior |part-time |full-time |night |day |shift |team )?[\p{L}-]+(?: (?:lead|manager|nurse|engineer|agent|buyer|driver|teacher|assistant|officer|partner|parent|technician|supervisor|speaker))?(?: (?:in|on|at|from) (?:the )?[\p{L}-]+)?/giu)) put(m, 1, '“Only” means one person.');
   for (const m of text.matchAll(/\b(?:one|the|a|our) of (?:the|our) (two|three|four|2|3|4) [\p{L}-]+(?: [\p{L}-]+)?/giu)) put(m, num(m[1]), `The whole group is ${num(m[1])} people.`);
@@ -430,13 +428,20 @@ function locate(hay, needle) {
 }
 export function checkMatches(list, { draft, back, notes, codes, covered }) {
   const kept = [],
-    thrown = [];
+    thrown = [],
+    hints = [];
   for (const m of (Array.isArray(list) ? list : []).slice(0, 40)) {
     const n = Number(String(m?.about ?? '').replace(/\D/g, '')),
       who = covered[n],
       note = notes.get(String(m?.note ?? '').trim().replace(/^\[|\]$/g, ''));
     const at = locate(draft, m?.words),
       src = note !== undefined && locate(note, m?.source);
+    // telling words that no work item matches: weaker, so they never open a bar
+    if (/^(none|no|null|-)?$/i.test(String(m?.note ?? '').trim())) {
+      if (who && at) hints.push({ who, at, softer: typeof m.softer === 'string' ? m.softer.slice(0, 200) : '' });
+      else thrown.push(who ? 'Those words aren’t in your draft' : 'It isn’t about anybody you covered');
+      continue;
+    }
     const why = !who ? 'It isn’t about anybody you covered' : !at ? 'Those words aren’t in your draft' : note === undefined ? 'That work item wasn’t in the list' : !src ? 'The work item doesn’t say that' : '';
     if (why) {
       thrown.push(why);
@@ -448,7 +453,7 @@ export function checkMatches(list, { draft, back, notes, codes, covered }) {
     else if (people.length > 4) thrown.push('It fits five people or more');
     else kept.push({ who, by: 'ai', at, src, note: String(m.note).trim().replace(/^\[|\]$/g, ''), fits: people.length, softer: typeof m.softer === 'string' ? m.softer.slice(0, 200) : '' });
   }
-  return { kept, thrown };
+  return { kept, thrown, hints };
 }
 export const debugRank = (text, spans, me, title, P) => rank(hoodOf(text, spans, me, title, P.near), P).list;
 

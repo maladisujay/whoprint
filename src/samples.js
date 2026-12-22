@@ -87,8 +87,7 @@ We will come back to you by Friday.`,
     places: [{ id: 'customer', label: 'SUP-441, reply to the customer', open: everyone, customers: true }, { ...COMPANY, id: 'note', label: 'SUP-441, internal note', open: everyone }],
     softer: [
       { find: 'the crate was already cracked when it left Dock B', put: 'we are still checking when the crate was damaged', before: 'I have to tell you that ', becomes: '' },
-      { find: 'photos of the crate', put: 'pictures you asked for' },
-      { find: 'taken the photos of the crate', put: 'done everything we need' },
+      { find: 'taken the photos of the crate and will send them to you with the claim form', put: 'everything ready, and you will hear from us soon' },
     ],
   },
   {

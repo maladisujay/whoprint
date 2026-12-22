@@ -70,7 +70,7 @@ try {
   await cdp('Emulation.setDeviceMetricsOverride', { width: mode === 'phone' ? 390 : 1280, height: 860, deviceScaleFactor: 1, mobile: mode === 'phone' });
   const page = 'file://' + encodeURI(fileURLToPath(new URL('./index.html', import.meta.url))) + (mode === 'dark' ? '?dark=1' : '');
   await cdp('Page.navigate', { url: page });
-  await sleep(900);
+  for (let i = 0; i < 40 && !(await ev(() => !!document.querySelector('.paper'))); i++) await sleep(150);
 
   ok('starts with the complaint', (await text()).includes('What we learned from the Larkspur order'));
   ok('no name can be read before the check', await ev(() => [...document.querySelectorAll('.bar .name')].every((x) => getComputedStyle(x).visibility === 'hidden')));

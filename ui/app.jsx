@@ -48,6 +48,7 @@ function Paper({ doc, spans, result, picked, setPicked }) {
     ...(spans?.spans || []).map((s) => ({ ...s, bar: true, z: 0 })),
     ...people.filter((p) => p.open).flatMap((p) => p.words.map((w, k) => ({ start: w.start, end: w.end, clue: p.n, k, z: p.n === picked ? 1 : 2 }))),
     ...(result?.comments || []).flatMap((c) => c.words.map((w, k) => ({ start: w.start, end: w.end, clue: c.n, k, z: 1 }))),
+    ...people.filter((p) => p.hint).map((p) => ({ start: p.hint.start, end: p.hint.end, hint: p.n, z: 2 })),
     ...(result?.readers?.repeats || []).map((r) => ({ ...r, warn: 'From an internal note', z: 3 })),
     ...(result?.small || []).map((r) => ({ ...r, warn: 'Small group', z: 4 })),
   ];
@@ -60,6 +61,12 @@ function Paper({ doc, spans, result, picked, setPicked }) {
         if (p.clue)
           return (
             <mark key={`c${p.a}`} className={`clue${p.clue === picked ? ' on' : ''}`} data-clue={p.clue} data-k={p.k} onClick={() => setPicked(p.clue)}>
+              {t}
+            </mark>
+          );
+        if (p.hint)
+          return (
+            <mark key={`h${p.a}`} className="hint">
               {t}
             </mark>
           );
@@ -208,7 +215,7 @@ const WHY = {
   day: 'Same day, same subject.',
   during: 'That day falls in these dates.',
   owner: 'The person it’s assigned to.',
-  words: 'The same thing, in other words.',
+  words: 'They share rare words.',
 };
 
 function Person({ p, text, on, pick, change, busy, openIssue, sample }) {
@@ -251,7 +258,7 @@ function Person({ p, text, on, pick, change, busy, openIssue, sample }) {
   );
 }
 
-function Readers({ r, doc, setPlace, busy, inJira }) {
+function Readers({ r, doc, setPlace, busy, change }) {
   const [key, setKey] = useState(doc.place || ''),
     [reply, setReply] = useState(!!doc.reply);
   useEffect(() => setKey(doc.place || ''), [doc.place]);
@@ -273,14 +280,17 @@ function Readers({ r, doc, setPlace, busy, inJira }) {
             : all === 1
               ? 'The person it’s about is one of them.'
               : about === all
-                ? `All ${all} people it’s about are among them.`
+                ? `${all === 2 ? 'Both' : `All ${all}`} people it’s about are among them.`
                 : `${about} of the ${all} people it’s about ${about === 1 ? 'is' : 'are'} among them.`}
         </p>
       )}
       {r?.repeats?.length > 0 && (
-        <p className="mind">
-          {r.repeats.length === 1 ? 'One passage repeats' : `${r.repeats.length} passages repeat`} an internal note: “{r.repeats[0].text}”
-        </p>
+        <>
+          <p className="mind">{r.repeats.length === 1 ? 'One passage repeats an internal note:' : `${r.repeats.length} passages repeat an internal note:`}</p>
+          {r.repeats.map((w) => (
+            <Fix key={w.start} w={w} text={doc.text} onChange={change} busy={busy} />
+          ))}
+        </>
       )}
       {r?.customers && doc.names > 0 && <p>{many(doc.names, 'name is', 'names are')} covered. Leave them out of the reply, too.</p>}
       {doc.places ? (
@@ -536,7 +546,8 @@ export function App({ call, rovo, issue, openIssue }) {
     const s = res.spans.spans;
     let out = '',
       i = 0;
-    for (const x of s) ((out += doc.text.slice(i, x.start) + (doc.reply ? 'a colleague' : x.n ? `[Person ${x.n}]` : '[name]')), (i = x.end));
+    const reply = (t) => (/(^|[.!?]\s*|\n)$/.test(t) ? 'A colleague' : 'a colleague');
+    for (const x of s) ((out += doc.text.slice(i, x.start) + (res.readers?.customers ? reply(doc.text.slice(0, x.start)) : x.n ? `[Person ${x.n}]` : '[name]')), (i = x.end));
     out += doc.text.slice(i);
     try {
       await navigator.clipboard.writeText(out);
@@ -703,6 +714,13 @@ export function App({ call, rovo, issue, openIssue }) {
                     )}
                   </article>
                 ))}
+                {res.people?.filter((p) => p.hint).map((p) => (
+                  <article key={'h' + p.n} className="card small">
+                    <h3>Telling words about person {p.n}</h3>
+                    <p>No work item matches them, so the bar stays closed. Colleagues may still know who it was.</p>
+                    <Fix w={p.hint} text={doc.text} onChange={change} busy={busy} />
+                  </article>
+                ))}
                 {res.small.map((s) => (
                   <article key={s.start} className="card small">
                     <h3>A very small group</h3>
@@ -712,7 +730,7 @@ export function App({ call, rovo, issue, openIssue }) {
                     <Fix w={s} text={doc.text} onChange={change} busy={busy} />
                   </article>
                 ))}
-                <Readers r={res.readers} doc={doc} busy={busy} setPlace={(place, reply) => check({ place, ...(reply === undefined ? {} : { reply }) })} />
+                <Readers r={res.readers} doc={doc} busy={busy} change={change} setPlace={(place, reply) => check({ place, ...(reply === undefined ? {} : { reply }) })} />
                 <Rovo doc={doc} res={res} busy={busy} waiting={waiting} ask={rovo ? askRovo : null} sees={() => call('rovoSees', { id: doc.id })} stop={() => (setWaiting(false), call('stopRovo', { id: doc.id }).catch(() => {}))} />
                 <Covered res={res} doc={doc} busy={busy} change={(m) => check(m)} />
                 <details className="card looked">

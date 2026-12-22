@@ -277,6 +277,15 @@ nav {
   color: var(--clue-ink);
   border-radius: 3px 3px 0 0;
 }
+.hint {
+  background: none;
+  color: inherit;
+  border-bottom: 2px dotted var(--clue-line);
+}
+.small h3 {
+  font-size: 14px;
+  font-weight: 650;
+}
 .warn {
   background: none;
   color: inherit;

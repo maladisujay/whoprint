@@ -60,7 +60,8 @@ export function nameIndex(people, { initialsFor = [] } = {}) {
     add([...first, ...mid, ...last], p.id, 'full');
     if (last.length) {
       if (mid.length) (add([...first, ...last], p.id, 'full'), add([...first, ...mid], p.id, 'full'));
-      add([...last, ...first], p.id, 'full');
+      add([...last, ...first], p.id, 'flip');
+      if (last.length > 1) (add([last.join('')], p.id, 'last'), add([...first, last.join('')], p.id, 'full'));
       add([a, ...last], p.id, 'initial-last');
       if (mid.length) add([a, mid[0][0], ...last], p.id, 'initial-last');
       add([...first, z], p.id, 'first-initial');
@@ -94,7 +95,7 @@ export function nameIndex(people, { initialsFor = [] } = {}) {
   return { byWord, locals, ids };
 }
 
-const RANK = { full: 9, 'initial-last': 8, 'first-initial': 7, first: 6, last: 6, nick: 4, part: 4, initials: 3, letters: 2 };
+const RANK = { full: 9, flip: 9, 'initial-last': 8, 'first-initial': 7, first: 6, last: 6, nick: 4, part: 4, initials: 3, letters: 2 };
 const upper = (c) => c !== c.toLowerCase();
 
 // Every place in the text where one of these people is named: [{ start, end, ids, kind, unsure }].
@@ -126,7 +127,7 @@ export function findNames(text, index) {
       let ok = t + n <= toks.length;
       for (let k = 1; ok && k < n; k++) {
         const gap = s.slice(toks[t + k - 1].j, toks[t + k].i);
-        ok = toks[t + k].w === v.tokens[k] && gap.length <= 3 && /^[\s.,\-‐‑–_'’]*$/.test(gap) && !(/[,]/.test(gap) && v.kind !== 'full') && !/\n/.test(gap);
+        ok = toks[t + k].w === v.tokens[k] && gap.length <= 3 && !/\n/.test(gap) && (v.kind === 'flip' ? /^(\s*,\s*|\s+|[-_.])$/ : v.kind === 'full' ? /^(\s+|\s*[-‐‑–_'’]\s*|\.)$/ : /^[\s.\-‐‑–_'’]*$/).test(gap);
       }
       if (!ok) continue;
       const start = at[toks[t].i],
@@ -137,7 +138,7 @@ export function findNames(text, index) {
         caps = upper(orig[0]),
         w = v.tokens.join('');
       let unsure = false;
-      if (v.kind === 'full' && n > 1) {
+      if ((v.kind === 'full' || v.kind === 'flip') && n > 1) {
         // "will hope" could be two ordinary words
         if (!caps && v.tokens.every((x) => ALSO_WORDS.has(x))) continue;
       } else if (v.kind === 'initial-last' || v.kind === 'first-initial') {
@@ -185,7 +186,7 @@ export function findNames(text, index) {
   }
   taken.sort((a, b) => a.start - b.start);
   // "Sam" alone means the Sam whose full name also stands in this text
-  const sure = new Set(taken.filter((x) => x.ids.length === 1 && ['full', 'email', 'initial-last', 'first-initial', 'handle'].includes(x.kind)).flatMap((x) => x.ids));
+  const sure = new Set(taken.filter((x) => x.ids.length === 1 && ['full', 'flip', 'email', 'initial-last', 'first-initial', 'handle'].includes(x.kind)).flatMap((x) => x.ids));
   for (const x of taken) if (x.ids.length > 1) {
     const only = x.ids.filter((i) => sure.has(i));
     if (only.length === 1) x.ids = only;
@@ -207,8 +208,12 @@ export function mask(text, spans, codeFor) {
 // Words that look like a name of somebody the app doesn't know, so the author can cover them too.
 const FIRST = new Set('aaron adam ahmed aisha alan alex alice amanda amy ana andrea andrew angela anna anne anthony antonio arjun ashley barbara ben brian carlos carol catherine charles chris christina claire daniel dana david deborah diana diego donna edward elena elizabeth emily emma eric fatima felix fiona gary george hannah hassan helen henry ian ibrahim isabel jacob james jane jason jennifer jessica john jonathan jose joseph joshua juan julia karen kate katherine kevin laura leila linda lisa lucas lucy luis maria marie martin mary matthew maya mehmet melissa michael michelle miguel mohamed monica nancy natalie nathan nicole nina noah oliver olga omar oscar pablo patricia paul peter philip rachel rebecca richard robert rosa ryan samir samuel sandra sara sarah sean sofia sophie stephen steven susan thomas timothy tina tom tyler valeria vanessa victoria vincent walter wendy william yusuf zoe'.split(' '));
 export function maybeNames(text, spans) {
-  const out = [];
-  for (const m of String(text).matchAll(/\b(?:(Mr|Mrs|Ms|Mx|Dr|Prof|Nurse)\.?\s+)?(\p{Lu}[\p{L}'’-]+)(\s+\p{Lu}[\p{L}'’-]+)?/gu)) {
+  const out = [],
+    re = /(?<!\p{L})(?:(Mr|Mrs|Ms|Mx|Dr|Prof|Nurse)\.?\s+)?(\p{Lu}[\p{L}'’-]+)(\s+\p{Lu}[\p{L}'’-]+)?/gu;
+  text = String(text);
+  for (let m; (m = re.exec(text)); ) {
+    // "Then Dana Fox": when the first word is no name, the next one may be
+    if (!m[1] && m[3] && !FIRST.has(plain(m[2]))) re.lastIndex = m.index + m[2].length;
     const from = m.index + (m[1] ? m[0].length - (m[2] + (m[3] || '')).length : 0);
     if (!m[1] && !FIRST.has(plain(m[2]))) continue;
     const end = m.index + m[0].length;
