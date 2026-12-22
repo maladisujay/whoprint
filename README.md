@@ -21,7 +21,7 @@ Change the words, or pick a smaller audience, and it checks again.
 
 1. **Plain code covers the names**: full, first and last names, initials, nicknames, accents, email addresses, user names, names in Japanese or Korean, two people called Sam, and names that are also words.
 2. **Plain code looks for clues** in the work items you can open: leave that ended the day before, the shift that week, who a task is assigned to, rare words. It also counts who else fits. Five or more people, and the bar stays closed.
-3. **Rovo looks for the looser matches**, the same thing said in other words. It gets a code such as P84 in place of every name, so it can't know who is who. It only says which passages describe the same event.
+3. **Rovo looks for the looser matches**, the same thing said in other words. It gets a code such as P84 in place of every name the app knows, and is never asked who somebody is. It only says which passages describe the same event.
 4. **Code checks the AI.** Both quotes have to be real, and the code in the source has to be the person you covered. Everything else is thrown out.
 
 When nobody knows who wrote a comment, the app shows only that its words fit one person. Never who, and never where that stands. It never shows a name you didn't cover yourself.

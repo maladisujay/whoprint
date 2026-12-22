@@ -49,7 +49,7 @@ test('Rovo’s real matches count, invented ones are thrown out', async () => {
   const g = await s.agentGet({ check: v.id }), n = g.notes.find((x) => x.id === 'HR-9'), real = n.text.match(/P\d\d, until now a warehouse associate, works as a software engineer/)[0];
   const other = g.notes.find((x) => x.id === 'HR-14').text.match(/P\d\d: 31 August to 11 September/)[0];
   const r = await s.agentSave({ check: v.id, matches: 'Here: ' + JSON.stringify([
-    { about: 1, words: 'who worked at the docks before moving to a desk', note: 'HR-9', source: real, softer: 'who knows the docks' },
+    { about: 1, words: 'who worked at the docks before moving to a desk', note: 'HR-9', source: real, softer: 'who knows both sides' },
     { about: 1, words: 'who flew to the moon', note: 'HR-9', source: real },
     { about: 1, words: 'said the trainer was unfair', note: 'HR-9', source: 'P12 was fired last week' },
     { about: 2, words: 'disagreed', note: 'HR-14', source: other },
@@ -63,7 +63,7 @@ test('Rovo’s real matches count, invented ones are thrown out', async () => {
   const a = await s.answer({ id: v.id });
   assert.deepEqual(open(a), ['Oleksandr Bondar']);
   assert.ok(a.result.thrown.length >= 5);
-  assert.equal(a.result.people[0].words[0].softer.put, 'who knows the docks');
+  assert.equal(a.result.people[0].words[0].softer.put, 'who knows both sides');
   assert.deepEqual(leaks({ ...a.result, people: a.result.people.map((p) => ({ ...p, name: '', quote: p.quote?.filter((q) => !q.me) })), spans: null }), []);
 });
 test('a match that points at the wrong person never shows who', async () => {
@@ -363,4 +363,18 @@ test('a clue never takes the name with it, and what is left is a whole sentence'
   for (const x of w.map((y) => y.softer).sort((a, b) => b.start - a.start)) v.text = v.text.slice(0, x.start) + x.put + v.text.slice(x.end);
   assert.equal(v.text, 'In September Yuki Tanabe wasn’t available, so nobody approved the order.');
   assert.deepEqual(open(await s.check({ text: v.text })), []);
+});
+
+test('Words that say the same thing as the source aren’t offered as softer ones', async () => {
+  const { echoes } = await import('./clues.js');
+  const course = 'First-aid course, Thursday 3 December P31 and P57 renewed their certificates.';
+  for (const x of ['is a trained first aider', 'has a certificate', 'gave first aid']) assert.equal(echoes(x, course), true, x);
+  for (const x of ['was able to help', 'had the right training', 'knew what to do', '']) assert.equal(echoes(x, course), false, x);
+  const { s } = setup();
+  const v = await s.check({ text: 'Oleksandr Bondar, who worked at the docks before moving to a desk, said the trainer was unfair.' });
+  const g = await s.agentGet({ check: v.id }), source = g.notes.find((x) => x.id === 'HR-9').text.match(/P\d\d, until now a warehouse associate, works as a software engineer/)[0];
+  await s.agentSave({ check: v.id, matches: [{ about: 1, words: 'who worked at the docks before moving to a desk', note: 'HR-9', source, softer: 'who came from the warehouse' }] });
+  const p = (await s.answer({ id: v.id })).result.people[0];
+  assert.equal(p.name, 'Oleksandr Bondar');
+  assert.equal(p.words[0].softer, null);
 });

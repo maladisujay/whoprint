@@ -1,6 +1,6 @@
 // Everything the app can do. Storage, the clock and Jira are handed in, so this runs the same in Forge, in a normal browser and in the tests.
 import { nameIndex, findNames, maybeNames, mask, plain } from './names.js';
-import { prepare, findClue, findWriter, smallGroups, checkMatches, itemText, useIndex, rareWords, SMALLEST } from './clues.js';
+import { echoes, prepare, findClue, findWriter, smallGroups, checkMatches, itemText, useIndex, rareWords, SMALLEST } from './clues.js';
 import { dayOf } from './dates.js';
 import { Oops } from './oops.js';
 import * as made from './samples.js';
@@ -381,7 +381,8 @@ export function makeService({ store, jira, now, me, random = Math.random }) {
           if (!hints.some((x) => x.who === m.who)) hints.push({ who: m.who, words: m.words, softer: soft });
           continue;
         }
-        const x = { who: m.who, words: m.words, item: m.note, source: back(out.notes.find((n) => n.id === m.note).text.slice(m.src.start, m.src.end)), softer: soft, fits: m.fits, by: 'rovo' };
+        const note = out.notes.find((n) => n.id === m.note).text,
+          x = { who: m.who, words: m.words, item: m.note, source: back(note.slice(m.src.start, m.src.end)), softer: echoes(soft, `${note.split('\n')[0]} ${note.slice(m.src.start, m.src.end)}`) ? '' : soft, fits: m.fits, by: 'rovo' };
         if (kept.filter((y) => y.who === x.who).length < 6 && !kept.some((y) => y.who === x.who && y.words === x.words)) kept.push(x);
       }
       c.ai = { ...c.ai, state: 'done', at: now().toISOString(), kept, hints, thrown: r.thrown, tried: Object.fromEntries(Object.entries(tried).map(([k, v]) => [k, [...v]])) };
@@ -461,7 +462,7 @@ Find passages in the draft that describe the same event, date, absence, job, tri
 - words: the exact words in the draft, at most 12
 - note: the id of the note
 - source: the exact words in the note that match, long enough to include the code of the person they are about
-- softer: other words for the same place that no longer fit that note, at most 12. Leave out the date, task, place or object that gives it away, and keep the sentence true and complete
+- softer: other words for the same place that no longer fit that note, at most 12. Leave out the date, task, place, skill or object that gives it away, and keep the sentence true and complete. They must say less, not the same in other words: for "flew to Oslo for the audit" write "was travelling", not "visited Norway"
 List every passage that gives somebody away as its own entry, not only the clearest one. With all softer words put in, nothing in the draft should match a note any more.
 Only list a match when the note really describes the same thing and no other person in the notes fits those words as well. If two people fit equally, copy a source with both codes. A team or role that five people share is not a match. Copy words and source exactly. Then look once more at each number in the draft. If something is said about that person that would fit only one or two people in a company, but no note matches it, add an entry with "note": "none" and no source. Leave out ordinary things that many people do or feel.
 If nothing fits either way, send an empty list.

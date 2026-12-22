@@ -434,7 +434,7 @@ function Rovo({ doc, res, ask, busy, waiting, stop, sees, trouble }) {
           <p>
             {done
               ? `Rovo compared your text with the work items. ${res.thrown.length ? `${many(res.thrown.length, 'match was', 'matches were')} thrown out: ${[...new Set(res.thrown)].join('. ').toLowerCase()}.` : 'Every match was checked against the source.'}`
-              : res.ai.stale ? 'You changed the text after the AI looked at it. Another trace may be left, so let it look again. It never sees a name.' : 'Plain code finds dates, shifts, owners and rare words. Rovo can also find the same thing said in other words. It never sees a name.'}
+              : res.ai.stale ? 'You changed the text after the AI looked at it. Another trace may be left, so let it look again. It sees codes instead of names.' : 'Plain code finds dates, shifts, owners and rare words. Rovo can also find the same thing said in other words. It sees codes instead of names.'}
           </p>
           <div className="row">
             {ask ? (

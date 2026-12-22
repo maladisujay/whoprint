@@ -37,6 +37,12 @@ function tokens(text, skip = []) {
   }
   return out;
 }
+// Do the new words still say what the source says? "Trained first aider" is no softer than "First-aid course".
+export function echoes(words, source) {
+  const list = (x) => tokens(x).map((k) => k.t).filter((x) => x.length > 2 && !DULL_STEMS.has(x)),
+    there = list(source);
+  return list(words).some((a) => there.some((b) => a === b || (Math.abs(a.length - b.length) < 4 && (a.startsWith(b) || b.startsWith(a)))));
+}
 export function sentences(text) {
   const out = [];
   let a = 0;
